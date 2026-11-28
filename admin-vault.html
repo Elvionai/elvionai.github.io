@@ -166,7 +166,7 @@ button{cursor:pointer}
     <div class="top-acts">
       <button class="btn prim" onclick="openBroadcastModal('ALL','web')"><i class="fa-solid fa-code"></i> Web HTML Pop-Up</button>
       <button class="btn tg" onclick="openBroadcastModal('ALL_TELEGRAM','telegram')"><i class="fa-brands fa-telegram"></i> Telegram Push</button>
-      <button class="btn" style="flex:0 0 auto" onclick="loadVaultOverview()" title="Refresh"><i class="fa-solid fa-rotate"></i></button>
+      <button class="btn" style="flex:0 0 auto" onclick="loadVaultOverview(true)" title="Force Live Refresh"><i class="fa-solid fa-rotate"></i></button>
     </div>
   </header>
 
@@ -422,8 +422,8 @@ window.unlockVault = async () => {
   }
 };
 
-window.loadVaultOverview = async () => {
-  vaultData = await vCall('/api/admin/vault/overview');
+window.loadVaultOverview = async (force = false) => {
+  vaultData = await vCall('/api/admin/vault/overview' + (force ? '?force=true' : ''));
   const ov = vaultData.overview;
   $('cnt-all').textContent = ov.web_users_count + ov.telegram_users_count;
   $('cnt-web').textContent = ov.web_users_count;
