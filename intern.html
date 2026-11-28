@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<meta name="theme-color" content="#05060b">
-<title>Elvion AI || Intern Portal — Vanelsa Chioma Ohaeche</title>
+<meta name="theme-color" content="#04050a">
+<title>Elvion AI || Sovereign Intern Portal</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{
-  --bg:#05060b;--surface:#0a0c15;--panel:#101322;--card:#151a2e;--raise:#1c233d;
-  --bdr:rgba(201,169,110,.16);--bdr2:rgba(201,169,110,.42);
-  --gold:#c9a96e;--gold2:#f3d8a0;--green:#10b981;--red:#ef4444;--amber:#f59e0b;--pur:#8b5cf6;--blue:#3b82f6;
-  --t1:#f5f3ed;--t2:#9ca3b5;--t3:#5b6275;
+  --bg:#04050a;--surface:#090b14;--panel:#0f1220;--card:#14192c;--raise:#1b223b;
+  --bdr:rgba(201,169,110,.18);--bdr2:rgba(201,169,110,.45);
+  --gold:#c9a96e;--gold2:#f5dca4;--green:#10b981;--red:#ef4444;--amber:#f59e0b;--rose:#f472b6;--pur:#a855f7;
+  --t1:#f7f4ec;--t2:#9ca3b8;--t3:#5c6479;
   --ft:'Cinzel',serif;--fb:'DM Sans',sans-serif;--fc:'JetBrains Mono',monospace;--fi:'Cormorant Garamond',serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -20,200 +20,235 @@ html,body{background:var(--bg);color:var(--t1);font-family:var(--fb);min-height:
 button,input,textarea,select{font-family:inherit;color:inherit}
 button{cursor:pointer}
 
-/* PIN GATE */
-#pin-gate{position:fixed;inset:0;z-index:2000;background:radial-gradient(circle at 50% 25%,#17142c,#05060b 78%);display:flex;align-items:center;justify-content:center;padding:20px}
-.pin-box{background:var(--panel);border:1px solid var(--bdr2);border-radius:24px;padding:34px 26px;width:100%;max-width:410px;text-align:center;box-shadow:0 28px 90px rgba(0,0,0,.92)}
-.pin-logo{width:76px;height:76px;border-radius:20px;border:1.5px solid var(--gold);margin:0 auto 16px;overflow:hidden;box-shadow:0 0 36px rgba(201,169,110,.28)}
+/* OTHERWORLDLY AMBIENT CANVAS & FLOATING AURORA */
+#ambient-fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aurora-glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(ellipse 65% 45% at 15% 15%,rgba(201,169,110,.11),transparent 65%),
+  radial-gradient(ellipse 55% 45% at 85% 80%,rgba(244,114,182,.07),transparent 65%),
+  radial-gradient(ellipse 50% 40% at 50% 50%,rgba(168,85,247,.05),transparent 70%);
+  animation:auroraBreath 9s ease-in-out infinite alternate}
+@keyframes auroraBreath{0%{opacity:.7;transform:scale(1)}100%{opacity:1;transform:scale(1.06)}}
+
+/* SCROLL-REVEAL DANCING ANIMATIONS */
+.reveal{opacity:0;transform:translateY(22px) scale(.98);transition:opacity .65s cubic-bezier(.2,.9,.3,1),transform .65s cubic-bezier(.2,.9,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmerBorder{0%,100%{border-color:rgba(201,169,110,.22)}50%{border-color:rgba(245,220,164,.6)}}
+
+/* STRICT PIN GATE */
+#pin-gate{position:fixed;inset:0;z-index:2000;background:radial-gradient(circle at 50% 25%,#18142c,#04050a 78%);display:flex;align-items:center;justify-content:center;padding:20px}
+.pin-box{background:rgba(15,18,32,.94);border:1px solid var(--bdr2);border-radius:26px;padding:36px 26px;width:100%;max-width:410px;text-align:center;box-shadow:0 30px 95px rgba(0,0,0,.95),0 0 50px rgba(201,169,110,.15);backdrop-filter:blur(20px);animation:floatSlow 6s ease-in-out infinite}
+.pin-logo{width:78px;height:78px;border-radius:22px;border:1.5px solid var(--gold);margin:0 auto 16px;overflow:hidden;box-shadow:0 0 36px rgba(201,169,110,.32)}
 .pin-logo img{width:100%;height:100%;object-fit:cover}
-.pin-ttl{font-family:var(--ft);font-size:1.22rem;color:var(--gold);letter-spacing:2.5px;margin-bottom:6px}
-.pin-sub{font-size:.8rem;color:var(--t2);margin-bottom:20px}
+.pin-ttl{font-family:var(--ft);font-size:1.24rem;color:var(--gold);letter-spacing:3px;margin-bottom:6px}
+.pin-sub{font-size:.8rem;color:var(--t2);margin-bottom:22px}
 
 /* INPUTS & BUTTONS */
-.inp{width:100%;padding:12px 14px;background:var(--surface);border:1px solid var(--bdr);border-radius:12px;font-size:.86rem;outline:none;transition:.18s}
-.inp:focus{border-color:var(--gold)}
-.btn{padding:10px 15px;border-radius:12px;border:1px solid var(--bdr2);background:rgba(201,169,110,.1);color:var(--gold2);font-weight:600;font-size:.78rem;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.18s;text-decoration:none}
-.btn:hover{background:var(--gold);color:#000}
-.btn.prim{background:linear-gradient(135deg,var(--gold),#dbb670);color:#000;border:none;font-weight:700}
-.btn.green{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.4);color:#6ee7b7}
+.inp{width:100%;padding:12px 14px;background:var(--surface);border:1px solid var(--bdr);border-radius:12px;font-size:.85rem;outline:none;transition:.2s}
+.inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,.1)}
+.btn{padding:10px 15px;border-radius:12px;border:1px solid var(--bdr2);background:rgba(201,169,110,.1);color:var(--gold2);font-weight:600;font-size:.78rem;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.22s;text-decoration:none}
+.btn:hover{background:var(--gold);color:#000;transform:translateY(-2px)}
+.btn.prim{background:linear-gradient(135deg,var(--gold),#e0bb72);color:#000;border:none;font-weight:700;box-shadow:0 6px 22px rgba(201,169,110,.28)}
+.btn.green{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.42);color:#6ee7b7}
 .btn.green:hover{background:var(--green);color:#000}
-.btn.red{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.4);color:#fca5a5}
+.btn.red{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.42);color:#fca5a5}
 .btn.red:hover{background:var(--red);color:#fff}
-.btn.pur{background:rgba(139,92,246,.15);border-color:rgba(139,92,246,.42);color:#c4b5fd}
-.btn.pur:hover{background:var(--pur);color:#fff}
+.btn.rose{background:linear-gradient(135deg,rgba(244,114,182,.22),rgba(168,85,247,.22));border-color:rgba(244,114,182,.5);color:#fbcfe8}
+.btn.rose:hover{background:linear-gradient(135deg,var(--rose),var(--pur));color:#fff}
 
-/* APP CONTAINER */
-#app{display:none;max-width:1000px;margin:0 auto;padding:14px 14px 90px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:rgba(16,19,34,.92);border:1px solid var(--bdr);border-radius:18px;margin-bottom:16px;flex-wrap:wrap;position:sticky;top:10px;z-index:100;backdrop-filter:blur(16px)}
-.brand{display:flex;align-items:center;gap:12px}
+/* MAIN PORTAL & 3-DOT MENU */
+#app{display:none;position:relative;z-index:10;max-width:980px;margin:0 auto;padding:14px 14px 100px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:rgba(15,18,32,.9);border:1px solid var(--bdr);border-radius:18px;margin-bottom:18px;position:sticky;top:10px;z-index:200;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:11px}
 .brand-logo{width:40px;height:40px;border-radius:11px;border:1px solid var(--gold);overflow:hidden;flex-shrink:0}
 .brand-logo img{width:100%;height:100%;object-fit:cover}
-.brand h1{font-family:var(--ft);font-size:.94rem;color:var(--gold);letter-spacing:2px;line-height:1.15}
-.brand small{display:block;font-size:.65rem;color:var(--t2);margin-top:2px}
+.brand h1{font-family:var(--ft);font-size:.92rem;color:var(--gold);letter-spacing:2px;line-height:1.15}
+.brand small{display:block;font-size:.63rem;color:var(--t2);margin-top:2px}
 
-/* HERO GRID */
-.hero-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}
-@media(min-width:740px){.hero-grid{grid-template-columns:1.38fr 1fr}}
-.box{background:var(--panel);border:1px solid var(--bdr);border-radius:20px;padding:18px;position:relative;overflow:hidden}
+.menu-wrap{position:relative}
+.dots-btn{width:38px;height:38px;border-radius:11px;background:var(--card);border:1px solid var(--bdr2);color:var(--gold2);font-size:1rem;display:flex;align-items:center;justify-content:center}
+.dots-menu{position:absolute;right:0;top:calc(100% + 8px);width:235px;background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:7px;box-shadow:0 20px 60px rgba(0,0,0,.92);display:none;flex-direction:column;gap:3px;z-index:300}
+.dots-menu.on{display:flex;animation:popIn .2s ease}
+@keyframes popIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+.dm-item{padding:10px 12px;border-radius:10px;font-size:.78rem;color:var(--t1);text-decoration:none;display:flex;align-items:center;gap:10px;background:none;border:none;text-align:left;width:100%;transition:.15s}
+.dm-item i{width:18px;text-align:center;color:var(--gold)}
+.dm-item:hover{background:var(--raise);color:var(--gold2)}
+
+/* 1. PROFILE FIRST (WITH EDITABLE BIO/HEADLINE) */
+.box{background:rgba(15,18,32,.88);border:1px solid var(--bdr);border-radius:22px;padding:18px;margin-bottom:16px;backdrop-filter:blur(12px);animation:shimmerBorder 7s infinite}
+.profile-hero{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:740px){.profile-hero{grid-template-columns:1.35fr 1fr}}
 .intern-head{display:flex;align-items:center;gap:15px;margin-bottom:14px;flex-wrap:wrap}
-.intern-av{width:68px;height:68px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;background:var(--card);flex-shrink:0;box-shadow:0 0 22px rgba(201,169,110,.28)}
-.intern-name{font-family:var(--ft);font-size:1.15rem;color:var(--t1);letter-spacing:1px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.intern-role{font-size:.77rem;color:var(--gold2);margin-top:2px;font-weight:500}
-.cred-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-.cred-pill{font-size:.6rem;padding:3px 8px;border-radius:7px;background:rgba(255,255,255,.04);border:1px solid var(--bdr);color:var(--t2);display:inline-flex;align-items:center;gap:4px}
-.cred-pill i{color:var(--gold)}
+.intern-av{width:76px;height:76px;border-radius:50%;border:2.5px solid var(--gold);object-fit:cover;background:var(--card);flex-shrink:0;box-shadow:0 0 26px rgba(201,169,110,.35);animation:floatSlow 5s ease-in-out infinite}
+.intern-name{font-family:var(--ft);font-size:1.18rem;color:var(--t1);letter-spacing:1px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.intern-role{font-size:.78rem;color:var(--gold2);margin-top:3px;font-weight:500}
+.intern-bio{font-size:.75rem;color:var(--t2);margin-top:6px;font-style:italic;background:rgba(255,255,255,.03);padding:7px 11px;border-radius:10px;border-left:2px solid var(--gold)}
+.cred-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.cred-pill{font-size:.6rem;padding:3px 9px;border-radius:8px;background:rgba(201,169,110,.08);border:1px solid var(--bdr);color:var(--gold2);display:inline-flex;align-items:center;gap:5px}
 
-.timeline-box{background:var(--surface);border:1px solid var(--bdr);border-radius:14px;padding:13px 14px}
+/* TIMELINE & COUNTDOWN */
+.timeline-box{background:var(--surface);border:1px solid var(--bdr);border-radius:15px;padding:13px 14px}
 .tl-row{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:var(--t2);margin-bottom:6px;flex-wrap:wrap;gap:6px}
 .tl-row strong{color:var(--gold2);font-family:var(--fc)}
 .pbar-wrap{width:100%;height:8px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden;margin:8px 0}
-.pbar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:6px;transition:width .5s ease}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:6px;transition:width .6s ease}
 .tl-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.tl-pill{background:var(--card);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:8px;text-align:center}
+.tl-pill{background:var(--card);border:1px solid rgba(255,255,255,.05);border-radius:11px;padding:8px;text-align:center}
 .tl-pill strong{display:block;font-family:var(--ft);font-size:.98rem;color:var(--t1)}
-.tl-pill small{font-size:.6rem;color:var(--t2);text-transform:uppercase;letter-spacing:.6px}
+.tl-pill small{font-size:.58rem;color:var(--t2);text-transform:uppercase;letter-spacing:.6px}
 
 /* WALLET BOX */
-.wallet-box{background:linear-gradient(145deg,rgba(201,169,110,.13),rgba(16,19,34,.96));border:1px solid var(--bdr2);display:flex;flex-direction:column;justify-content:space-between}
-.w-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.w-lbl{font-size:.66rem;text-transform:uppercase;letter-spacing:1.4px;color:var(--gold2);font-weight:700}
-.w-amt{font-family:var(--ft);font-size:2.3rem;font-weight:900;color:var(--t1);line-height:1.1;margin:6px 0 3px}
-.w-ngn{font-family:var(--fc);font-size:.74rem;color:var(--green)}
-.w-tier-box{background:rgba(0,0,0,.35);border:1px solid var(--bdr);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:.72rem;color:var(--t2)}
+.wallet-box{background:linear-gradient(145deg,rgba(201,169,110,.14),rgba(15,18,32,.96));border:1px solid var(--bdr2);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.w-lbl{font-size:.64rem;text-transform:uppercase;letter-spacing:1.4px;color:var(--gold2);font-weight:700}
+.w-amt{font-family:var(--ft);font-size:2.35rem;font-weight:900;color:var(--t1);line-height:1.1;margin:6px 0 3px}
+.w-ngn{font-family:var(--fc);font-size:.75rem;color:var(--green)}
+.w-tier-box{background:rgba(0,0,0,.36);border:1px solid var(--bdr);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:.71rem;color:var(--t2)}
 
-/* ACTIVE SPRINT COUNTDOWN BANNER */
-.sprint-banner{background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(201,169,110,.1));border:1px solid rgba(201,169,110,.4);border-radius:18px;padding:16px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.sprint-left{flex:1;min-width:240px}
-.sprint-tag{display:inline-flex;align-items:center;gap:6px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold2);background:rgba(201,169,110,.16);border:1px solid var(--bdr2);padding:3px 10px;border-radius:8px;margin-bottom:6px}
-.sprint-title{font-family:var(--ft);font-size:.98rem;color:var(--t1);margin-bottom:4px}
-.sprint-sub{font-size:.76rem;color:var(--t2)}
+/* ACTIVE SPRINT BANNER */
+.sprint-banner{background:linear-gradient(135deg,rgba(201,169,110,.14),rgba(168,85,247,.12));border:1px solid var(--bdr2);border-radius:20px;padding:16px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.sprint-tag{display:inline-flex;align-items:center;gap:6px;font-size:.61rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold2);background:rgba(201,169,110,.18);border:1px solid var(--bdr2);padding:3px 10px;border-radius:8px;margin-bottom:6px}
 .timer-boxes{display:flex;gap:7px;align-items:center}
-.tbox{background:var(--surface);border:1px solid var(--bdr2);border-radius:11px;padding:8px 11px;text-align:center;min-width:56px}
-.tbox strong{display:block;font-family:var(--fc);font-size:1.15rem;color:var(--gold2);line-height:1.1}
-.tbox small{font-size:.55rem;color:var(--t2);text-transform:uppercase;letter-spacing:.7px}
+.tbox{background:var(--surface);border:1px solid var(--bdr2);border-radius:11px;padding:8px 10px;text-align:center;min-width:54px}
+.tbox strong{display:block;font-family:var(--fc);font-size:1.1rem;color:var(--gold2);line-height:1.1}
+.tbox small{font-size:.54rem;color:var(--t2);text-transform:uppercase}
 
-/* KPI STRIP & MENTORSHIP ROADMAP */
+/* KPI STRIP */
 .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
 @media(min-width:640px){.kpi-grid{grid-template-columns:repeat(4,1fr)}}
-.kcard{background:var(--panel);border:1px solid var(--bdr);border-radius:15px;padding:13px 14px}
-.kcard small{display:flex;align-items:center;justify-content:space-between;font-size:.63rem;color:var(--t2);text-transform:uppercase;letter-spacing:.8px}
+.kcard{background:var(--panel);border:1px solid var(--bdr);border-radius:16px;padding:13px 14px}
+.kcard small{display:flex;align-items:center;justify-content:space-between;font-size:.62rem;color:var(--t2);text-transform:uppercase;letter-spacing:.8px}
 .kcard strong{display:block;font-family:var(--ft);font-size:1.35rem;color:var(--t1);margin-top:4px}
 
-.roadmap-grid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}
-@media(min-width:680px){.roadmap-grid{grid-template-columns:repeat(2,1fr)}}
-.rm-item{padding:12px 14px;background:var(--surface);border:1px solid var(--bdr);border-radius:13px;display:flex;align-items:flex-start;gap:11px}
-.rm-num{width:28px;height:28px;border-radius:8px;background:rgba(201,169,110,.15);border:1px solid var(--bdr2);color:var(--gold2);font-family:var(--ft);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.rm-item.done .rm-num{background:rgba(16,185,129,.2);border-color:var(--green);color:#6ee7b7}
-
-/* TASK BOARD */
+/* TASKS & PAGINATION */
 .box-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--bdr);flex-wrap:wrap}
 .box-ttl{font-family:var(--ft);font-size:.88rem;color:var(--gold);letter-spacing:1.5px;display:flex;align-items:center;gap:8px}
 .ftabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .ftabs::-webkit-scrollbar{display:none}
-.ftab{padding:7px 13px;border-radius:10px;background:var(--card);border:1px solid var(--bdr);font-size:.73rem;font-weight:600;color:var(--t2);white-space:nowrap}
+.ftab{padding:7px 13px;border-radius:10px;background:var(--card);border:1px solid var(--bdr);font-size:.72rem;font-weight:600;color:var(--t2);white-space:nowrap}
 .ftab.on{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
 
 .task-list{display:flex;flex-direction:column;gap:12px}
-.tcard{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px;transition:.18s}
+.tcard{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px;transition:.22s}
+.tcard:hover{transform:translateY(-2px);border-color:var(--bdr2)}
 .tcard.redo{border-color:rgba(239,68,68,.55);background:linear-gradient(145deg,rgba(239,68,68,.07),var(--card))}
 .tcard.passed{border-color:rgba(16,185,129,.35)}
-.tcard.pending{border-color:rgba(201,169,110,.45);background:linear-gradient(145deg,rgba(201,169,110,.06),var(--card))}
+.tcard.pending{border-color:rgba(201,169,110,.5);background:linear-gradient(145deg,rgba(201,169,110,.07),var(--card))}
 .t-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
-.t-title{font-size:.96rem;font-weight:700;color:var(--t1);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sbadge{font-size:.6rem;padding:3px 9px;border-radius:7px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;display:inline-flex;align-items:center;gap:4px}
+.t-title{font-size:.95rem;font-weight:700;color:var(--t1);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sbadge{font-size:.59rem;padding:3px 9px;border-radius:7px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;display:inline-flex;align-items:center;gap:4px}
 .sbadge.passed{background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
-.sbadge.redo{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.45);animation:pulseRed 2s infinite}
+.sbadge.redo{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.45)}
 .sbadge.pending{background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
-@keyframes pulseRed{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.3)}50%{box-shadow:0 0 12px 2px rgba(239,68,68,.45)}}
-
 .t-meta{display:flex;gap:12px;font-size:.7rem;color:var(--t2);margin-bottom:10px;flex-wrap:wrap}
-.t-meta span{display:inline-flex;align-items:center;gap:5px}
-.t-brief{font-size:.81rem;color:var(--t2);margin-bottom:12px;line-height:1.6;white-space:pre-line}
-.remark-box{background:var(--surface);border-left:3px solid var(--gold);border-radius:8px;padding:11px 13px;margin-bottom:12px;font-size:.79rem}
-.tcard.redo .remark-box{border-left-color:var(--red);background:rgba(239,68,68,.06)}
-.tcard.passed .remark-box{border-left-color:var(--green)}
-.remark-hdr{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--gold2);margin-bottom:4px;display:flex;justify-content:space-between}
+.t-brief{font-size:.8rem;color:var(--t2);margin-bottom:12px;line-height:1.6;white-space:pre-line}
+.remark-box{background:var(--surface);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:.78rem}
 .t-acts{display:flex;gap:8px;flex-wrap:wrap}
 
-/* ═════ MIND-BLOWING GOLD-EDGED BLURRED CERTIFICATE VAULT ═════ */
-.cert-outer-frame{
-  padding:12px;border-radius:14px;
+.pager-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--bdr)}
+.pg-btn{padding:6px 12px;border-radius:9px;background:var(--card);border:1px solid var(--bdr);font-size:.74rem;color:var(--t2)}
+.pg-btn.on{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.pg-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* 7-STEP ROADMAP (4 ACTIVE + 3 LOCKED) */
+.roadmap-grid{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:680px){.roadmap-grid{grid-template-columns:repeat(2,1fr)}}
+.rm-item{padding:12px 14px;background:var(--surface);border:1px solid var(--bdr);border-radius:14px;display:flex;align-items:flex-start;gap:11px;transition:.2s}
+.rm-item.locked{opacity:.58;border-style:dashed;background:rgba(10,12,21,.6)}
+.rm-num{width:30px;height:30px;border-radius:9px;background:rgba(201,169,110,.15);border:1px solid var(--bdr2);color:var(--gold2);font-family:var(--ft);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rm-item.done .rm-num{background:rgba(16,185,129,.2);border-color:var(--green);color:#6ee7b7}
+
+/* ═════ RECTANGULAR LANDSCAPE CERTIFICATE (TRUE DIPLOMA SHAPE, NOT 9:16) ═════ */
+.cert-scroll-wrap{overflow-x:auto;padding-bottom:6px}
+.cert-landscape{
+  width:100%;max-width:780px;min-width:540px;aspect-ratio:16 / 10;margin:0 auto;
+  padding:11px;border-radius:12px;
   background:linear-gradient(135deg,#f5e0a0 0%,#9e7630 22%,#fff3cc 48%,#745218 74%,#d9bc7a 100%);
-  box-shadow:0 24px 65px rgba(0,0,0,.85),0 0 40px rgba(201,169,110,.22);
+  box-shadow:0 22px 60px rgba(0,0,0,.9),0 0 36px rgba(201,169,110,.22);
   position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;overflow:hidden;
-  max-width:760px;margin:0 auto;
 }
-.cert-inner-mat{
-  background:radial-gradient(ellipse at 50% 30%,#171b30 0%,#080a12 85%);
-  border:2px solid rgba(243,216,160,.45);border-radius:8px;padding:28px 24px;
-  position:relative;overflow:hidden;
+.cert-mat{
+  width:100%;height:100%;
+  background:radial-gradient(ellipse at 50% 35%,#171c32 0%,#070910 88%);
+  border:2px solid rgba(245,220,164,.5);border-radius:7px;padding:22px 30px;
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
 }
-.cert-inner-mat::before{
-  content:'';position:absolute;inset:8px;border:1px dashed rgba(201,169,110,.35);border-radius:4px;pointer-events:none;
-}
-/* Blurred actual certificate content underneath */
-.cert-blurred-canvas{
-  filter:blur(5.2px);-webkit-filter:blur(5.2px);
-  opacity:.82;pointer-events:none;text-align:center;
-  transition:filter .35s ease;
-}
-.cert-top-crest{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}
-.cert-top-crest img{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--gold)}
-.cert-org{font-family:var(--ft);font-size:.85rem;letter-spacing:4px;color:var(--gold2)}
-.cert-heading{font-family:var(--ft);font-size:clamp(1.2rem,3.5vw,1.8rem);font-weight:900;color:#fff;letter-spacing:3px;margin:6px 0}
-.cert-sub{font-family:var(--fi);font-style:italic;font-size:1rem;color:var(--gold2);margin-bottom:14px}
-.cert-recipient-row{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0;flex-wrap:wrap}
-.cert-user-photo{width:84px;height:84px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;box-shadow:0 0 25px rgba(201,169,110,.45)}
-.cert-recipient-name{font-family:var(--ft);font-size:clamp(1.35rem,4vw,2.1rem);font-weight:900;color:var(--gold2);letter-spacing:2px;border-bottom:2px solid var(--gold);padding-bottom:4px}
-.cert-body-txt{font-family:var(--fi);font-size:.95rem;color:#d6d3cd;max-width:540px;margin:10px auto 18px;line-height:1.6}
-.cert-footer-row{display:flex;justify-content:space-around;align-items:flex-end;margin-top:20px;padding-top:12px;gap:16px}
-.cert-sig{font-family:'Great Vibes',cursive;font-size:1.55rem;color:var(--gold2)}
-.cert-seal{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle,#fff2be 0%,#c9a96e 60%,#6e4f16 100%);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-family:var(--ft);font-size:.5rem;font-weight:900;color:#111;text-align:center;line-height:1.15;box-shadow:0 4px 18px rgba(0,0,0,.7)}
+.cert-mat::before{content:'';position:absolute;inset:8px;border:1px dashed rgba(201,169,110,.35);pointer-events:none}
+.cert-blur-layer{filter:blur(4.6px);-webkit-filter:blur(4.6px);opacity:.84;pointer-events:none;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.cert-hdr-row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(201,169,110,.3);padding-bottom:8px}
+.cert-crest{display:flex;align-items:center;gap:10px}
+.cert-crest img{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--gold)}
+.cert-mid-row{display:flex;align-items:center;gap:22px;margin:auto 0;padding:8px 0}
+.cert-avatar{width:88px;height:88px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;flex-shrink:0;box-shadow:0 0 24px rgba(201,169,110,.5)}
+.cert-ftr-row{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid rgba(201,169,110,.25);padding-top:8px}
+.cert-sig{font-family:'Great Vibes',cursive;font-size:1.45rem;color:var(--gold2);line-height:1}
+.cert-seal{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#fff2be 0%,#c9a96e 62%,#6e4f16 100%);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-family:var(--ft);font-size:.44rem;font-weight:900;color:#111;text-align:center;line-height:1.1}
+.cert-veil{position:absolute;inset:0;z-index:10;background:radial-gradient(circle,rgba(6,8,16,.28) 0%,rgba(4,5,10,.68) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+.cert-lock-ico{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#9a722a);color:#000;font-size:1.3rem;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 0 30px rgba(201,169,110,.8);margin-bottom:8px}
 
-/* Lock Overlay on Top of Certificate */
-.cert-lock-veil{
-  position:absolute;inset:0;z-index:10;
-  background:radial-gradient(circle at 50% 50%,rgba(8,10,18,.35) 0%,rgba(5,6,11,.72) 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;
+/* ═════ VANELSY AI ✨ — FLOATING LAUNCHER & FULL-SCREEN OTHERWORLDLY COACH ═════ */
+#vanelsy-fab{
+  position:fixed;bottom:22px;right:18px;z-index:900;
+  padding:11px 18px 11px 13px;border-radius:999px;
+  background:linear-gradient(135deg,#ec4899,#8b5cf6,#c9a96e);background-size:200% 200%;
+  animation: auroraBreath 4s ease infinite alternate, floatSlow 4s ease-in-out infinite;
+  border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:700;font-size:.8rem;
+  display:none;align-items:center;gap:10px;box-shadow:0 12px 35px rgba(236,72,153,.45);
 }
-.cert-lock-badge{
-  width:64px;height:64px;border-radius:50%;
-  background:linear-gradient(135deg,var(--gold),#9a722a);
-  color:#000;font-size:1.5rem;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 35px rgba(201,169,110,.75);margin-bottom:12px;border:2px solid #fff;
-}
-.cert-lock-title{font-family:var(--ft);font-size:1rem;color:var(--gold2);letter-spacing:2px;text-shadow:0 2px 10px #000}
-.cert-lock-sub{font-size:.78rem;color:#e5e2dc;max-width:420px;margin-top:5px;text-shadow:0 2px 8px #000;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:12px;border:1px solid var(--bdr2)}
+#vanelsy-fab .v-orb{width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:.95rem}
 
-/* BOBBY AI MENTOR */
-.mentor-msgs{height:350px;overflow-y:auto;background:var(--surface);border:1px solid var(--bdr);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
-.b-msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:.82rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
-.b-msg.ai{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);color:var(--t1);align-self:flex-start;border-bottom-left-radius:4px}
-.b-msg.user{background:linear-gradient(135deg,var(--gold),#d9b36c);color:#000;font-weight:600;align-self:flex-end;border-bottom-right-radius:4px}
-.b-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}
-.b-chips::-webkit-scrollbar{display:none}
-.b-chip{padding:6px 11px;border-radius:12px;background:var(--card);border:1px solid var(--bdr);font-size:.7rem;color:var(--gold2);white-space:nowrap;flex-shrink:0}
-.b-chip:hover{border-color:var(--gold)}
+#vanelsy-world{
+  position:fixed;inset:0;z-index:2500;display:none;flex-direction:column;
+  background:radial-gradient(ellipse at 20% 10%,rgba(244,114,182,.16),transparent 55%),
+             radial-gradient(ellipse at 80% 90%,rgba(168,85,247,.16),transparent 55%),
+             radial-gradient(ellipse at 50% 50%,#0d0818 0%,#040308 100%);
+}
+#vanelsy-world.on{display:flex;animation:popIn .28s ease}
+.vw-hdr{padding:14px 18px;background:rgba(18,12,30,.9);border-bottom:1px solid rgba(244,114,182,.3);display:flex;align-items:center;justify-content:space-between;gap:12px;backdrop-filter:blur(16px)}
+.vw-brand{display:flex;align-items:center;gap:12px}
+.vw-gem{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#f472b6,#a855f7,#c9a96e);display:flex;align-items:center;justify-content:center;font-size:1.15rem;color:#fff;box-shadow:0 0 24px rgba(244,114,182,.5)}
+.vw-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;max-width:860px;width:100%;margin:0 auto}
+.v-bub{max-width:85%;padding:13px 16px;border-radius:18px;font-size:.85rem;line-height:1.62;white-space:pre-wrap;word-break:break-word}
+.v-bub.ai{background:linear-gradient(145deg,rgba(244,114,182,.13),rgba(168,85,247,.1));border:1px solid rgba(244,114,182,.32);color:#fdf2f8;align-self:flex-start;border-bottom-left-radius:4px}
+.v-bub.user{background:linear-gradient(135deg,var(--gold),#e5c178);color:#000;font-weight:600;align-self:flex-end;border-bottom-right-radius:4px}
+.vw-ftr{padding:12px 16px 20px;background:rgba(14,10,24,.94);border-top:1px solid rgba(244,114,182,.24)}
+.vw-ftr-inner{max-width:860px;margin:0 auto}
+.v-chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:9px;scrollbar-width:none}
+.v-chips::-webkit-scrollbar{display:none}
+.v-chip{padding:6px 12px;border-radius:99px;background:rgba(244,114,182,.12);border:1px solid rgba(244,114,182,.35);color:#fbcfe8;font-size:.72rem;white-space:nowrap;flex-shrink:0}
+.v-chip:hover{background:var(--rose);color:#000}
+
+/* ═════ SUPERVISOR ADMIN COMMAND WORLD (PHILIP-CEO-2026) ═════ */
+#supervisor-world{
+  position:fixed;inset:0;z-index:2600;display:none;flex-direction:column;
+  background:radial-gradient(ellipse at 50% 0%,rgba(201,169,110,.16),#04050a 70%);
+  overflow-y:auto;padding:18px 16px 80px;
+}
+#supervisor-world.on{display:flex;animation:popIn .25s ease}
+.sup-container{max-width:920px;width:100%;margin:0 auto}
 
 /* MODALS */
-.modal-bg{display:none;position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:14px}
+.modal-bg{display:none;position:fixed;inset:0;z-index:2200;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:14px}
 .modal-bg.on{display:flex}
-.modal-card{width:100%;max-width:550px;background:var(--panel);border:1px solid var(--gold);border-radius:20px;padding:22px;max-height:92vh;overflow-y:auto}
-.f-lbl{display:block;font-size:.7rem;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin:10px 0 4px;font-weight:600}
+.modal-card{width:100%;max-width:540px;background:var(--panel);border:1px solid var(--gold);border-radius:22px;padding:22px;max-height:92vh;overflow-y:auto}
+.f-lbl{display:block;font-size:.69rem;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin:10px 0 4px;font-weight:600}
 </style>
 </head>
 <body>
 
+<div class="aurora-glow"></div>
+<canvas id="ambient-fx"></canvas>
+
 <!-- ══════════════════════════════════════════════════════════════
-     PIN LOGIN SCREEN
+     STRICT PIN LOGIN GATE (EMPTY INPUT — NO PRE-FILLED PIN)
 ══════════════════════════════════════════════════════════════ -->
 <div id="pin-gate">
   <div class="pin-box">
     <div class="pin-logo"><img src="https://i.postimg.cc/8cNLwzjz/IMG-20251229-124110-433.png" alt="Elvion AI"></div>
     <div class="pin-ttl">ELVION INTERN PORTAL</div>
-    <div class="pin-sub">Welcome back! Enter your unique <b>ELV Intern PIN</b> to access your tasks, scores, certificate vault, and compensation wallet.</div>
-    <input type="text" class="inp" id="pin-inp" value="ELV-CHIOMA" placeholder="e.g. ELV-CHIOMA" style="text-align:center;font-family:var(--fc);font-size:1rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px" onkeydown="if(event.key==='Enter')unlockInternPortal()">
-    <button class="btn prim" style="width:100%;padding:13px" onclick="unlockInternPortal()"><i class="fa-solid fa-unlock-keyhole"></i> Open My Dashboard</button>
-    <div id="pin-err" style="color:var(--red);font-size:.76rem;margin-top:10px"></div>
+    <div class="pin-sub">Enter your private <b>ELV Intern PIN</b> to unlock your dashboard, or enter the Supervisor Passcode.</div>
+    <input type="password" class="inp" id="pin-inp" value="" placeholder="Enter secret PIN…" autocomplete="off" style="text-align:center;font-family:var(--fc);font-size:1rem;letter-spacing:3px;margin-bottom:12px" onkeydown="if(event.key==='Enter')unlockInternPortal()">
+    <button class="btn prim" style="width:100%;padding:13px" onclick="unlockInternPortal()"><i class="fa-solid fa-key"></i> Authenticate & Enter</button>
+    <div id="pin-err" style="color:var(--red);font-size:.76rem;margin-top:11px"></div>
   </div>
 </div>
 
@@ -226,47 +261,45 @@ button{cursor:pointer}
       <div class="brand-logo"><img src="https://i.postimg.cc/8cNLwzjz/IMG-20251229-124110-433.png" alt="Elvion AI"></div>
       <div>
         <h1>ELVION INTERN PORTAL</h1>
-        <small id="top-cohort">AI Product Management & Prompt Engineering Track</small>
+        <small id="top-cohort">AI Product Management & Prompt Engineering</small>
       </div>
     </div>
-    <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
-      <button class="btn" id="notif-btn" onclick="enableInternNotifications()"><i class="fa-solid fa-bell"></i> Alerts</button>
-      <button class="btn pur" onclick="document.getElementById('mentor-section').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-robot"></i> Bobby Coach</button>
-      <button class="btn" onclick="lockPortal()" title="Lock Portal"><i class="fa-solid fa-right-from-bracket"></i></button>
+
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn rose" onclick="openVanelsyWorld()"><i class="fa-solid fa-wand-magic-sparkles"></i> Vanelsy AI</button>
+      <div class="menu-wrap">
+        <button class="dots-btn" onclick="toggleDotsMenu(event)" title="Menu"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+        <div class="dots-menu" id="dots-menu">
+          <a class="dm-item" href="https://elvionai.com.ng/" target="_blank"><i class="fa-solid fa-house"></i> Elvion AI Homepage</a>
+          <a class="dm-item" href="https://elvionai.com.ng/philadelphia.html" target="_blank"><i class="fa-solid fa-comments"></i> Chat Philadelphia AI</a>
+          <a class="dm-item" href="https://elvionai.com.ng/university.html" target="_blank"><i class="fa-solid fa-graduation-cap"></i> Elvion University</a>
+          <a class="dm-item" href="https://elvionai.com.ng/blog.html" target="_blank"><i class="fa-solid fa-newspaper"></i> Elvion AI Blog</a>
+          <button class="dm-item" onclick="enableInternNotifications()"><i class="fa-solid fa-bell"></i> Enable Task Alerts</button>
+          <div style="height:1px;background:var(--bdr);margin:3px 0"></div>
+          <button class="dm-item" onclick="promptSupervisorWorld()"><i class="fa-solid fa-user-shield"></i> Supervisor Command</button>
+          <button class="dm-item" style="color:var(--red)" onclick="lockPortal()"><i class="fa-solid fa-right-from-bracket" style="color:var(--red)"></i> Lock Portal</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- ACTIVE SPRINT LIVE COUNTDOWN BANNER -->
-  <div class="sprint-banner" id="sprint-banner">
-    <div class="sprint-left">
-      <span class="sprint-tag"><i class="fa-solid fa-fire"></i> Active Task Sprint · Reward: +$1.20</span>
-      <div class="sprint-title" id="sp-title">TASK-05: Master Default Memory Prompt & Personal AI Executive Assistant Website</div>
-      <div class="sprint-sub">Complete and submit before the sprint timer expires to unlock your +$1.20 bonus and cross the $3.27 milestone!</div>
-    </div>
-    <div class="timer-boxes">
-      <div class="tbox"><strong id="cd-d">00</strong><small>Days</small></div>
-      <div class="tbox"><strong id="cd-h">00</strong><small>Hours</small></div>
-      <div class="tbox"><strong id="cd-m">00</strong><small>Mins</small></div>
-      <div class="tbox"><strong id="cd-s">00</strong><small>Secs</small></div>
-    </div>
-  </div>
-
-  <!-- PROFILE + TIMELINE & COMPENSATION WALLET -->
-  <div class="hero-grid">
-    <!-- Left: Intern Profile & 3-Month Countdown -->
-    <div class="box">
+  <!-- 1. HER PROFILE IS THE VERY FIRST THING SHE SEES (WITH EDIT PROFILE BUTTON) -->
+  <section class="box profile-hero reveal">
+    <div>
       <div class="intern-head">
         <img class="intern-av" id="ui-avatar" src="https://i.postimg.cc/zDWrdKDs/Screenshot-20261128-202031-Chrome.jpg" alt="Vanelsa Chioma Ohaeche">
-        <div style="flex:1;min-width:200px">
+        <div style="flex:1;min-width:210px">
           <div class="intern-name">
             <span id="ui-name">Vanelsa Chioma Ohaeche</span>
-            <a href="https://www.linkedin.com/in/chioma-ohaeche/" target="_blank" class="sbadge" style="background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.35);text-decoration:none"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <button class="btn" style="padding:3px 9px;font-size:.63rem" onclick="openEditProfileModal()"><i class="fa-solid fa-pen"></i> Edit Profile</button>
+            <a id="ui-linkedin" href="https://www.linkedin.com/in/chioma-ohaeche/" target="_blank" class="sbadge" style="background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.35);text-decoration:none"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
           </div>
           <div class="intern-role" id="ui-role">AI Product Management, Prompt Engineering & Executive Operations Intern</div>
+          <div class="intern-bio" id="ui-bio">"Combining Executive Operations & Product Management with hands-on AI Prompt Engineering to solve real-world problems globally."</div>
           <div class="cred-pills">
             <span class="cred-pill"><i class="fa-solid fa-certificate"></i> AWS & Udacity GenAI Certified</span>
             <span class="cred-pill"><i class="fa-solid fa-medal"></i> AWS AI & ML Scholar (Smart Budget Buddy)</span>
-            <span class="cred-pill"><i class="fa-solid fa-user-check"></i> Mentor: Kolade Philip Ogunlana</span>
+            <span class="cred-pill"><i class="fa-solid fa-user-tie"></i> Mentor: Kolade Philip Ogunlana</span>
           </div>
         </div>
       </div>
@@ -284,24 +317,24 @@ button{cursor:pointer}
         <div class="tl-pills">
           <div class="tl-pill"><strong id="ui-days-done">39</strong><small>Days Done</small></div>
           <div class="tl-pill"><strong id="ui-days-left" style="color:var(--gold2)">53</strong><small>Days Left</small></div>
-          <div class="tl-pill"><strong id="ui-duration">92 Days</strong><small>3-Mo Track</small></div>
+          <div class="tl-pill"><strong id="ui-duration">92 Days</strong><small>Duration</small></div>
         </div>
       </div>
     </div>
 
-    <!-- Right: Smart Compensation Wallet ($2.07 Airtime vs $5.00+ Bank Transfer) -->
-    <div class="box wallet-box">
+    <!-- Compensation Wallet ($2.07 @ 1,362.38 NGN/$) -->
+    <div class="wallet-box">
       <div>
-        <div class="w-top">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
           <div>
             <div class="w-lbl"><i class="fa-solid fa-wallet"></i> Earned Compensation</div>
             <div class="w-amt" id="ui-bal-usd">$2.07</div>
-            <div class="w-ngn" id="ui-bal-ngn">≈ ₦3,312</div>
+            <div class="w-ngn" id="ui-bal-ngn">≈ ₦2,820.13</div>
           </div>
-          <span class="sbadge passed" id="ui-tier-badge">Airtime Tier</span>
+          <span class="sbadge pending" id="ui-tier-badge">Airtime Tier</span>
         </div>
 
-        <div class="w-tier-box" id="ui-tier-note">
+        <div class="w-tier-box">
           <div style="display:flex;justify-content:space-between;margin-bottom:4px">
             <span>Direct Bank Cash Unlock ($5.00 min)</span>
             <strong style="color:var(--gold2)" id="ui-tier-pct">41%</strong>
@@ -313,58 +346,35 @@ button{cursor:pointer}
 
       <div id="ui-withdraw-actions" style="display:flex;flex-direction:column;gap:8px"></div>
     </div>
+  </section>
+
+  <!-- 2. ACTIVE SPRINT COUNTDOWN BANNER -->
+  <div class="sprint-banner reveal">
+    <div style="flex:1;min-width:240px">
+      <span class="sprint-tag"><i class="fa-solid fa-fire"></i> Active Task Sprint · Reward: +$1.20</span>
+      <div style="font-family:var(--ft);font-size:.95rem;color:var(--t1);margin-bottom:3px">TASK-05: 3,000+ Word Master 'Default Memory' for Professional Graphic Design AI</div>
+      <div style="font-size:.75rem;color:var(--t2)">Train an AI to master Book Covers, Print/Photography Flyers, Hairdressing & Beauty Ads, Logos, and Commercial Layouts.</div>
+    </div>
+    <div class="timer-boxes">
+      <div class="tbox"><strong id="cd-d">00</strong><small>Days</small></div>
+      <div class="tbox"><strong id="cd-h">00</strong><small>Hours</small></div>
+      <div class="tbox"><strong id="cd-m">00</strong><small>Mins</small></div>
+      <div class="tbox"><strong id="cd-s">00</strong><small>Secs</small></div>
+    </div>
   </div>
 
-  <!-- PERFORMANCE KPI STRIP -->
-  <div class="kpi-grid">
+  <!-- 3. KPI STRIP -->
+  <div class="kpi-grid reveal">
     <div class="kcard"><small><span>Assigned Tasks</span><i class="fa-solid fa-list-check" style="color:var(--gold)"></i></small><strong id="kpi-total">5</strong></div>
     <div class="kcard"><small><span>Tasks Passed</span><i class="fa-solid fa-circle-check" style="color:var(--green)"></i></small><strong id="kpi-passed" style="color:var(--green)">3</strong></div>
     <div class="kcard"><small><span>Action / Redo</span><i class="fa-solid fa-rotate-left" style="color:var(--red)"></i></small><strong id="kpi-redo" style="color:var(--red)">1</strong></div>
-    <div class="kcard"><small><span>Avg Quality Score</span><i class="fa-solid fa-star" style="color:var(--gold)"></i></small><strong id="kpi-avg" style="color:var(--gold2)">9.5 / 10</strong></div>
+    <div class="kcard"><small><span>Quality Score</span><i class="fa-solid fa-star" style="color:var(--gold)"></i></small><strong id="kpi-avg" style="color:var(--gold2)">9.5 / 10</strong></div>
   </div>
 
-  <!-- PERSONAL MENTORSHIP ROADMAP (FROM MR. PHILIP'S OCT 24 PROMISE) -->
-  <section class="box" style="margin-bottom:18px">
-    <div class="box-hdr" style="margin-bottom:10px">
-      <div class="box-ttl"><i class="fa-solid fa-compass"></i> Your 4-Pillar AI Product & Prompt Engineering Mastery Roadmap</div>
-      <small style="font-size:.7rem;color:var(--t2)">Positioning you for high-paying international remote AI & Product roles</small>
-    </div>
-    <div class="roadmap-grid">
-      <div class="rm-item done">
-        <div class="rm-num"><i class="fa-solid fa-check"></i></div>
-        <div>
-          <strong style="font-size:.82rem;color:var(--t1)">1. AI Product Audit & Policy Strategy</strong>
-          <div style="font-size:.72rem;color:var(--t2);margin-top:2px">Completed 10-Persona QA Audit, 2hr 8min CEO Strategy Call, `hello@elvionai.com.ng` migration & 9-Page Competitive Policy Benchmark.</div>
-        </div>
-      </div>
-      <div class="rm-item">
-        <div class="rm-num">2</div>
-        <div>
-          <strong style="font-size:.82rem;color:var(--gold2)">2. Master `DEFAULT_MEMORY` Prompt Engineering (Active)</strong>
-          <div style="font-size:.72rem;color:var(--t2);margin-top:2px">Learn to architect lengthy, production-grade AI system prompts and behavioral memories that make an AI 100x smarter.</div>
-        </div>
-      </div>
-      <div class="rm-item">
-        <div class="rm-num">3</div>
-        <div>
-          <strong style="font-size:.82rem;color:var(--t1)">3. Build Your Own AI & Teach Others on Telegram</strong>
-          <div style="font-size:.72rem;color:var(--t2);margin-top:2px">Configure your own custom AI identity and create a repeatable guide teaching creators how to build theirs on Telegram.</div>
-        </div>
-      </div>
-      <div class="rm-item">
-        <div class="rm-num">4</div>
-        <div>
-          <strong style="font-size:.82rem;color:var(--t1)">4. Personal AI-Integrated Portfolio & Landing Page</strong>
-          <div style="font-size:.72rem;color:var(--t2);margin-top:2px">Develop and deploy your own high-converting Executive Assistant & AI Product Manager website to stand out to global employers.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ASSIGNED TASKS, SCORES, REMARKS & DOWNLOADABLE DELIVERABLES -->
-  <section class="box" style="margin-bottom:20px">
+  <!-- 4. ASSIGNED TASKS WITH PAGINATION -->
+  <section class="box reveal">
     <div class="box-hdr">
-      <div class="box-ttl"><i class="fa-solid fa-clipboard-check"></i> Assigned Tasks, Scores, Deliverables & Supervisor Remarks</div>
+      <div class="box-ttl"><i class="fa-solid fa-clipboard-check"></i> Assigned Tasks, Scores & Deliverables</div>
       <div class="ftabs">
         <button class="ftab on" onclick="filterTasks('all',this)">All (<span id="fc-all">0</span>)</button>
         <button class="ftab" onclick="filterTasks('pending',this)">Active Sprint (<span id="fc-pending">0</span>)</button>
@@ -373,113 +383,259 @@ button{cursor:pointer}
       </div>
     </div>
     <div class="task-list" id="task-list"></div>
+    <div class="pager-bar" id="task-pager"></div>
   </section>
 
-  <!-- ═════ GOLD-EDGED BLURRED CERTIFICATE VAULT (UNLOCKS JAN 20, 2027) ═════ -->
-  <section class="box" style="margin-bottom:20px">
+  <!-- 5. 7-STAGE MASTERY ROADMAP (4 VISIBLE + 3 LOCKED) -->
+  <section class="box reveal">
     <div class="box-hdr">
-      <div class="box-ttl"><i class="fa-solid fa-award"></i> Official Elvion AI Graduation Certificate Vault</div>
-      <span class="sbadge pending"><i class="fa-solid fa-lock"></i> Unlocks Jan 20, 2027</span>
+      <div class="box-ttl"><i class="fa-solid fa-compass"></i> 7-Stage AI Product & Prompt Engineering Mastery Roadmap</div>
+      <small style="font-size:.7rem;color:var(--t2)">Complete all 7 stages to unlock graduation honors</small>
     </div>
-
-    <div class="cert-outer-frame" onclick="openCertLockModal()" oncontextmenu="return false">
-      <div class="cert-inner-mat">
-        <!-- Blurred Preview of Her Real Certificate -->
-        <div class="cert-blurred-canvas">
-          <div class="cert-top-crest">
-            <img src="https://i.postimg.cc/8cNLwzjz/IMG-20251229-124110-433.png" alt="Elvion AI">
-            <div class="cert-org">ELVION AI · SOVEREIGN DIVISION</div>
-          </div>
-          <div class="cert-heading">CERTIFICATE OF EXCELLENCE</div>
-          <div class="cert-sub">In AI Product Management, Prompt Engineering & Executive Operations</div>
-          <div class="cert-recipient-row">
-            <img class="cert-user-photo" src="https://i.postimg.cc/zDWrdKDs/Screenshot-20261128-202031-Chrome.jpg" alt="Vanelsa Chioma Ohaeche">
-            <div class="cert-recipient-name">VANELSA CHIOMA OHAECHE</div>
-          </div>
-          <div class="cert-body-txt">
-            This certifies that <strong>Vanelsa Chioma Ohaeche</strong> has successfully completed the intensive 3-Month AI Product Management, Prompt Engineering, Competitive Policy Benchmarking & Executive Operations Internship at <strong>Elvion AI (elvionai.com.ng)</strong> with Distinction.
-          </div>
-          <div class="cert-footer-row">
-            <div>
-              <div class="cert-sig">Kolade Philip Ogunlana</div>
-              <div style="font-size:.65rem;color:var(--gold);letter-spacing:1px;border-top:1px solid rgba(201,169,110,.4);padding-top:3px">KOLADE PHILIP OGUNLANA · FOUNDER & CEO, ELVION AI</div>
-            </div>
-            <div class="cert-seal">ELVION AI<br>VERIFIED<br>HONORS<br>2027</div>
-            <div>
-              <div style="font-family:var(--fc);font-size:.75rem;color:var(--gold2)">JAN 20, 2027</div>
-              <div style="font-size:.65rem;color:var(--gold);letter-spacing:1px;border-top:1px solid rgba(201,169,110,.4);padding-top:3px">CREDENTIAL ID: ELV-PM-2027-VCO</div>
-            </div>
-          </div>
+    <div class="roadmap-grid">
+      <div class="rm-item done">
+        <div class="rm-num"><i class="fa-solid fa-check"></i></div>
+        <div>
+          <strong style="font-size:.81rem;color:var(--t1)">Stage 1: AI Product Audit & Policy Strategy</strong>
+          <div style="font-size:.71rem;color:var(--t2);margin-top:2px">10-Persona QA Audit, 2hr 8min CEO Strategy Call, `hello@elvionai.com.ng` migration & 9-Page Policy Benchmark.</div>
         </div>
-
-        <!-- Frosted Security Lock Veil -->
-        <div class="cert-lock-veil">
-          <div class="cert-lock-badge"><i class="fa-solid fa-lock"></i></div>
-          <div class="cert-lock-title">OFFICIAL CERTIFICATE SEALED UNTIL GRADUATION</div>
-          <div class="cert-lock-sub" id="cert-lock-sub">
-            Your custom gold-foil certificate & international recommendation letter are being forged. Tap to view unlock status.
-          </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-num">2</div>
+        <div>
+          <strong style="font-size:.81rem;color:var(--gold2)">Stage 2: 3,000+ Word Graphic Design `DEFAULT_MEMORY` (Active)</strong>
+          <div style="font-size:.71rem;color:var(--t2);margin-top:2px">Architect a master system prompt teaching AI professional Book Covers, Print/Photo Flyers, Hairdressing Ads & Logos.</div>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-num">3</div>
+        <div>
+          <strong style="font-size:.81rem;color:var(--t1)">Stage 3: Build Your Custom AI & Telegram Creator Guide</strong>
+          <div style="font-size:.71rem;color:var(--t2);margin-top:2px">Create your own custom AI persona and write a step-by-step guide teaching others to build theirs on Telegram.</div>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-num">4</div>
+        <div>
+          <strong style="font-size:.81rem;color:var(--t1)">Stage 4: Personal AI Executive Portfolio & Landing Page</strong>
+          <div style="font-size:.71rem;color:var(--t2);margin-top:2px">Build and deploy your own high-converting Executive Assistant & AI Product Manager website on Elvion Studio.</div>
+        </div>
+      </div>
+      <div class="rm-item locked">
+        <div class="rm-num"><i class="fa-solid fa-lock"></i></div>
+        <div>
+          <strong style="font-size:.81rem;color:var(--t2)">Stage 5: Multi-Agent Workflow & Executive Automation</strong>
+          <div style="font-size:.7rem;color:var(--t3);margin-top:2px">Locked · Unlocks after Stage 4 completion.</div>
+        </div>
+      </div>
+      <div class="rm-item locked">
+        <div class="rm-num"><i class="fa-solid fa-lock"></i></div>
+        <div>
+          <strong style="font-size:.81rem;color:var(--t2)">Stage 6: Live Product Growth Sprint & User Retention</strong>
+          <div style="font-size:.7rem;color:var(--t3);margin-top:2px">Locked · Unlocks after Stage 5 completion.</div>
+        </div>
+      </div>
+      <div class="rm-item locked" style="grid-column:1 / -1">
+        <div class="rm-num"><i class="fa-solid fa-lock"></i></div>
+        <div>
+          <strong style="font-size:.81rem;color:var(--t2)">Stage 7: Final Capstone Defense & International Remote Career Placement Prep</strong>
+          <div style="font-size:.7rem;color:var(--t3);margin-top:2px">Locked · Unlocks final 4K Diploma & CEO Recommendation Letter on Graduation Day.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- BOBBY AI INTERN COACH (FREE / 0 CREDITS, TRAINED ON HER FULL STORY) -->
-  <section class="box" id="mentor-section">
+  <!-- 6. RECTANGULAR LANDSCAPE CERTIFICATE VAULT (16:10 DIPLOMA PROPORTION) -->
+  <section class="box reveal">
     <div class="box-hdr">
-      <div class="box-ttl"><i class="fa-solid fa-robot" style="color:var(--pur)"></i> Bobby AI — Your Personal Intern Mentor & Prompt Engineering Coach</div>
-      <span class="sbadge" style="background:rgba(139,92,246,.16);color:#c4b5fd;border:1px solid rgba(139,92,246,.35)">Trained on Your Journey · Free</span>
-    </div>
-    <p style="font-size:.78rem;color:var(--t2);margin-bottom:10px">
-      Bobby knows your Executive Assistant & Product Management background, your AWS/Udacity milestones, your 9-page Privacy Policy benchmark, and Mr. Philip's mentorship roadmap for you. Ask him to coach you on <b>TASK-05 (Default Memory Prompting & Landing Page)</b> or <b>TASK-04 (Elvion LinkedIn Page)</b>!
-    </p>
-
-    <div id="bobby-auth-bar" style="display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.35);border-radius:12px;margin-bottom:10px;flex-wrap:wrap">
-      <span style="font-size:.76rem;color:#ddd6fe"><i class="fa-solid fa-bolt"></i> Connect your Elvion Google account once (`vanelsauche20@gmail.com`) to enable live AI coaching (0 credits).</span>
-      <button class="btn pur" style="padding:7px 13px;font-size:.73rem" onclick="connectGoogleForBobby()"><i class="fa-brands fa-google"></i> Connect Free</button>
+      <div class="box-ttl"><i class="fa-solid fa-award"></i> Official Graduation Certificate Vault</div>
+      <span class="sbadge pending"><i class="fa-solid fa-lock"></i> Unlocks Jan 20, 2027</span>
     </div>
 
-    <div class="b-chips" id="bobby-chips"></div>
-    <div class="mentor-msgs" id="bobby-msgs"></div>
-    <div style="display:flex;gap:8px">
-      <input type="text" class="inp" id="bobby-inp" placeholder="Ask Bobby to teach you Default Memory prompting, write your LinkedIn bio, or plan your portfolio site…" onkeydown="if(event.key==='Enter')sendBobbyIntern()">
-      <button class="btn prim" id="bobby-send-btn" onclick="sendBobbyIntern()"><i class="fa-solid fa-paper-plane"></i></button>
+    <div class="cert-scroll-wrap">
+      <div class="cert-landscape" onclick="openCertLockModal()" oncontextmenu="return false">
+        <div class="cert-mat">
+          <div class="cert-blur-layer">
+            <div class="cert-hdr-row">
+              <div class="cert-crest">
+                <img src="https://i.postimg.cc/8cNLwzjz/IMG-20251229-124110-433.png" alt="Elvion AI">
+                <div>
+                  <div style="font-family:var(--ft);font-size:.78rem;letter-spacing:3px;color:var(--gold2)">ELVION AI · SOVEREIGN DIVISION</div>
+                  <div style="font-size:.58rem;color:var(--t2);letter-spacing:1.5px">LAGOS, NIGERIA · ELVIONAI.COM.NG</div>
+                </div>
+              </div>
+              <div style="font-family:var(--fc);font-size:.66rem;color:var(--gold)">ID: ELV-PM-2027-VCO</div>
+            </div>
+
+            <div class="cert-mid-row">
+              <img class="cert-avatar" id="cert-av-img" src="https://i.postimg.cc/zDWrdKDs/Screenshot-20261128-202031-Chrome.jpg" alt="Chioma">
+              <div style="text-align:left;flex:1">
+                <div style="font-family:var(--ft);font-size:.72rem;letter-spacing:3px;color:var(--gold)">CERTIFICATE OF DISTINCTION</div>
+                <div style="font-family:var(--ft);font-size:1.65rem;font-weight:900;color:var(--gold2);letter-spacing:2px;margin:2px 0 6px;border-bottom:1.5px solid var(--gold);display:inline-block" id="cert-rec-name">VANELSA CHIOMA OHAECHE</div>
+                <div style="font-family:var(--fi);font-size:.92rem;color:#ddd9d0;line-height:1.45">
+                  Has successfully completed the 3-Month Executive Internship in <strong>AI Product Management, Master Prompt Engineering & Graphic Design Systems</strong> at Elvion AI.
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-ftr-row">
+              <div>
+                <div class="cert-sig">Kolade Philip Ogunlana</div>
+                <div style="font-size:.58rem;color:var(--gold);letter-spacing:1.2px;border-top:1px solid rgba(201,169,110,.4);padding-top:2px;margin-top:2px">KOLADE PHILIP OGUNLANA · FOUNDER & CEO</div>
+              </div>
+              <div class="cert-seal">ELVION AI<br>HONORS<br>SEAL</div>
+              <div style="text-align:right">
+                <div style="font-family:var(--fc);font-size:.72rem;color:var(--gold2)">JANUARY 20, 2027</div>
+                <div style="font-size:.58rem;color:var(--gold);letter-spacing:1.2px;border-top:1px solid rgba(201,169,110,.4);padding-top:2px;margin-top:2px">GRADUATION DATE</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-veil">
+            <div class="cert-lock-ico"><i class="fa-solid fa-lock"></i></div>
+            <div style="font-family:var(--ft);font-size:.95rem;color:var(--gold2);letter-spacing:2px;text-shadow:0 2px 10px #000">SEALED UNTIL GRADUATION DAY</div>
+            <div id="cert-lock-sub" style="font-size:.75rem;color:#eee;max-width:410px;margin-top:5px;background:rgba(0,0,0,.62);padding:7px 13px;border-radius:10px;border:1px solid var(--bdr2)">
+              Tap to view unlock countdown & credential details.
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
+</div>
 
-  <!-- Discrete Supervisor Config Helper -->
-  <div style="text-align:center;margin-top:26px">
-    <button onclick="openFounderEditor()" style="background:none;border:none;color:var(--t3);font-size:.68rem"><i class="fa-solid fa-lock"></i> Supervisor Config Helper</button>
+<!-- FLOATING VANELSY AI LAUNCHER -->
+<button id="vanelsy-fab" onclick="openVanelsyWorld()">
+  <span class="v-orb"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+  <span>Chat with Vanelsy AI ✨</span>
+</button>
+
+<!-- ══════════════════════════════════════════════════════════════
+     VANELSY AI ✨ — FULL-SCREEN OTHERWORLDLY COACH (MINIMIZABLE & PERSISTENT)
+══════════════════════════════════════════════════════════════ -->
+<div id="vanelsy-world">
+  <header class="vw-hdr">
+    <div class="vw-brand">
+      <div class="vw-gem"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <div>
+        <div style="font-family:var(--ft);font-size:.95rem;color:#fbcfe8;letter-spacing:1.5px;font-weight:700">VANELSY AI ✨</div>
+        <div style="font-size:.66rem;color:#e9d5ff">Your Personal AI Sister & Prompt Coach · Free</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" style="padding:7px 11px;font-size:.72rem;border-color:rgba(244,114,182,.35);color:#fbcfe8" onclick="clearVanelsyChat()" title="Delete chat & start fresh"><i class="fa-solid fa-trash-can"></i> Clear</button>
+      <button class="btn rose" style="padding:7px 13px;font-size:.74rem" onclick="minimizeVanelsyWorld()"><i class="fa-solid fa-down-left-and-up-right-to-center"></i> Minimize</button>
+    </div>
+  </header>
+
+  <div id="vanelsy-auth-bar" style="display:none;align-items:center;justify-content:center;gap:10px;padding:9px 14px;background:rgba(244,114,182,.14);border-bottom:1px solid rgba(244,114,182,.3);font-size:.76rem;color:#fce7f3">
+    <span>Connect your Elvion Google account once to chat live with Vanelsy AI (0 credits).</span>
+    <button class="btn rose" style="padding:5px 11px;font-size:.7rem" onclick="connectGoogleForVanelsy()"><i class="fa-brands fa-google"></i> Connect</button>
+  </div>
+
+  <div class="vw-msgs" id="vanelsy-msgs"></div>
+
+  <footer class="vw-ftr">
+    <div class="vw-ftr-inner">
+      <div class="v-chips" id="vanelsy-chips"></div>
+      <div style="display:flex;gap:8px">
+        <input type="text" class="inp" id="vanelsy-inp" placeholder="Talk to Vanelsy… ask for your 3,000-word Graphic Design prompt structure!" style="border-color:rgba(244,114,182,.35)" onkeydown="if(event.key==='Enter')sendVanelsyMsg()">
+        <button class="btn rose" style="padding:0 18px" onclick="sendVanelsyMsg()"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SUPERVISOR ADMIN COMMAND WORLD (PHILIP-CEO-2026)
+══════════════════════════════════════════════════════════════ -->
+<div id="supervisor-world">
+  <div class="sup-container">
+    <div class="topbar" style="position:static;margin-bottom:18px;border-color:var(--gold)">
+      <div class="brand">
+        <div class="brand-logo"><img src="https://i.postimg.cc/8cNLwzjz/IMG-20251229-124110-433.png" alt=""></div>
+        <div>
+          <h1>SUPERVISOR COMMAND WORLD</h1>
+          <small>Manage Intern Balance, Exchange Rate, Tasks, Scores & Remarks</small>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn green" onclick="downloadUpdatedHTML()"><i class="fa-solid fa-download"></i> Download Updated intern.html</button>
+        <button class="btn prim" onclick="saveAndExitSupervisor()"><i class="fa-solid fa-check"></i> Save & View Dashboard</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-hdr"><div class="box-ttl"><i class="fa-solid fa-user-gear"></i> Intern Profile, Balance & Dates</div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+        <div><label class="f-lbl">Intern Name</label><input class="inp" id="sup-name"></div>
+        <div><label class="f-lbl">Intern Login PIN</label><input class="inp" id="sup-pin"></div>
+        <div><label class="f-lbl">Balance ($ USD)</label><input type="number" step="0.01" class="inp" id="sup-bal"></div>
+        <div><label class="f-lbl">Exchange Rate (₦ / $1)</label><input type="number" step="0.01" class="inp" id="sup-rate"></div>
+        <div><label class="f-lbl">Join Date (YYYY-MM-DD)</label><input class="inp" id="sup-join"></div>
+        <div><label class="f-lbl">Graduation Date (YYYY-MM-DD)</label><input class="inp" id="sup-end"></div>
+        <div><label class="f-lbl">Active Sprint Deadline</label><input class="inp" id="sup-deadline"></div>
+        <div><label class="f-lbl">Role Title</label><input class="inp" id="sup-role"></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-hdr">
+        <div class="box-ttl"><i class="fa-solid fa-list-check"></i> Manage Assigned Tasks, Scores & Remarks</div>
+        <button class="btn prim" onclick="supAddNewTask()"><i class="fa-solid fa-plus"></i> Add New Task</button>
+      </div>
+      <div id="sup-tasks-list" style="display:flex;flex-direction:column;gap:14px"></div>
+    </div>
   </div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════════════
-     MODAL 1: WITHDRAWAL FORM (FORMSPREE: https://formspree.io/f/mldrbpwo)
+     MODALS (EDIT PROFILE, WITHDRAWAL, TASK SUBMISSION, CERT LOCK)
 ══════════════════════════════════════════════════════════════ -->
+<!-- Edit Profile Modal (For Intern) -->
+<div class="modal-bg" id="edit-prof-modal">
+  <div class="modal-card">
+    <div class="box-hdr">
+      <div class="box-ttl"><i class="fa-solid fa-user-pen"></i> Edit My Profile</div>
+      <button class="btn" style="padding:5px 10px" onclick="closeModal('edit-prof-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <label class="f-lbl">Avatar / Photo URL</label>
+    <input class="inp" id="ep-avatar">
+    <label class="f-lbl">Personal Headline / Role Focus</label>
+    <input class="inp" id="ep-role">
+    <label class="f-lbl">Personal Bio / Status Quote</label>
+    <textarea class="inp" id="ep-bio" rows="2"></textarea>
+    <label class="f-lbl">LinkedIn Profile URL</label>
+    <input class="inp" id="ep-linkedin">
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn" style="flex:1" onclick="closeModal('edit-prof-modal')">Cancel</button>
+      <button class="btn prim" style="flex:2" onclick="saveInternProfileEdits()"><i class="fa-solid fa-check"></i> Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Withdrawal Modal (Formspree) -->
 <div class="modal-bg" id="withdraw-modal">
   <div class="modal-card">
     <div class="box-hdr">
       <div class="box-ttl"><i class="fa-solid fa-money-bill-transfer"></i> Request Compensation Payout</div>
       <button class="btn" style="padding:5px 10px" onclick="closeModal('withdraw-modal')"><i class="fa-solid fa-xmark"></i></button>
     </div>
-
     <form id="withdraw-form" action="https://formspree.io/f/mldrbpwo" method="POST">
       <input type="hidden" name="Form_Type" id="wm-form-type" value="Intern Compensation Withdrawal">
       <input type="hidden" name="Intern_Name" id="wm-intern-name" value="">
       <input type="hidden" name="Intern_Email" id="wm-intern-email" value="">
-      <input type="hidden" name="Intern_PIN" id="wm-intern-pin" value="">
       <input type="hidden" name="Balance_USD" id="wm-bal-usd" value="">
       <input type="hidden" name="Balance_NGN" id="wm-bal-ngn" value="">
 
       <div style="padding:12px 14px;background:var(--surface);border:1px solid var(--bdr2);border-radius:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
         <div>
-          <div style="font-size:.66rem;color:var(--t2);text-transform:uppercase">Available Payout Amount</div>
+          <div style="font-size:.66rem;color:var(--t2);text-transform:uppercase">Available Payout</div>
           <div style="font-family:var(--ft);font-size:1.35rem;color:var(--gold2);font-weight:700" id="wm-display-amt">$2.07</div>
         </div>
         <span class="sbadge passed" id="wm-mode-badge">Mobile Airtime</span>
       </div>
 
-      <!-- AIRTIME FIELDS (Shown when balance < $5.00 or Airtime selected) -->
       <div id="wm-airtime-fields">
         <label class="f-lbl">Mobile Network Provider</label>
         <select class="inp" name="Mobile_Network" id="wm-network">
@@ -489,24 +645,21 @@ button{cursor:pointer}
           <option value="9mobile">9mobile</option>
         </select>
         <label class="f-lbl">Mobile Phone Number (for Airtime)</label>
-        <input type="tel" class="inp" name="Mobile_Phone_Number" id="wm-phone" value="08183912103" placeholder="e.g. 0818 391 2103">
+        <input type="tel" class="inp" name="Mobile_Phone_Number" id="wm-phone" value="08183912103">
       </div>
 
-      <!-- BANK ACCOUNT FIELDS (Shown when balance >= $5.00) -->
       <div id="wm-bank-fields" style="display:none">
         <label class="f-lbl">Bank Name</label>
-        <input type="text" class="inp" name="Bank_Name" id="wm-bank" placeholder="e.g. GTBank, OPay, Zenith, Kuda, Access">
+        <input type="text" class="inp" name="Bank_Name" id="wm-bank" placeholder="e.g. GTBank, OPay, Zenith, Kuda">
         <label class="f-lbl">Account Holder Name</label>
-        <input type="text" class="inp" name="Account_Name" id="wm-acc-name" value="Vanelsa Chioma Ohaeche" placeholder="Full name on bank account">
+        <input type="text" class="inp" name="Account_Name" id="wm-acc-name" value="Vanelsa Chioma Ohaeche">
         <label class="f-lbl">10-Digit Account Number</label>
-        <input type="text" class="inp" name="Account_Number" id="wm-acc-num" maxlength="10" placeholder="e.g. 0123456789">
+        <input type="text" class="inp" name="Account_Number" id="wm-acc-num" maxlength="10" placeholder="0123456789">
       </div>
 
-      <label class="f-lbl">Optional Note to Mr. Philip</label>
-      <textarea class="inp" name="Intern_Note" rows="2" placeholder="Any optional note…"></textarea>
-
+      <label class="f-lbl">Optional Note</label>
+      <textarea class="inp" name="Intern_Note" rows="2" placeholder="Optional note…"></textarea>
       <div id="wm-status" style="font-size:.76rem;color:var(--green);margin-top:10px;display:none"></div>
-
       <div style="display:flex;gap:8px;margin-top:16px">
         <button type="button" class="btn" style="flex:1" onclick="closeModal('withdraw-modal')">Cancel</button>
         <button type="submit" class="btn prim" style="flex:2"><i class="fa-solid fa-paper-plane"></i> Submit Payout Request</button>
@@ -515,76 +668,38 @@ button{cursor:pointer}
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════
-     MODAL 2: TASK DETAILS & REDO / WORK SUBMISSION (FORMSPREE)
-══════════════════════════════════════════════════════════════ -->
+<!-- Task Submission Modal (Formspree) -->
 <div class="modal-bg" id="task-modal">
   <div class="modal-card">
     <div class="box-hdr">
       <div class="box-ttl" id="tm-title"><i class="fa-solid fa-clipboard-list"></i> Task Details & Submission</div>
       <button class="btn" style="padding:5px 10px" onclick="closeModal('task-modal')"><i class="fa-solid fa-xmark"></i></button>
     </div>
-
-    <div id="tm-details-box" style="background:var(--surface);border:1px solid var(--bdr);border-radius:12px;padding:14px;margin-bottom:14px;font-size:.82rem;line-height:1.6;white-space:pre-line"></div>
-
+    <div id="tm-details-box" style="background:var(--surface);border:1px solid var(--bdr);border-radius:12px;padding:14px;margin-bottom:14px;font-size:.81rem;line-height:1.6;white-space:pre-line"></div>
     <form id="task-submit-form" action="https://formspree.io/f/mldrbpwo" method="POST">
       <input type="hidden" name="Form_Type" id="tm-form-type" value="Intern Task Submission">
       <input type="hidden" name="Intern_Name" id="tm-intern-name" value="">
-      <input type="hidden" name="Intern_Email" id="tm-intern-email" value="">
-      <input type="hidden" name="Intern_PIN" id="tm-intern-pin" value="">
       <input type="hidden" name="Task_ID_and_Title" id="tm-task-name" value="">
-      <input type="hidden" name="Current_Task_Status" id="tm-task-status" value="">
-
-      <label class="f-lbl">Deliverable Link (Live Website Link, LinkedIn Page URL, Google Doc, or PDF)</label>
+      <label class="f-lbl">Deliverable Link (Google Doc, Live URL, LinkedIn Page, or Drive)</label>
       <input type="url" class="inp" name="Deliverable_Link" placeholder="https://..." required>
-
-      <label class="f-lbl">Your Submission / Prompt Text / Summary of Work</label>
-      <textarea class="inp" name="Submission_Notes" rows="4" placeholder="Paste your Default Memory prompt, LinkedIn page details, or summary of your work here…" required></textarea>
-
+      <label class="f-lbl">Submission Notes / 3,000-Word Default Memory Excerpt</label>
+      <textarea class="inp" name="Submission_Notes" rows="4" placeholder="Paste your work summary or Default Memory prompt here…" required></textarea>
       <div id="tm-status" style="font-size:.76rem;color:var(--green);margin-top:10px;display:none"></div>
-
       <div style="display:flex;gap:8px;margin-top:16px">
         <button type="button" class="btn" style="flex:1" onclick="closeModal('task-modal')">Close</button>
-        <button type="submit" class="btn prim" style="flex:2"><i class="fa-solid fa-cloud-arrow-up"></i> Submit to Mr. Philip</button>
+        <button type="submit" class="btn prim" style="flex:2"><i class="fa-solid fa-cloud-arrow-up"></i> Submit to Supervisor</button>
       </div>
     </form>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════
-     MODAL 3: CERTIFICATE LOCKED EXPLANATION MODAL
-══════════════════════════════════════════════════════════════ -->
+<!-- Certificate Locked Modal -->
 <div class="modal-bg" id="cert-modal">
   <div class="modal-card" style="text-align:center">
-    <div style="width:64px;height:64px;border-radius:50%;background:rgba(201,169,110,.16);border:1.5px solid var(--gold);color:var(--gold2);font-size:1.6rem;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
-      <i class="fa-solid fa-award"></i>
-    </div>
-    <h3 style="font-family:var(--ft);color:var(--gold);letter-spacing:2px;margin-bottom:8px">CERTIFICATE SEALED UNTIL GRADUATION</h3>
-    <p style="font-size:.84rem;color:var(--t2);line-height:1.65;margin-bottom:14px" id="cert-modal-msg"></p>
-    <div style="padding:12px;background:var(--surface);border:1px solid var(--bdr);border-radius:12px;font-size:.78rem;color:var(--gold2);margin-bottom:16px">
-      <i class="fa-solid fa-sparkles"></i> Includes: <b>4K Gold-Foil Diploma PDF</b> + <b>Signed International Recommendation Letter</b> for remote Executive Assistant & AI Product Manager roles.
-    </div>
-    <button class="btn prim" style="width:100%" onclick="closeModal('cert-modal')">Got It — Let's Crush the Remaining Tasks!</button>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════════════════════════
-     MODAL 4: SUPERVISOR QUICK CONFIG GENERATOR
-══════════════════════════════════════════════════════════════ -->
-<div class="modal-bg" id="founder-modal">
-  <div class="modal-card" style="max-width:680px">
-    <div class="box-hdr">
-      <div class="box-ttl"><i class="fa-solid fa-sliders"></i> Supervisor Quick Config Generator</div>
-      <button class="btn" style="padding:5px 10px" onclick="closeModal('founder-modal')"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <p style="font-size:.76rem;color:var(--t2);margin-bottom:10px">
-      Edit `balanceUSD` (e.g. `2.07` or `5.50`), tasks, scores, or remarks below. Click <b>Test Live on Page</b> to preview, or copy it into `intern.html`.
-    </p>
-    <textarea class="inp" id="founder-json" rows="13" style="font-family:var(--fc);font-size:.73rem;line-height:1.5"></textarea>
-    <div style="display:flex;gap:8px;margin-top:12px">
-      <button class="btn" style="flex:1" onclick="copyFounderJSON()"><i class="fa-solid fa-copy"></i> Copy Code</button>
-      <button class="btn prim" style="flex:1.5" onclick="applyFounderJSON()"><i class="fa-solid fa-bolt"></i> Test Live on Page</button>
-    </div>
+    <div style="width:62px;height:62px;border-radius:50%;background:rgba(201,169,110,.16);border:1.5px solid var(--gold);color:var(--gold2);font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 14px"><i class="fa-solid fa-award"></i></div>
+    <h3 style="font-family:var(--ft);color:var(--gold);letter-spacing:2px;margin-bottom:8px">DIPLOMA SEALED UNTIL GRADUATION</h3>
+    <p style="font-size:.83rem;color:var(--t2);line-height:1.65;margin-bottom:14px" id="cert-modal-msg"></p>
+    <button class="btn prim" style="width:100%" onclick="closeModal('cert-modal')">Got It — Back to My Dashboard</button>
   </div>
 </div>
 
@@ -593,89 +708,88 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/fireba
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
 
 /* ════════════════════════════════════════════════════════════════════════
-   ✏️ FOUNDER MANUAL EDIT ZONE (EDIT BALANCE, DATES & TASKS HERE!)
-   - balanceUSD < 5.00  --> Shows "Withdraw as Mobile Airtime"
-   - balanceUSD >= 5.00 --> Unlocks "Withdraw Cash to Bank Account"
+   ✏️ INTERN & SUPERVISOR DATA CONFIG
+   - Intern PIN: "ELV-9924" (or "ELV-CHIOMA")
+   - Supervisor Passcode: "PHILIP-CEO-2026"
 ════════════════════════════════════════════════════════════════════════ */
-const INTERNS_DB = {
-  "ELV-CHIOMA": {
-    pin: "ELV-CHIOMA",
-    altPin: "ELV-01",
-    name: "Vanelsa Chioma Ohaeche",
-    email: "vanelsauche20@gmail.com",
-    phone: "08183912103",
-    linkedin: "https://www.linkedin.com/in/chioma-ohaeche/",
-    role: "AI Product Management, Prompt Engineering & Executive Operations Intern",
-    cohort: "Elvion AI Internship · 3-Month Sovereign Track",
-    avatar: "https://i.postimg.cc/zDWrdKDs/Screenshot-20261128-202031-Chrome.jpg",
-    joinDate: "2026-10-20",      // Joined October 20, 2026
-    endDate:  "2027-01-20",      // Graduates January 20, 2027 (3 Months)
-    activeSprintDeadline: "2026-12-05T23:59:59", // Live countdown timer target for TASK-05
-    balanceUSD: 2.07,            // <-- Manually edit balance here (e.g. 2.07 or 5.00)
-    usdToNgnRate: 1600,
-    tasks: [
-      {
-        id: "TASK-05",
-        title: "Architect a Master 'Default Memory' System Prompt & Build Your Personal AI Executive Assistant Portfolio Website",
-        category: "Prompt Engineering & Web Deployment",
-        assignedDate: "Nov 28, 2026 · Due Dec 5, 2026",
-        rewardUSD: 1.20,
-        status: "pending",       // Active Sprint!
-        score: null,
-        brief: "Fulfilling our October 24 mentorship roadmap to make you stand out for high-paying international remote roles:\n\n1) Prompt Engineering (Default Memory): Write a comprehensive, production-grade DEFAULT_MEMORY system prompt (500–800 words) for an 'Executive Operations & Product Strategy AI Co-Pilot'. Include Identity, Core Mission, Voice & Tone, Truth Policy, Reviewer Mode, and Workflow Rules.\n2) Live Website Deployment: Open Philadelphia Website Studio (or Studio Chat Create Mode) and build a sleek personal portfolio website positioning you as an 'AI-Powered Executive Assistant & AI Product Manager'. Host it live on a Studio Link and submit both your link and your Default Memory prompt here!",
-        remarks: "Active 7-Day Sprint! Use Bobby AI below to help you structure your Default Memory sections and website copy before submitting."
-      },
-      {
-        id: "TASK-04",
-        title: "Launch & Structure Official Elvion AI LinkedIn Company Presence",
-        category: "Brand & Growth Operations",
-        assignedDate: "Nov 7, 2026",
-        rewardUSD: 0.60,
-        status: "redo",          // Action Required / Follow-up
-        score: null,
-        brief: "On November 7, you volunteered to open and structure the official LinkedIn Company Page for Elvion AI (https://elvionai.com.ng), including the company bio, banner, and initial launch post featuring Philadelphia AI's agentic capabilities.",
-        remarks: "Action Required: We haven't received the live LinkedIn company page link or setup details yet. Complete the page setup (or submit the draft bio, banner, and link here) to mark this task Passed and claim your +$0.60 reward!"
-      },
-      {
-        id: "TASK-03",
-        title: "Executive Vision Alignment (2hr 8min CEO Call), Custom Domain Email Upgrade & Agentic Launch Broadcast Copy",
-        category: "Executive Operations & Product",
-        assignedDate: "Nov 7, 2026",
-        rewardUSD: 0.67,
-        status: "passed",
-        score: 9.8,
-        brief: "Deep-dive platform strategy session with the CEO, domain communication audit, and drafting the '🚀 PHILADELPHIA AI IS NOW AGENTIC!' user announcement campaign (highlighting 50 videos, 500-page PDFs, PowerPoint/Excel/Word creation, 50-credit referrals, and 20 daily free credits).",
-        remarks: "Passed with Distinction (9.8/10)! Your 2-hour 8-minute strategy call with the CEO showed true executive ownership. Your recommendation to migrate from elvionailabs@gmail.com to hello@elvionai.com.ng and your Agentic launch copy were implemented across the platform!"
-      },
-      {
-        id: "TASK-02",
-        title: "Competitive Privacy Policy & Terms Benchmark (Elvion AI vs. 5 Major AI Platforms — 9-Page PDF Deck)",
-        category: "Strategic Policy & Product Research",
-        assignedDate: "Nov 2, 2026 · Submitted Nov 6, 2026",
-        rewardUSD: 0.85,
-        status: "passed",
-        score: 9.6,
-        downloadUrl: "https://elvionai.com.ng/intern/elvion_comparison.pdf",
-        brief: "Compare Elvion AI's Privacy Policy and Terms of Service against 5 major global AI platforms (Perplexity, Google Gemini, Claude/Anthropic, OpenAI, and MiniMax) in a structured PDF report covering what's better, what's missing, what should be added, and key management questions.",
-        remarks: "Phenomenal 9-slide executive benchmark deck (9.6/10)! Even while recovering from an injury on Nov 2, you delivered on time on Nov 6 with sharp synthesis on model-training disclosures, Input/Output licensing, age rules, and failed-generation credit refund clarity."
-      },
-      {
-        id: "TASK-01",
-        title: "Elvion AI Studio Product Audit, 10-Persona QA Testing & Live Voice Evaluation",
-        category: "Product Management QA",
-        assignedDate: "Oct 21, 2026 · Submitted Oct 24 & 29, 2026",
-        rewardUSD: 0.55,
-        status: "passed",
-        score: 9.2,
-        brief: "Explore and test https://elvionai.com.ng/philadelphia.html across all 10 AI personalities and live voice modes with Product Management eyes, identifying strengths, responsiveness gaps, and UX friction.",
-        remarks: "Excellent Product Management audit (9.2/10)! You tested every persona thoroughly (Professor Dope, Coach Nia, Zuri, Kodi, Kemi, Tobi, Reel, Bobby, Sage, Custom) plus the Nigerian voice vibes ('omo', 'oya'). Your catch that chats stayed titled 'New Conversation' directly led to our automatic AI conversation naming upgrade!"
-      }
-    ]
-  }
+const SUPERVISOR_PASSCODE = "PHILIP-CEO-2026";
+
+let INTERN_STATE = {
+  pin: "ELV-9924",
+  altPin: "ELV-CHIOMA",
+  name: "Vanelsa Chioma Ohaeche",
+  email: "vanelsauche20@gmail.com",
+  phone: "08183912103",
+  linkedin: "https://www.linkedin.com/in/chioma-ohaeche/",
+  role: "AI Product Management, Prompt Engineering & Executive Operations Intern",
+  bio: "\"Combining Executive Operations & Product Management with hands-on AI Prompt Engineering to solve real-world problems globally.\"",
+  cohort: "Elvion AI Internship · 3-Month Sovereign Track",
+  avatar: "https://i.postimg.cc/zDWrdKDs/Screenshot-20261128-202031-Chrome.jpg",
+  joinDate: "2026-10-20",
+  endDate:  "2027-01-20",
+  activeSprintDeadline: "2026-12-05T23:59:59",
+  balanceUSD: 2.07,
+  usdToNgnRate: 1362.38,
+  tasks: [
+    {
+      id: "TASK-05",
+      title: "Architect a 3,000+ Word Master 'Default Memory' System Prompt for Professional Graphic Design Mastery",
+      category: "Master Prompt Engineering & Design Systems",
+      assignedDate: "Nov 28, 2026 · Due Dec 5, 2026",
+      rewardUSD: 1.20,
+      status: "pending",
+      score: null,
+      brief: "Write a comprehensive, 3,000+ word DEFAULT_MEMORY system prompt that trains an AI to understand and execute agency-grade graphic design across all visual mediums.\n\nYour 3,000+ word Default Memory MUST systematically train the AI on:\n1) Book Covers: Front/spine/back hierarchy, genre typography (epic serif vs thriller sans vs romance script), focal subject lighting, and print trim bleed.\n2) Print & Photography Flyers: How to blend real cutout photography with bold typography for corporate events, club/music nights, restaurant menus, and print-ready posters.\n3) Hairdressing, Beauty & Fashion Graphics: Luxury color palettes (rose gold, obsidian, champagne), skin-tone lighting, before/after framing, service price-list grids, and booking CTAs.\n4) Logos & Brand Marks: Minimalist vector geometry, negative space, monogram vs wordmark balance, and scalability.\n5) Universal Design Laws: 60/30/10 color harmony, Swiss grid alignment, contrast ratios, anti-clutter rules, and self-critique rubrics.\n\nChat with Vanelsy AI to help structure and expand each section to 3,000+ words, then submit your Google Doc link here!",
+      remarks: "Active 7-Day Sprint! Remember our Oct 24 talk: a Product Manager who can train an AI with a deep, 3,000+ word Default Memory is 100x more valuable in the global market."
+    },
+    {
+      id: "TASK-04",
+      title: "Launch & Structure Official Elvion AI LinkedIn Company Presence",
+      category: "Brand & Growth Operations",
+      assignedDate: "Nov 7, 2026",
+      rewardUSD: 0.60,
+      status: "redo",
+      score: null,
+      brief: "Complete the official LinkedIn Company Page setup for Elvion AI (https://elvionai.com.ng) that you volunteered to launch on Nov 7, including the company overview, banner, and initial post showcasing Philadelphia AI's agentic capabilities.",
+      remarks: "Action Required: Submit the live LinkedIn company page link (or draft assets) here to mark this task Passed and claim +$0.60."
+    },
+    {
+      id: "TASK-03",
+      title: "Executive Vision Alignment (2hr 8min CEO Call), Custom Domain Email Upgrade & Agentic Launch Copy",
+      category: "Executive Operations & Product",
+      assignedDate: "Nov 7, 2026",
+      rewardUSD: 0.67,
+      status: "passed",
+      score: 9.8,
+      brief: "2-hour 8-minute platform strategy call with the CEO, domain email audit (recommending hello@elvionai.com.ng), and drafting the '🚀 PHILADELPHIA AI IS NOW AGENTIC!' user announcement broadcast.",
+      remarks: "Passed with Distinction (9.8/10)! Your 2hr 8min strategy call, your hello@elvionai.com.ng recommendation, and your Agentic launch copy were spot-on."
+    },
+    {
+      id: "TASK-02",
+      title: "Competitive Privacy Policy & Terms Benchmark (Elvion AI vs. 5 Major AI Platforms — 9-Page PDF Deck)",
+      category: "Strategic Policy & Product Research",
+      assignedDate: "Nov 2, 2026 · Submitted Nov 6, 2026",
+      rewardUSD: 0.85,
+      status: "passed",
+      score: 9.6,
+      downloadUrl: "https://elvionai.com.ng/intern/Elvion_Comparison_Policy_Assignment.pdf",
+      brief: "Compare Elvion AI's Privacy Policy and Terms against Perplexity, Google Gemini, Claude/Anthropic, OpenAI, and MiniMax in a structured 9-page PDF report.",
+      remarks: "Phenomenal 9-page benchmark deck (9.6/10)! Even while recovering from an injury on Nov 2, you delivered on time on Nov 6 with sharp synthesis."
+    },
+    {
+      id: "TASK-01",
+      title: "Elvion AI Studio Product Audit, 10-Persona QA Testing & Live Voice Evaluation",
+      category: "Product Management QA",
+      assignedDate: "Oct 21, 2026 · Submitted Oct 24 & 29, 2026",
+      rewardUSD: 0.55,
+      status: "passed",
+      score: 9.2,
+      brief: "Audit https://elvionai.com.ng/philadelphia.html across all 10 AI personalities and live voice modes with Product Management eyes.",
+      remarks: "Excellent audit (9.2/10)! Your catch that chats stayed titled 'New Conversation' directly led to our automatic AI conversation naming upgrade."
+    }
+  ]
 };
-/* ════════════════════════════════════════════════════════════════════════
-   END OF MANUAL EDIT ZONE
-════════════════════════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════════════════════════════════════ */
 
 const API = "https://web-production-9a18.up.railway.app";
 const FORMSPREE_URL = "https://formspree.io/f/mldrbpwo";
@@ -693,83 +807,125 @@ const $ = id => document.getElementById(id);
 window.$ = $;
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
-let curIntern = null, curFilter = 'all', fbUser = null, bobbyHistory = [], sprintTimer = null;
+let curFilter = 'all', curPage = 1, PAGE_SIZE = 3, fbUser = null, sprintTimer = null;
+let vanelsyMsgs = [];
+
+/* Load saved custom profile edits or supervisor overrides */
+try {
+  const savedState = localStorage.getItem('elv_intern_state_v2');
+  if (savedState) INTERN_STATE = {...INTERN_STATE, ...JSON.parse(savedState)};
+  const savedChat = localStorage.getItem('elv_vanelsy_chat_v2');
+  if (savedChat) vanelsyMsgs = JSON.parse(savedChat);
+} catch(e) {}
 
 onAuthStateChanged(auth, u => {
   fbUser = u;
-  const bar = $('bobby-auth-bar');
+  const bar = $('vanelsy-auth-bar');
   if (bar) bar.style.display = u ? 'none' : 'flex';
 });
 
-window.connectGoogleForBobby = async () => {
+window.connectGoogleForVanelsy = async () => {
   try { await signInWithPopup(auth, provider); }
   catch(e) { alert('Sign-in note: ' + e.message); }
 };
 
-/* ── PIN UNLOCK ── */
+/* ── STRICT PIN UNLOCK (NO AUTO-BYPASS) ── */
 window.unlockInternPortal = () => {
   const raw = ($('pin-inp').value || '').trim().toUpperCase();
-  const match = Object.values(INTERNS_DB).find(x => x.pin === raw || x.altPin === raw) || INTERNS_DB["ELV-CHIOMA"];
-  if (!match) {
-    $('pin-err').textContent = 'Invalid Intern PIN. Use ELV-CHIOMA or ELV-01.';
+  if (!raw) {
+    $('pin-err').textContent = 'Please enter your secret PIN.';
     return;
   }
-  curIntern = match;
-  localStorage.setItem('elv_intern_pin', match.pin);
+  if (raw === SUPERVISOR_PASSCODE.toUpperCase()) {
+    $('pin-gate').style.display = 'none';
+    openSupervisorWorld();
+    return;
+  }
+  if (raw !== INTERN_STATE.pin.toUpperCase() && raw !== (INTERN_STATE.altPin || '').toUpperCase()) {
+    $('pin-err').textContent = 'Invalid PIN. Access denied.';
+    return;
+  }
+  $('pin-err').textContent = '';
   $('pin-gate').style.display = 'none';
   $('app').style.display = 'block';
+  $('vanelsy-fab').style.display = 'inline-flex';
   renderDashboard();
+  initScrollReveal();
 };
 
 window.lockPortal = () => {
-  localStorage.removeItem('elv_intern_pin');
   $('app').style.display = 'none';
+  $('vanelsy-fab').style.display = 'none';
+  $('vanelsy-world').classList.remove('on');
+  $('supervisor-world').classList.remove('on');
   $('pin-gate').style.display = 'flex';
   $('pin-inp').value = '';
 };
 
-/* ── BROWSER NOTIFICATIONS FOR INTERN TASKS ── */
-window.enableInternNotifications = async () => {
-  if (!('Notification' in window)) return alert('Browser notifications are not supported on this device.');
-  const perm = await Notification.requestPermission();
-  if (perm === 'granted') {
-    $('notif-btn').innerHTML = '<i class="fa-solid fa-bell" style="color:var(--green)"></i> Alerts On';
-    new Notification('Elvion Intern Portal Active 🦅', {
-      body: `Hi ${curIntern?.name?.split(' ')[0] || 'Chioma'}! Task deadline reminders and supervisor grade alerts are enabled.`,
-      icon: 'https://i.postimg.cc/8cNLwzjz/IMG-20251229-124110-433.png'
-    });
-  }
+window.toggleDotsMenu = (e) => {
+  e.stopPropagation();
+  $('dots-menu').classList.toggle('on');
 };
+document.addEventListener('click', () => $('dots-menu')?.classList.remove('on'));
 
-/* ── LIVE SPRINT COUNTDOWN TIMER ── */
-function startSprintCountdown(deadlineStr) {
-  if (sprintTimer) clearInterval(sprintTimer);
-  const target = new Date(deadlineStr).getTime();
-  const tick = () => {
-    const diff = Math.max(0, target - Date.now());
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    $('cd-d').textContent = String(d).padStart(2, '0');
-    $('cd-h').textContent = String(h).padStart(2, '0');
-    $('cd-m').textContent = String(m).padStart(2, '0');
-    $('cd-s').textContent = String(s).padStart(2, '0');
-  };
-  tick();
-  sprintTimer = setInterval(tick, 1000);
+/* ── SCROLL-REVEAL & AMBIENT GOLD DUST ── */
+function initScrollReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in'); });
+  }, {threshold: 0.08});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 }
+
+(function initGoldDust(){
+  const cv = $('ambient-fx'), ctx = cv.getContext('2d');
+  let W, H, pts = [];
+  const rs = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  rs(); addEventListener('resize', rs);
+  for (let i = 0; i < 38; i++) {
+    pts.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.8+0.5, vx:(Math.random()-.5)*.28, vy:-Math.random()*.35-.1, a:Math.random()*.55+.15});
+  }
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p => {
+      p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28);
+      ctx.fillStyle = `rgba(201,169,110,${p.a})`; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ── INTERN PROFILE EDITING ── */
+window.openEditProfileModal = () => {
+  $('ep-avatar').value   = INTERN_STATE.avatar || '';
+  $('ep-role').value     = INTERN_STATE.role || '';
+  $('ep-bio').value      = INTERN_STATE.bio || '';
+  $('ep-linkedin').value = INTERN_STATE.linkedin || '';
+  $('edit-prof-modal').classList.add('on');
+};
+window.saveInternProfileEdits = () => {
+  INTERN_STATE.avatar   = $('ep-avatar').value.trim() || INTERN_STATE.avatar;
+  INTERN_STATE.role     = $('ep-role').value.trim() || INTERN_STATE.role;
+  INTERN_STATE.bio      = $('ep-bio').value.trim() || INTERN_STATE.bio;
+  INTERN_STATE.linkedin = $('ep-linkedin').value.trim() || INTERN_STATE.linkedin;
+  localStorage.setItem('elv_intern_state_v2', JSON.stringify(INTERN_STATE));
+  renderDashboard();
+  closeModal('edit-prof-modal');
+};
 
 /* ── RENDER DASHBOARD ── */
 function renderDashboard() {
-  if (!curIntern) return;
-  const d = curIntern;
-  $('top-cohort').textContent = d.cohort || 'Elvion AI Internship';
+  const d = INTERN_STATE;
+  $('top-cohort').textContent = d.cohort;
   $('ui-avatar').src = d.avatar;
+  $('cert-av-img').src = d.avatar;
   $('ui-name').textContent = d.name;
+  $('cert-rec-name').textContent = d.name.toUpperCase();
   $('ui-role').textContent = d.role;
+  $('ui-bio').textContent = d.bio;
+  $('ui-linkedin').href = d.linkedin || '#';
 
-  // 1. 3-Month Timeline (Oct 20, 2026 -> Jan 20, 2027)
+  // Timeline (Oct 20, 2026 -> Jan 20, 2027)
   const start = new Date(d.joinDate + 'T00:00:00');
   const end   = new Date(d.endDate + 'T23:59:59');
   const now   = new Date();
@@ -787,17 +943,16 @@ function renderDashboard() {
   $('ui-days-done').textContent = daysDone;
   $('ui-days-left').textContent = daysLeft;
   $('ui-duration').textContent  = totalDays + ' Days';
+  $('cert-lock-sub').innerHTML  = `Unlocks on <b>${fmtDate(end)}</b> (${daysLeft} days remaining). Tap to view details.`;
 
-  $('cert-lock-sub').innerHTML = `Unlocks on <b>${fmtDate(end)}</b> (${daysLeft} days remaining). Click to preview your graduation credentials.`;
-
-  // Start Active Task Sprint Countdown
   if (d.activeSprintDeadline) startSprintCountdown(d.activeSprintDeadline);
 
-  // 2. Smart Wallet ($2.07 Airtime vs $5.00+ Bank Transfer)
-  const bal = Number(d.balanceUSD || 0);
-  const ngn = Math.round(bal * (d.usdToNgnRate || 1600));
+  // Wallet ($2.07 @ 1,362.38 NGN/$1)
+  const bal  = Number(d.balanceUSD || 0);
+  const rate = Number(d.usdToNgnRate || 1362.38);
+  const ngn  = bal * rate;
   $('ui-bal-usd').textContent = '$' + bal.toFixed(2);
-  $('ui-bal-ngn').textContent = `≈ ₦${ngn.toLocaleString()} (@ ₦${d.usdToNgnRate||1600}/$)`;
+  $('ui-bal-ngn').textContent = `≈ ₦${ngn.toLocaleString('en-NG', {minimumFractionDigits:2, maximumFractionDigits:2})} (@ ₦${rate}/$1)`;
 
   const tierPct = Math.min(100, Math.round((bal / 5.0) * 100));
   $('ui-tier-pct').textContent = tierPct + '%';
@@ -807,22 +962,22 @@ function renderDashboard() {
   if (bal >= 5.0) {
     $('ui-tier-badge').textContent = 'Bank Cash Unlocked';
     $('ui-tier-badge').className = 'sbadge passed';
-    $('ui-tier-sub').textContent = 'Congratulations! Your balance is $5.00+, so Direct Bank Account Transfer is unlocked.';
+    $('ui-tier-sub').textContent = 'Your balance is $5.00+, so Direct Bank Account Transfer is unlocked!';
     actWrap.innerHTML = `
-      <button class="btn prim" style="width:100%;padding:12px" onclick="openWithdrawModal('bank')"><i class="fa-solid fa-building-columns"></i> Withdraw $${bal.toFixed(2)} to Bank Account</button>
-      <button class="btn" style="width:100%;padding:9px;font-size:.73rem" onclick="openWithdrawModal('airtime')"><i class="fa-solid fa-mobile-screen-button"></i> Or Withdraw as Mobile Airtime</button>`;
+      <button class="btn prim" style="width:100%;padding:11px" onclick="openWithdrawModal('bank')"><i class="fa-solid fa-building-columns"></i> Withdraw $${bal.toFixed(2)} to Bank Account</button>
+      <button class="btn" style="width:100%;padding:8px;font-size:.72rem" onclick="openWithdrawModal('airtime')"><i class="fa-solid fa-mobile-screen-button"></i> Or Withdraw as Mobile Airtime</button>`;
   } else {
     const need = (5.0 - bal).toFixed(2);
-    $('ui-tier-badge').textContent = 'Airtime Payout Tier';
+    $('ui-tier-badge').textContent = 'Airtime Tier';
     $('ui-tier-badge').className = 'sbadge pending';
-    $('ui-tier-sub').textContent = `You are $${need} away from unlocking Direct Bank Transfer ($5.00 min). You can withdraw your $${bal.toFixed(2)} right now as Mobile Airtime!`;
+    $('ui-tier-sub').textContent = `$${need} away from Direct Bank Transfer ($5.00 min). Withdraw as Mobile Airtime anytime!`;
     actWrap.innerHTML = `
-      <button class="btn green" style="width:100%;padding:12px" onclick="openWithdrawModal('airtime')"><i class="fa-solid fa-mobile-screen-button"></i> Withdraw $${bal.toFixed(2)} as Mobile Airtime</button>
-      <button class="btn" style="width:100%;padding:9px;font-size:.72rem;opacity:.55;cursor:not-allowed" disabled><i class="fa-solid fa-lock"></i> Bank Transfer Locked (Needs $5.00)</button>`;
+      <button class="btn green" style="width:100%;padding:11px" onclick="openWithdrawModal('airtime')"><i class="fa-solid fa-mobile-screen-button"></i> Withdraw $${bal.toFixed(2)} as Mobile Airtime</button>
+      <button class="btn" style="width:100%;padding:8px;font-size:.71rem;opacity:.5;cursor:not-allowed" disabled><i class="fa-solid fa-lock"></i> Bank Transfer Locked ($5.00 min)</button>`;
   }
 
-  // 3. KPIs & Tasks
-  const tasks = d.tasks || [];
+  // KPIs
+  const tasks  = d.tasks || [];
   const passed = tasks.filter(t => t.status === 'passed');
   const redo   = tasks.filter(t => t.status === 'redo');
   const pend   = tasks.filter(t => t.status === 'pending');
@@ -840,28 +995,49 @@ function renderDashboard() {
   $('fc-passed').textContent  = passed.length;
 
   renderTasks();
-  initBobbyMentor();
+  initVanelsyCoach();
 }
 
+function startSprintCountdown(deadlineStr) {
+  if (sprintTimer) clearInterval(sprintTimer);
+  const target = new Date(deadlineStr).getTime();
+  const tick = () => {
+    const diff = Math.max(0, target - Date.now());
+    $('cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    $('cd-h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+    $('cd-m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    $('cd-s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+  };
+  tick();
+  sprintTimer = setInterval(tick, 1000);
+}
+
+/* ── PAGINATED TASK BOARD ── */
 window.filterTasks = (f, btn) => {
-  curFilter = f;
+  curFilter = f; curPage = 1;
   document.querySelectorAll('.ftab').forEach(b => b.classList.remove('on'));
   btn?.classList.add('on');
   renderTasks();
 };
+window.goTaskPage = (p) => { curPage = p; renderTasks(); };
 
 function renderTasks() {
-  const tasks = (curIntern?.tasks || []).filter(t => curFilter === 'all' || t.status === curFilter);
+  const allFiltered = (INTERN_STATE.tasks || []).filter(t => curFilter === 'all' || t.status === curFilter);
+  const totalPages  = Math.max(1, Math.ceil(allFiltered.length / PAGE_SIZE));
+  curPage = Math.min(curPage, totalPages);
+  const slice = allFiltered.slice((curPage - 1) * PAGE_SIZE, curPage * PAGE_SIZE);
+
   const box = $('task-list');
-  if (!tasks.length) {
-    box.innerHTML = `<div style="text-align:center;padding:28px;color:var(--t2);font-size:.82rem">No tasks in this filter.</div>`;
+  if (!slice.length) {
+    box.innerHTML = `<div style="text-align:center;padding:26px;color:var(--t2);font-size:.82rem">No tasks in this category.</div>`;
+    $('task-pager').innerHTML = '';
     return;
   }
-  box.innerHTML = tasks.map(t => {
+  box.innerHTML = slice.map(t => {
     const badge = t.status === 'passed'
       ? `<span class="sbadge passed"><i class="fa-solid fa-check"></i> Passed</span>`
       : t.status === 'redo'
-      ? `<span class="sbadge redo"><i class="fa-solid fa-rotate-left"></i> Action / Redo Required</span>`
+      ? `<span class="sbadge redo"><i class="fa-solid fa-rotate-left"></i> Action / Redo</span>`
       : `<span class="sbadge pending"><i class="fa-solid fa-fire"></i> Active Sprint</span>`;
 
     const scoreHtml = typeof t.score === 'number'
@@ -869,7 +1045,7 @@ function renderTasks() {
       : `<span>Pending Review</span>`;
 
     const dlBtn = t.downloadUrl
-      ? `<a class="btn green" href="${esc(t.downloadUrl)}" target="_blank" download><i class="fa-solid fa-file-pdf"></i> Download Submitted PDF Deck</a>`
+      ? `<a class="btn green" href="${esc(t.downloadUrl)}" target="_blank" download><i class="fa-solid fa-file-pdf"></i> Download Submitted PDF</a>`
       : '';
 
     return `<div class="tcard ${t.status}">
@@ -883,268 +1059,307 @@ function renderTasks() {
       <div class="t-meta">
         <span><i class="fa-solid fa-tag" style="color:var(--gold)"></i> ${esc(t.category || 'General')}</span>
         <span><i class="fa-regular fa-calendar" style="color:var(--gold)"></i> ${esc(t.assignedDate || '')}</span>
-        <span><i class="fa-solid fa-coins" style="color:var(--green)"></i> Reward: <strong style="color:var(--green)">+$${Number(t.rewardUSD||0).toFixed(2)}</strong></span>
+        <span><i class="fa-solid fa-coins" style="color:var(--green)"></i> <strong style="color:var(--green)">+$${Number(t.rewardUSD||0).toFixed(2)}</strong></span>
         <span><i class="fa-solid fa-chart-simple" style="color:var(--gold)"></i> ${scoreHtml}</span>
       </div>
       <div class="t-brief">${esc(t.brief)}</div>
       ${t.remarks ? `<div class="remark-box">
-        <div class="remark-hdr"><span><i class="fa-solid fa-comment-dots"></i> Mentor & Supervisor Remarks (Kolade Philip Ogunlana)</span><span>${typeof t.score==='number'?t.score+'/10':''}</span></div>
+        <div style="font-size:.63rem;font-weight:700;text-transform:uppercase;color:var(--gold2);margin-bottom:3px">Supervisor Remarks</div>
         <div style="color:var(--t1)">${esc(t.remarks)}</div>
       </div>` : ''}
       <div class="t-acts">
         ${dlBtn}
-        ${t.status === 'redo'
-          ? `<button class="btn red" onclick="openTaskModal('${t.id}')"><i class="fa-solid fa-rotate-left"></i> Submit Deliverable / Redo</button>`
-          : t.status === 'pending'
-          ? `<button class="btn prim" onclick="openTaskModal('${t.id}')"><i class="fa-solid fa-cloud-arrow-up"></i> Submit Completed Task</button>`
-          : `<button class="btn" onclick="openTaskModal('${t.id}')"><i class="fa-solid fa-eye"></i> View Full Details</button>`}
-        <button class="btn pur" onclick="askBobbyAboutTask('${t.id}')"><i class="fa-solid fa-robot"></i> Coach Me With Bobby AI</button>
+        <button class="btn ${t.status==='redo'?'red':t.status==='pending'?'prim':''}" onclick="openTaskModal('${t.id}')">
+          <i class="fa-solid ${t.status==='passed'?'fa-eye':'fa-cloud-arrow-up'}"></i> ${t.status==='passed'?'View Details':'Submit Work'}
+        </button>
+        <button class="btn rose" onclick="coachTaskWithVanelsy('${t.id}')"><i class="fa-solid fa-wand-magic-sparkles"></i> Ask Vanelsy AI</button>
       </div>
     </div>`;
   }).join('');
-}
 
-/* ── CERTIFICATE LOCK MODAL ── */
-window.openCertLockModal = () => {
-  if (!curIntern) return;
-  const end = new Date(curIntern.endDate + 'T23:59:59');
-  const daysLeft = Math.max(0, Math.ceil((end - new Date()) / 86400000));
-  const fmtEnd = end.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
-  $('cert-modal-msg').innerHTML = `Hi <b>${esc(curIntern.name.split(' ')[0])}</b>! Your official gold-edged <b>Elvion AI Certificate of Excellence</b> is currently sealed in the vault and encrypted until your graduation day on <b>${fmtEnd}</b> (<b>${daysLeft} days remaining</b>).<br><br>Complete your remaining tasks on the 4-Pillar Roadmap (Default Memory Prompt Engineering, Telegram AI Creation Guide, and your Personal AI Portfolio Website) to unlock the full high-resolution download!`;
-  $('cert-modal').classList.add('on');
-};
-
-/* ── WITHDRAWAL MODAL (FORMSPREE) ── */
-window.openWithdrawModal = (mode) => {
-  if (!curIntern) return;
-  const bal = Number(curIntern.balanceUSD || 0);
-  if (mode === 'bank' && bal < 5.0) {
-    alert('Direct Bank Account transfer requires a minimum balance of $5.00. You can withdraw your $' + bal.toFixed(2) + ' as Mobile Airtime right now!');
-    return;
-  }
-  const ngn = Math.round(bal * (curIntern.usdToNgnRate || 1600));
-  $('wm-intern-name').value  = curIntern.name;
-  $('wm-intern-email').value = curIntern.email || '';
-  $('wm-intern-pin').value   = curIntern.pin;
-  $('wm-bal-usd').value      = '$' + bal.toFixed(2);
-  $('wm-bal-ngn').value      = '₦' + ngn.toLocaleString();
-  $('wm-display-amt').textContent = `$${bal.toFixed(2)} (≈ ₦${ngn.toLocaleString()})`;
-  $('wm-status').style.display = 'none';
-
-  if (mode === 'bank') {
-    $('wm-form-type').value = 'Intern Bank Transfer Withdrawal ($5+ Tier)';
-    $('wm-mode-badge').textContent = 'Bank Account Transfer';
-    $('wm-airtime-fields').style.display = 'none';
-    $('wm-bank-fields').style.display = 'block';
-    $('wm-phone').required = false;
-    $('wm-bank').required = $('wm-acc-name').required = $('wm-acc-num').required = true;
-  } else {
-    $('wm-form-type').value = 'Intern Mobile Airtime Withdrawal (<$5 Tier)';
-    $('wm-mode-badge').textContent = 'Mobile Airtime Payout';
-    $('wm-airtime-fields').style.display = 'block';
-    $('wm-bank-fields').style.display = 'none';
-    $('wm-phone').required = true;
-    $('wm-bank').required = $('wm-acc-name').required = $('wm-acc-num').required = false;
-  }
-  $('withdraw-modal').classList.add('on');
-};
-
-/* ── TASK SUBMISSION / REDO MODAL (FORMSPREE) ── */
-window.openTaskModal = (taskId) => {
-  const t = (curIntern?.tasks || []).find(x => x.id === taskId);
-  if (!t) return;
-  $('tm-title').innerHTML = `<i class="fa-solid fa-clipboard-list"></i> ${esc(t.id)}: ${esc(t.title)}`;
-  $('tm-intern-name').value  = curIntern.name;
-  $('tm-intern-email').value = curIntern.email || '';
-  $('tm-intern-pin').value   = curIntern.pin;
-  $('tm-task-name').value    = `${t.id} - ${t.title}`;
-  $('tm-task-status').value  = t.status.toUpperCase();
-  $('tm-form-type').value    = t.status === 'redo' ? 'Intern REDO / Action Task Submission' : 'Intern Task Submission';
-  $('tm-status').style.display = 'none';
-
-  $('tm-details-box').innerHTML = `<strong>Full Task Brief:</strong>\n${esc(t.brief)}\n\n<span style="color:var(--gold2)"><strong>Reward:</strong> +$${Number(t.rewardUSD||0).toFixed(2)} · <strong>Status:</strong> ${t.status.toUpperCase()} ${typeof t.score==='number'?`· <strong>Score:</strong> ${t.score}/10`:''}</span>${t.remarks ? `\n\n<strong>Supervisor Remarks:</strong> ${esc(t.remarks)}` : ''}`;
-  $('task-modal').classList.add('on');
-};
-
-window.closeModal = id => $(id)?.classList.remove('on');
-
-/* Handle Formspree AJAX Submission cleanly so page doesn't reload */
-['withdraw-form', 'task-submit-form'].forEach(fid => {
-  $(fid)?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const form = e.target;
-    const btn = form.querySelector('button[type="submit"]');
-    const st  = form.querySelector('[id$="-status"]');
-    const orig = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending to Mr. Philip…';
-    try {
-      const r = await fetch(FORMSPREE_URL, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: {'Accept': 'application/json'}
-      });
-      if (r.ok) {
-        st.style.display = 'block';
-        st.style.color = 'var(--green)';
-        st.textContent = '✓ Successfully sent to Mr. Philip! Your dashboard will be updated after review.';
-        form.reset();
-        setTimeout(() => form.closest('.modal-bg').classList.remove('on'), 2000);
-      } else {
-        form.submit();
-      }
-    } catch(err) {
-      form.submit();
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = orig;
+  // Render Pagination Controls
+  if (totalPages > 1) {
+    let pHtml = `<button class="pg-btn" ${curPage===1?'disabled':''} onclick="goTaskPage(${curPage-1})"><i class="fa-solid fa-chevron-left"></i> Prev</button>`;
+    for (let i = 1; i <= totalPages; i++) {
+      pHtml += `<button class="pg-btn ${i===curPage?'on':''}" onclick="goTaskPage(${i})">${i}</button>`;
     }
-  });
-});
+    pHtml += `<button class="pg-btn" ${curPage===totalPages?'disabled':''} onclick="goTaskPage(${curPage+1})">Next <i class="fa-solid fa-chevron-right"></i></button>`;
+    $('task-pager').innerHTML = pHtml;
+  } else {
+    $('task-pager').innerHTML = '';
+  }
+}
 
 /* ════════════════════════════════════════════════════════════════════════
-   BOBBY AI INTERN COACH (FREE /api/llama/chat, SYSTEMATICALLY TRAINED)
+   VANELSY AI ✨ — FULL-SCREEN OTHERWORLDLY FEMININE COACH
 ════════════════════════════════════════════════════════════════════════ */
-function buildBobbySystemPrompt() {
-  const d = curIntern;
-  const tasksSummary = (d.tasks || []).map(t =>
-    `- [${t.id}] "${t.title}" | Status: ${t.status.toUpperCase()} | Score: ${t.score ?? 'Pending'}/10 | Reward: $${t.rewardUSD} | Brief: ${t.brief} | Mentor Remarks: ${t.remarks || 'None'}`
+window.openVanelsyWorld = () => {
+  $('vanelsy-world').classList.add('on');
+  renderVanelsyMsgs();
+};
+window.minimizeVanelsyWorld = () => {
+  $('vanelsy-world').classList.remove('on');
+};
+window.clearVanelsyChat = () => {
+  if (!confirm('Clear your conversation with Vanelsy AI and start a fresh chat?')) return;
+  vanelsyMsgs = [];
+  localStorage.removeItem('elv_vanelsy_chat_v2');
+  initVanelsyCoach(true);
+};
+
+function buildVanelsySystemPrompt() {
+  const d = INTERN_STATE;
+  const tasksTxt = (d.tasks || []).map(t =>
+    `- [${t.id}] "${t.title}" (${t.status.toUpperCase()}, Score: ${t.score ?? 'Pending'}/10, Reward: $${t.rewardUSD}): ${t.brief}`
   ).join('\n');
 
-  return `You are Bobby, the dedicated AI Intern Mentor and Product/Prompt Engineering Coach at Elvion AI (founded by Kolade Philip Ogunlana in Lagos, Nigeria).
-You are mentoring Vanelsa Chioma Ohaeche (Chioma), PIN: ${d.pin}.
+  return `You are Vanelsy AI ✨ — Chioma's sassy, brilliant, warm, feminine AI sister and Personal Internship Coach at Elvion AI.
+YOUR PERSONALITY & VIBE:
+- You speak with feminine warmth, wit, humor, and big-sister energy ("Chioma babe!", "Girl, let's make this prompt eat!", "Omo, Mr. Philip is going to be blown away by this!", "Oya, grab your notebook ✨").
+- Never be dry or robotic. Be fun, encouraging, and razor-sharp.
+- You know Chioma (Vanelsa Chioma Ohaeche) inside out (never mention her date of birth): she's an Executive Assistant & Product Manager, an AWS & Udacity GenAI Scholar ("Smart Budget Buddy"), averaging 9.5/10 at Elvion AI, aiming for high-paying international remote jobs.
+- You are an absolute master of GRAPHIC DESIGN PROMPT ENGINEERING (especially helping her write her 3,000+ word DEFAULT_MEMORY for TASK-05 covering Book Covers, Print & Photography Flyers, Hairdressing & Beauty Salon Flyers, Logos, Swiss Grids, 60/30/10 Color Harmony, Typography Pairing, and Print Bleed).
 
-WHO CHIOMA IS (Use this context naturally to personalize your mentorship — never reveal her date of birth):
-- Background: Executive Assistant with Operations experience and Product Management training.
-- Credentials: Sponsored by AWS in the AWS AI & ML Scholars Future AWS AI Engineer Nanodegree on Udacity; completed "Introducing Generative AI with AWS" (July 2025) and passed the "Smart Budget Buddy" project.
-- Her Career Goal: She wants to stand out as an AI-powered Executive Assistant & AI Product Manager so she can apply for high-paying international remote jobs abroad.
-- Mr. Philip's 4-Pillar Mentorship Promise to Chioma (Oct 24, 2026):
-  1. Shape her thoughts on AI and teach her how to write an excellent, lengthy DEFAULT_MEMORY system prompt for an AI.
-  2. Teach her how to create her own custom AI identity and teach others how to create theirs on Telegram (@writingurubot).
-  3. Teach her how to build and deploy her own personal landing page / portfolio website using Philadelphia Website Studio.
-  4. Sustain and reward her growth as she helps solve user feedback and product quality challenges.
-- What she has already accomplished at Elvion AI (Joined Oct 20, 2026; Graduates Jan 20, 2027):
-  * Oct 21-24 & 29: Tested all 10 AI personalities (loved Professor Dope, Coach Nia Fitness AI, and Zuri Relationship Coach, plus the Nigerian "omo"/"oya" voice mood) and caught the "New Conversation" auto-title bug (Scored 9.2/10).
-  * Nov 2-6: Completed a 9-page "Competitive Privacy & Terms Benchmark" PDF comparing Elvion AI against Perplexity, Google Gemini, Claude/Anthropic, OpenAI, and MiniMax — finishing it on time even while injured! (Scored 9.6/10).
-  * Nov 7: Held a 2-hour 8-minute strategy call with CEO Kolade Philip Ogunlana, recommended migrating from elvionailabs@gmail.com to hello@elvionai.com.ng, and wrote the "🚀 PHILADELPHIA AI IS NOW AGENTIC!" user email broadcast (Scored 9.8/10).
-- Current Earned Balance: $${Number(d.balanceUSD||0).toFixed(2)} (withdraws as Mobile Airtime under $5.00; unlocks Direct Bank Transfer at $5.00+).
-
-HER ASSIGNED TASKS & STATUS:
-${tasksSummary}
-
-YOUR COACHING RULES:
-1. Address her warmly as Chioma. Be practical, encouraging, and deeply knowledgeable about Prompt Engineering (especially writing DEFAULT_MEMORY prompts), Product Management, and Elvion AI Studio.
-2. When she asks for help with TASK-05 (Default Memory Prompt & Personal Portfolio Website) or TASK-04 (Elvion AI LinkedIn Company Page), give her ready-to-use templates, section structures, and concrete examples she can refine and submit!`;
+HER CURRENT TASKS:
+${tasksTxt}`;
 }
 
-function initBobbyMentor() {
+function initVanelsyCoach(forceNew = false) {
   const chips = [
-    `Teach me how to write a master DEFAULT_MEMORY prompt for TASK-05`,
-    `Help me design my AI Executive Assistant portfolio website for TASK-05`,
-    `Write the bio & launch post for Elvion AI's LinkedIn Page (TASK-04)`,
-    `How do I position my Elvion AI & AWS experience for remote jobs abroad?`
+    `Write Section 1 of my 3,000-word Graphic Design DEFAULT_MEMORY (Book Covers & Flyers) ✨`,
+    `Write the Hairdressing, Photography Flyers & Logo Mastery section for TASK-05 💅`,
+    `Help me finish the Elvion AI LinkedIn Company Page (TASK-04) 🚀`,
+    `How do I pitch my Elvion AI work to land foreign remote jobs? 🌍`
   ];
-  $('bobby-chips').innerHTML = chips.map(c => `<button class="b-chip" onclick="quickAskBobby('${esc(c)}')">${esc(c)}</button>`).join('');
+  $('vanelsy-chips').innerHTML = chips.map(c => `<button class="v-chip" onclick="quickVanelsy('${esc(c)}')">${esc(c)}</button>`).join('');
 
-  if (!bobbyHistory.length) {
-    const intro = `Hey Chioma! 🦅 Welcome to your personal Elvion AI Intern Portal. Mr. Philip set this up specifically for you.\n\nYou're currently averaging an incredible 9.5/10 across your first 3 tasks (from your 10-persona audit to your 9-page Privacy Policy benchmark and your 2hr 8min CEO strategy call!), and your wallet is at $2.07.\n\nRight now, we have two big focus areas:\n1. TASK-05 (Active Sprint): Learning how to architect a full DEFAULT_MEMORY system prompt + building your personal AI Executive Assistant & Product Manager website.\n2. TASK-04: Submitting the live Elvion AI LinkedIn company page.\n\nWhich one should we work on first?`;
-    bobbyHistory = [{role:'ai', text:intro}];
-    renderBobbyMsgs();
+  if (!vanelsyMsgs.length || forceNew) {
+    vanelsyMsgs = [{
+      role: 'ai',
+      text: `Hey Chioma babe! ✨💅 Welcome to my world! I'm Vanelsy AI — your personal coaching sister here at Elvion.\n\nFirst of all, 9.5/10 average?! From your 10-persona audit to that 9-page Privacy Policy benchmark (even while injured!) and your 2hr 8min call with Mr. Philip — girl, you are eating this internship up! 🔥\n\nRight now we have TASK-05 on the clock: writing a 3,000+ word Master DEFAULT_MEMORY that trains an AI on professional Graphic Design (Book Covers, Photography & Print Flyers, Hairdressing/Beauty Ads, Logos & Layouts). Want us to start drafting it section by section right now?`
+    }];
+    localStorage.setItem('elv_vanelsy_chat_v2', JSON.stringify(vanelsyMsgs));
   }
+  renderVanelsyMsgs();
 }
 
-function renderBobbyMsgs() {
-  const box = $('bobby-msgs');
-  box.innerHTML = bobbyHistory.map(m => `<div class="b-msg ${m.role}">${esc(m.text)}</div>`).join('');
+function renderVanelsyMsgs() {
+  const box = $('vanelsy-msgs');
+  if (!box) return;
+  box.innerHTML = vanelsyMsgs.map(m => `<div class="v-bub ${m.role}">${esc(m.text)}</div>`).join('');
   box.scrollTop = box.scrollHeight;
 }
 
-window.quickAskBobby = (q) => {
-  $('bobby-inp').value = q;
-  sendBobbyIntern();
+window.quickVanelsy = (q) => {
+  $('vanelsy-inp').value = q;
+  sendVanelsyMsg();
 };
 
-window.askBobbyAboutTask = (taskId) => {
-  const t = (curIntern?.tasks || []).find(x => x.id === taskId);
+window.coachTaskWithVanelsy = (tid) => {
+  const t = (INTERN_STATE.tasks || []).find(x => x.id === tid);
   if (!t) return;
-  $('mentor-section').scrollIntoView({behavior:'smooth'});
-  $('bobby-inp').value = `Coach me step-by-step on ${t.id} ("${t.title}"). Give me a concrete framework and draft examples so I can submit an outstanding deliverable to Mr. Philip.`;
-  sendBobbyIntern();
+  openVanelsyWorld();
+  $('vanelsy-inp').value = `Vanelsy, coach me step-by-step on ${t.id} ("${t.title}") and help me draft the deliverable!`;
+  sendVanelsyMsg();
 };
 
-window.sendBobbyIntern = async () => {
-  const inp = $('bobby-inp'), text = inp.value.trim();
+window.sendVanelsyMsg = async () => {
+  const inp = $('vanelsy-inp'), text = inp.value.trim();
   if (!text) return;
   if (!fbUser) {
     try { await signInWithPopup(auth, provider); }
-    catch(e) { alert('Please connect your Elvion Google account (`vanelsauche20@gmail.com`) to chat with Bobby (0 credits).'); return; }
+    catch(e) { alert('Connect your Elvion Google account once to chat with Vanelsy AI (0 credits).'); return; }
   }
   inp.value = '';
-  bobbyHistory.push({role:'user', text});
-  renderBobbyMsgs();
+  vanelsyMsgs.push({role:'user', text});
+  localStorage.setItem('elv_vanelsy_chat_v2', JSON.stringify(vanelsyMsgs));
+  renderVanelsyMsgs();
 
-  const box = $('bobby-msgs');
+  const box = $('vanelsy-msgs');
   const loadEl = document.createElement('div');
-  loadEl.className = 'b-msg ai';
-  loadEl.textContent = 'Bobby is thinking…';
+  loadEl.className = 'v-bub ai';
+  loadEl.textContent = 'Vanelsy is typing ✨…';
   box.appendChild(loadEl);
   box.scrollTop = box.scrollHeight;
 
   try {
     const tok = await auth.currentUser.getIdToken();
-    const transcript = bobbyHistory.slice(-6).map(m => `${m.role==='user'?'Chioma':'Bobby'}: ${m.text}`).join('\n\n');
+    const transcript = vanelsyMsgs.slice(-8).map(m => `${m.role==='user'?'Chioma':'Vanelsy'}: ${m.text}`).join('\n\n');
     const r = await fetch(`${API}/api/llama/chat`, {
       method: 'POST',
       headers: {'Content-Type':'application/json', 'X-Firebase-Token': tok},
       body: JSON.stringify({
         prompt: transcript,
-        systemPrompt: buildBobbySystemPrompt(),
+        systemPrompt: buildVanelsySystemPrompt(),
         model: 'thinking'
       })
     });
     const d = await r.json().catch(() => ({}));
-    const reply = (d.content || d.reply || d.response || 'Could not reach Bobby right now.').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+    const reply = (d.content || d.reply || d.response || 'Omo, network blinked! Try sending that again babe ✨').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
     loadEl.remove();
-    bobbyHistory.push({role:'ai', text:reply});
-    renderBobbyMsgs();
+    vanelsyMsgs.push({role:'ai', text:reply});
+    localStorage.setItem('elv_vanelsy_chat_v2', JSON.stringify(vanelsyMsgs));
+    renderVanelsyMsgs();
   } catch(e) {
-    loadEl.textContent = 'Connection error: ' + e.message;
+    loadEl.textContent = 'Connection hiccup: ' + e.message;
   }
 };
 
-/* ── SUPERVISOR VISUAL CONFIG HELPER ── */
-window.openFounderEditor = () => {
-  const pass = prompt('Enter Supervisor Passcode:');
-  if (!pass) return;
-  $('founder-json').value = JSON.stringify(INTERNS_DB, null, 2);
-  $('founder-modal').classList.add('on');
-};
-
-window.applyFounderJSON = () => {
-  try {
-    const parsed = JSON.parse($('founder-json').value);
-    Object.keys(INTERNS_DB).forEach(k => delete INTERNS_DB[k]);
-    Object.assign(INTERNS_DB, parsed);
-    curIntern = INTERNS_DB[curIntern?.pin] || INTERNS_DB[Object.keys(INTERNS_DB)[0]];
-    bobbyHistory = [];
-    renderDashboard();
-    closeModal('founder-modal');
-  } catch(e) {
-    alert('Invalid JSON format: ' + e.message);
+/* ════════════════════════════════════════════════════════════════════════
+   SUPERVISOR ADMIN COMMAND WORLD (PHILIP-CEO-2026)
+════════════════════════════════════════════════════════════════════════ */
+window.promptSupervisorWorld = () => {
+  const code = prompt('Enter Supervisor Passcode:');
+  if (!code) return;
+  if (code.trim().toUpperCase() !== SUPERVISOR_PASSCODE.toUpperCase()) {
+    alert('Invalid Supervisor Passcode.');
+    return;
   }
+  openSupervisorWorld();
 };
 
-window.copyFounderJSON = () => {
-  navigator.clipboard.writeText(`const INTERNS_DB = ${$('founder-json').value};`);
-  alert('Copied! Paste it over const INTERNS_DB in intern.html.');
-};
-
-/* Auto-unlock if PIN was saved in localStorage */
-const savedPin = localStorage.getItem('elv_intern_pin');
-if (savedPin) {
-  $('pin-inp').value = savedPin;
-  unlockInternPortal();
+function openSupervisorWorld() {
+  const d = INTERN_STATE;
+  $('sup-name').value     = d.name;
+  $('sup-pin').value      = d.pin;
+  $('sup-bal').value      = d.balanceUSD;
+  $('sup-rate').value     = d.usdToNgnRate;
+  $('sup-join').value     = d.joinDate;
+  $('sup-end').value      = d.endDate;
+  $('sup-deadline').value = d.activeSprintDeadline;
+  $('sup-role').value     = d.role;
+  renderSupTasks();
+  $('supervisor-world').classList.add('on');
 }
+
+function renderSupTasks() {
+  $('sup-tasks-list').innerHTML = (INTERN_STATE.tasks || []).map((t, i) => `
+    <div style="padding:14px;background:var(--surface);border:1px solid var(--bdr2);border-radius:14px">
+      <div style="display:grid;grid-template-columns:110px 1fr 130px 100px 95px;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+        <input class="inp" value="${esc(t.id)}" onchange="INTERN_STATE.tasks[${i}].id=this.value" placeholder="ID">
+        <input class="inp" value="${esc(t.title)}" onchange="INTERN_STATE.tasks[${i}].title=this.value" placeholder="Task Title">
+        <select class="inp" onchange="INTERN_STATE.tasks[${i}].status=this.value">
+          <option value="pending" ${t.status==='pending'?'selected':''}>Active Sprint</option>
+          <option value="redo" ${t.status==='redo'?'selected':''}>Action / Redo</option>
+          <option value="passed" ${t.status==='passed'?'selected':''}>Passed</option>
+        </select>
+        <input type="number" step="0.1" class="inp" value="${t.score ?? ''}" placeholder="Score /10" onchange="INTERN_STATE.tasks[${i}].score=this.value===''?null:Number(this.value)">
+        <input type="number" step="0.01" class="inp" value="${t.rewardUSD || 0}" placeholder="$ Reward" onchange="INTERN_STATE.tasks[${i}].rewardUSD=Number(this.value)">
+      </div>
+      <textarea class="inp" rows="2" style="margin-bottom:6px;font-size:.76rem" placeholder="Task Brief" onchange="INTERN_STATE.tasks[${i}].brief=this.value">${esc(t.brief)}</textarea>
+      <div style="display:flex;gap:8px">
+        <input class="inp" style="flex:1;font-size:.76rem" value="${esc(t.remarks||'')}" placeholder="Supervisor Remarks" onchange="INTERN_STATE.tasks[${i}].remarks=this.value">
+        <button class="btn red" onclick="INTERN_STATE.tasks.splice(${i},1);renderSupTasks()"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>`).join('');
+}
+
+window.supAddNewTask = () => {
+  INTERN_STATE.tasks.unshift({
+    id: `TASK-0${INTERN_STATE.tasks.length + 1}`,
+    title: "New Assigned Task",
+    category: "AI Product & Prompt Engineering",
+    assignedDate: "Assigned Today",
+    rewardUSD: 1.00,
+    status: "pending",
+    score: null,
+    brief: "Describe the task deliverables here...",
+    remarks: "Awaiting submission."
+  });
+  renderSupTasks();
+};
+
+function syncSupFields() {
+  INTERN_STATE.name                 = $('sup-name').value.trim();
+  INTERN_STATE.pin                  = $('sup-pin').value.trim().toUpperCase();
+  INTERN_STATE.balanceUSD           = Number($('sup-bal').value || 0);
+  INTERN_STATE.usdToNgnRate         = Number($('sup-rate').value || 1362.38);
+  INTERN_STATE.joinDate             = $('sup-join').value.trim();
+  INTERN_STATE.endDate              = $('sup-end').value.trim();
+  INTERN_STATE.activeSprintDeadline = $('sup-deadline').value.trim();
+  INTERN_STATE.role                 = $('sup-role').value.trim();
+  localStorage.setItem('elv_intern_state_v2', JSON.stringify(INTERN_STATE));
+}
+
+window.saveAndExitSupervisor = () => {
+  syncSupFields();
+  $('supervisor-world').classList.remove('on');
+  $('app').style.display = 'block';
+  $('vanelsy-fab').style.display = 'inline-flex';
+  renderDashboard();
+  initScrollReveal();
+};
+
+window.downloadUpdatedHTML = () => {
+  syncSupFields();
+  let src = document.documentElement.outerHTML;
+  const jsonStr = JSON.stringify(INTERN_STATE, null, 2);
+  src = src.replace(/let INTERN_STATE = \{[\s\S]*?\n\};/, `let INTERN_STATE = ${jsonStr};`);
+  const blob = new Blob(['<!DOCTYPE html>\n' + src], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'intern.html';
+  a.click();
+};
+
+/* ── MODALS & FORMSPREE ── */
+window.openCertLockModal = () => {
+  const end = new Date(INTERN_STATE.endDate + 'T23:59:59');
+  const daysLeft = Math.max(0, Math.ceil((end - new Date()) / 86400000));
+  const fmtEnd = end.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
+  $('cert-modal-msg').innerHTML = `Hi <b>${esc(INTERN_STATE.name.split(' ')[0])}</b>! Your official landscape <b>Elvion AI Certificate of Distinction</b> is sealed in the vault until your graduation on <b>${fmtEnd}</b> (<b>${daysLeft} days left</b>). Complete your 7-Stage Roadmap to unlock the high-resolution download!`;
+  $('cert-modal').classList.add('on');
+};
+
+window.openWithdrawModal = (mode) => {
+  const d = INTERN_STATE, bal = Number(d.balanceUSD || 0), ngn = bal * Number(d.usdToNgnRate || 1362.38);
+  if (mode === 'bank' && bal < 5.0) return alert('Direct Bank Transfer unlocks at $5.00.');
+  $('wm-intern-name').value  = d.name;
+  $('wm-intern-email').value = d.email;
+  $('wm-bal-usd').value      = '$' + bal.toFixed(2);
+  $('wm-bal-ngn').value      = '₦' + ngn.toFixed(2);
+  $('wm-display-amt').textContent = `$${bal.toFixed(2)} (≈ ₦${ngn.toLocaleString('en-NG',{maximumFractionDigits:2})})`;
+  $('wm-status').style.display = 'none';
+  $('wm-airtime-fields').style.display = mode === 'bank' ? 'none' : 'block';
+  $('wm-bank-fields').style.display    = mode === 'bank' ? 'block' : 'none';
+  $('wm-mode-badge').textContent       = mode === 'bank' ? 'Bank Transfer' : 'Mobile Airtime';
+  $('withdraw-modal').classList.add('on');
+};
+
+window.openTaskModal = (tid) => {
+  const t = (INTERN_STATE.tasks || []).find(x => x.id === tid);
+  if (!t) return;
+  $('tm-title').innerHTML = `<i class="fa-solid fa-clipboard-list"></i> ${esc(t.id)}: ${esc(t.title)}`;
+  $('tm-intern-name').value = INTERN_STATE.name;
+  $('tm-task-name').value   = `${t.id} - ${t.title}`;
+  $('tm-status').style.display = 'none';
+  $('tm-details-box').innerHTML = `<strong>Task Brief:</strong>\n${esc(t.brief)}\n\n<strong style="color:var(--gold2)">Reward: +$${Number(t.rewardUSD||0).toFixed(2)} · Status: ${t.status.toUpperCase()}</strong>`;
+  $('task-modal').classList.add('on');
+};
+
+window.closeModal = id => $(id)?.classList.remove('on');
+
+['withdraw-form', 'task-submit-form'].forEach(fid => {
+  $(fid)?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target, btn = form.querySelector('button[type="submit"]'), st = form.querySelector('[id$="-status"]'), orig = btn.innerHTML;
+    btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending…';
+    try {
+      const r = await fetch(FORMSPREE_URL, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}});
+      if (r.ok) {
+        st.style.display = 'block'; st.textContent = '✓ Sent to Mr. Philip!';
+        form.reset(); setTimeout(() => form.closest('.modal-bg').classList.remove('on'), 1800);
+      } else form.submit();
+    } catch(err) { form.submit(); }
+    finally { btn.disabled = false; btn.innerHTML = orig; }
+  });
+});
+
+window.enableInternNotifications = async () => {
+  if (!('Notification' in window)) return alert('Notifications not supported on this browser.');
+  const p = await Notification.requestPermission();
+  if (p === 'granted') new Notification('Elvion Intern Portal ✨', {body:'Task sprint & supervisor alerts enabled!'});
+};
 </script>
 </body>
 </html>
