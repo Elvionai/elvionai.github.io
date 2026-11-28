@@ -446,7 +446,7 @@ function renderMetrics() {
   const pick = (k) => curPlat === 'web' ? w[k] : curPlat === 'telegram' ? tg[k] : (w[k] + tg[k]);
   const cards = [
     ['fa-users', curPlat==='web' ? ov.web_users_count : curPlat==='telegram' ? ov.telegram_users_count : (ov.web_users_count + ov.telegram_users_count), 'Total Users', `Web: ${ov.web_users_count} · TG: ${ov.telegram_users_count}`],
-    ['fa-sack-dollar', '₦' + (ov.revenue_ngn || 0).toLocaleString(), 'Revenue', `${ov.funded_transactions} payments`],
+    ['fa-sack-dollar', '₦' + ((pick('credits_spent') || 0) * 5).toLocaleString(), 'Revenue (Cr × ₦5)', `${(pick('credits_spent') || 0).toLocaleString()} cr spent · ${ov.funded_transactions || 0} deposits`],
     ['fa-coins', (ov.credits_in_circulation || 0).toLocaleString(), 'Wallet Credits', `Spent: ${pick('credits_spent').toLocaleString()} cr`],
     ['fa-comments', pick('chats').toLocaleString(), 'AI Chats', `Web: ${w.chats} · TG: ${tg.chats}`],
     ['fa-palette', pick('images').toLocaleString(), 'Images Built', `Web: ${w.images} · TG: ${tg.images}`],
