@@ -2936,9 +2936,9 @@ async function checkAdminInbox() {
     }
   } catch(e) {}
 }
-setInterval(checkAdminInbox, 15000);
+setInterval(() => { if (!document.hidden) checkAdminInbox(); }, 30000);
 window.addEventListener('focus', checkAdminInbox);
-
+  
 </script>
 
 <!-- Google tag (gtag.js) -->
