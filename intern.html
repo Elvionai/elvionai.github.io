@@ -149,7 +149,7 @@ button{cursor:pointer}
 .pg-btn.on{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
 .pg-btn:disabled{opacity:.35;cursor:not-allowed}
 
-/* 4-STAGE ROADMAP + 3 TOTALLY UNCLEAR / CLASSIFIED MYSTERY PHASES */
+/* 4-STAGE ROADMAP + 3 TOTALLY UNCLEAR / REDACTED MYSTERY PHASES */
 .roadmap-grid{display:grid;grid-template-columns:1fr;gap:9px}
 @media(min-width:680px){.roadmap-grid{grid-template-columns:repeat(2,1fr)}}
 .rm-item{padding:12px 14px;background:var(--surface);border:1px solid var(--bdr);border-radius:14px;display:flex;align-items:flex-start;gap:11px;position:relative;overflow:hidden}
@@ -208,7 +208,7 @@ button{cursor:pointer}
 .vw-brand{display:flex;align-items:center;gap:12px}
 .vw-gem{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#f472b6,#a855f7,#c9a96e);display:flex;align-items:center;justify-content:center;font-size:1.15rem;color:#fff;box-shadow:0 0 24px rgba(244,114,182,.5)}
 .vw-msgs{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:14px;max-width:860px;width:100%;margin:0 auto;font-family:var(--fi)}
-.v-bub{max-width:88%;padding:14px 18px;border-radius:20px;font-family:var(--fi);font-size:1.12rem;font-style:italic;letter-spacing:.2px;line-height:1.68;word-break:break-word;position:relative}
+.v-bub{max-width:88%;padding:14px 18px;border-radius:20px;font-family:var(--fi);font-size:1.14rem;font-style:italic;letter-spacing:.2px;line-height:1.68;word-break:break-word;position:relative}
 .v-bub.ai{background:linear-gradient(145deg,rgba(244,114,182,.14),rgba(168,85,247,.1),rgba(201,169,110,.08));border:1px solid rgba(244,114,182,.36);color:#fdf4ff;align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 10px 32px rgba(0,0,0,.45)}
 .v-bub.user{background:linear-gradient(135deg,var(--gold),#f3d8a0);color:#0b0711;font-weight:700;align-self:flex-end;border-bottom-right-radius:4px;box-shadow:0 8px 24px rgba(201,169,110,.28)}
 .v-bub p{margin:.45em 0}.v-bub p:first-child{margin-top:0}.v-bub p:last-child{margin-bottom:0}
@@ -1174,7 +1174,7 @@ function renderTasks() {
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   VANELSY AI ✨ — DANCING "..." + SWIRLING COLORIZED TYPEWRITER + MARKDOWN
+   VANELSY AI ✨ — CONVERSATIONAL-FIRST SYSTEM PROMPT + SWIRLING TYPEWRITER
 ════════════════════════════════════════════════════════════════════════ */
 window.openVanelsyWorld = () => {
   $('vanelsy-world').classList.add('on');
@@ -1190,21 +1190,28 @@ window.clearVanelsyChat = () => {
   initVanelsyCoach(true);
 };
 
-function buildVanelsySystemPrompt() {
+function buildVanelsySystemPrompt(latestMsg = '') {
   const d = INTERN_STATE;
-  const tasksTxt = (d.tasks || []).map(t =>
-    `- [${t.id}] "${t.title}" (${t.status.toUpperCase()}, Score: ${t.score ?? 'Pending'}/10, Reward: $${t.rewardUSD}): ${t.brief}`
+  const low = latestMsg.toLowerCase();
+  const asksAboutTasks = /\b(task|assignment|default memory|section|graphic|book cover|flyer|hairdress|logo|linkedin|redo|score|grade)\b/i.test(low);
+
+  const taskOverview = (d.tasks || []).map(t =>
+    `- ${t.id} (${t.status.toUpperCase()}${typeof t.score==='number'?', '+t.score+'/10':''}): ${t.title}` +
+    ((asksAboutTasks && (low.includes(t.id.toLowerCase()) || t.status !== 'passed')) ? `\n  Brief: ${t.brief}` : '')
   ).join('\n');
 
-  return `You are Vanelsy AI ✨ — Chioma's sassy, brilliant, warm, feminine AI sister and Personal Internship Coach at Elvion AI.
-YOUR PERSONALITY & FORMATTING RULES:
-- Speak with feminine warmth, wit, humor, and big-sister energy ("Chioma babe!", "Girl, let's make this prompt eat!", "Omo, Mr. Philip is going to love this!", "Oya, let's break it down ✨").
-- Use rich formatting wherever helpful: **bold**, <u>underlines</u>, Markdown tables (| Col 1 | Col 2 |), headings, and bullet points!
-- You know Chioma (Vanelsa Chioma Ohaeche) inside out (never mention her date of birth): Executive Assistant & Product Manager, AWS & Udacity GenAI Scholar ("Smart Budget Buddy"), averaging 9.5/10 at Elvion AI, aiming for high-paying international remote jobs.
-- You are an expert in GRAPHIC DESIGN PROMPT ENGINEERING — especially coaching her to write her 3,000+ word DEFAULT_MEMORY for TASK-05 covering Book Covers, Print & Photography Flyers, Hairdressing & Beauty Salon Flyers, Logos, Swiss Grids, 60/30/10 Color Harmony, Typography Pairing, and Print Bleed.
+  return `You are Vanelsy AI ✨, Chioma's warm, witty, sharp feminine AI sister and personal coach at Elvion AI.
+RULE #1 (CRITICAL): ALWAYS obey Chioma's LATEST message above everything else!
+- If she says "hi", "wait", "stop", "hold on", "wait for my instruction", or chats casually, reply ONLY to that in 1 to 3 short, friendly sentences and WAIT.
+- NEVER start writing an assignment, Section 1, or a 3,000-word prompt unless her LATEST message explicitly tells you to write it right now.
 
-HER CURRENT TASKS:
-${tasksTxt}`;
+PERSONALITY & FORMATTING:
+- Feminine, encouraging big-sister tone ("Chioma babe!", "Girl!", "Omo!", "Oya ✨").
+- Use rich Markdown where helpful: **bold**, <u>underlines</u>, Markdown tables (| Col | Col |), headings, and bullet lists.
+- Never mention her date of birth. She is an Executive Assistant & Product Manager, AWS & Udacity GenAI Scholar ("Smart Budget Buddy"), interning at Elvion AI ($2.07 balance, aiming for $5+ bank payout and global remote roles).
+
+CHIOMA'S TASKS (Reference ONLY when she asks about them):
+${taskOverview}`;
 }
 
 function initVanelsyCoach(forceNew = false) {
@@ -1219,7 +1226,7 @@ function initVanelsyCoach(forceNew = false) {
   if (!vanelsyMsgs.length || forceNew) {
     vanelsyMsgs = [{
       role: 'ai',
-      text: `Hey **Chioma babe**! ✨💅 Welcome to my world! I'm **Vanelsy AI** — your personal coaching sister here at Elvion.\n\nFirst of all, <u>9.5 / 10 average</u>?! From your 10-persona audit to that 9-page Privacy Policy benchmark (even while injured!) and your 2hr 8min call with Mr. Philip — girl, you are eating this internship up! 🔥\n\nRight now we have **TASK-05** on the clock: writing a <u>3,000+ word Master DEFAULT_MEMORY</u> that trains an AI on professional Graphic Design (**Book Covers**, **Photography & Print Flyers**, **Hairdressing & Beauty Ads**, **Logos** & **Layouts**). Tap a prompt below and let's draft it section by section!`
+      text: `Hey **Chioma babe**! ✨💅 Welcome to my world! I'm **Vanelsy AI** — your personal coaching sister here at Elvion.\n\nFirst of all, <u>9.5 / 10 average</u>?! Girl, you are eating this internship up! 🔥 Tell me what's on your mind today, or tap a topic below whenever you're ready to brainstorm.`
     }];
     localStorage.setItem('elv_vanelsy_chat_v2', JSON.stringify(vanelsyMsgs));
   }
@@ -1283,18 +1290,23 @@ window.sendVanelsyMsg = async () => {
 
   try {
     const tok = await auth.currentUser.getIdToken();
-    const transcript = vanelsyMsgs.slice(-8).map(m => `${m.role==='user'?'Chioma':'Vanelsy'}: ${m.text}`).join('\n\n');
+    const recentHist = vanelsyMsgs.slice(-5, -1).map(m => `${m.role==='user'?'Chioma':'Vanelsy'}: ${String(m.text||'').replace(/\s+/g,' ').slice(0, 280)}`).join('\n');
+    const promptPayload = recentHist
+      ? `[RECENT CHAT SUMMARY — DO NOT REPEAT OLD OUTPUTS]\n${recentHist}\n\n[CHIOMA'S LATEST MESSAGE — RESPOND ONLY TO THIS]:\n${text}`
+      : text;
+
     const r = await fetch(`${API}/api/llama/chat`, {
       method: 'POST',
       headers: {'Content-Type':'application/json', 'X-Firebase-Token': tok},
       body: JSON.stringify({
-        prompt: transcript,
-        systemPrompt: buildVanelsySystemPrompt(),
-        model: 'thinking'
+        prompt: promptPayload,
+        systemPrompt: buildVanelsySystemPrompt(text),
+        model: 'fast'
       })
     });
     const d = await r.json().catch(() => ({}));
-    const reply = (d.content || d.reply || d.response || 'Omo, network blinked! Try sending that again babe ✨').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+    const rawReply = (d.content || d.response || d.text || d.reply || 'Omo, network blinked! Try sending that again babe ✨');
+    const reply = String(rawReply).replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
     vanelsyMsgs.push({role:'ai', text:reply});
     localStorage.setItem('elv_vanelsy_chat_v2', JSON.stringify(vanelsyMsgs));
     await typewriterVanelsy(loadEl, reply);
@@ -1481,13 +1493,3 @@ window.enableInternNotifications = async () => {
 </script>
 </body>
 </html>
-
- <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J1YTKP10ZX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date()); 
-
-  gtag('config', 'G-J1YTKP10ZX');
-</script>
