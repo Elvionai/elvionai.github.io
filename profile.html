@@ -38,7 +38,7 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 #fx{position:fixed;inset:0;z-index:20;pointer-events:none}
 
-/* ═════ OTHERWORLDLY SOARING "..." FLIGHT (Only Active While Thinking/Working) ═════ */
+/* ═════ SOARING "..." FLIGHT ═════ */
 .orb-stage{position:relative;width:100%;min-height:94px;margin:6px 0 12px;padding:16px 18px;border-radius:18px;background:radial-gradient(ellipse at 50% 50%,rgba(var(--accent-rgb),.14) 0%,rgba(var(--accent-rgb),.03) 62%,transparent 85%);border:1px solid rgba(var(--accent-rgb),.24);overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 10px 34px rgba(0,0,0,.55),inset 0 0 28px rgba(var(--accent-rgb),.06)}
 .orb-stage::before{content:'';position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent,rgba(var(--accent-rgb),.14),transparent 30%,rgba(var(--accent-rgb),.1),transparent 65%,rgba(var(--accent-rgb),.12),transparent);animation:auroraSpin 5.5s linear infinite;pointer-events:none}
 .orb-stage::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 50%,rgba(var(--accent-rgb),.12),transparent 55%);pointer-events:none}
@@ -63,10 +63,9 @@ button{cursor:pointer}
 }
 .orb-info{position:relative;z-index:2;display:flex;flex-direction:column;gap:3px;max-width:65%}
 .orb-status{font-size:.92rem;color:var(--accent-2);font-weight:600;animation:shimmer 1.8s ease-in-out infinite}
-.orb-meta{font-size:.62rem;color:var(--text-2);letter-spacing:2px;text-transform:uppercase;font-style:italic}
+.orb-meta{font-size:.62rem;color:var(--text-2);letter-spacing:1.6px;text-transform:uppercase;font-style:italic}
 @keyframes shimmer{0%,100%{opacity:.55}50%{opacity:1}}
 
-/* Compact soaring dots for run-bar & tour only */
 .mini-soar{display:inline-flex;align-items:center;gap:4px;padding:0 4px}
 .mini-soar i{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:wingWave .65s ease-in-out infinite alternate}
 .mini-soar i:nth-child(2){animation-delay:.15s;background:var(--accent-2)}
@@ -81,7 +80,7 @@ button{cursor:pointer}
 .brand-text{font-family:var(--font-brand);font-size:1.12rem;font-weight:900;letter-spacing:4px;color:var(--accent);white-space:nowrap;position:relative}
 .brand-text::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:brandLine 3s ease-in-out infinite}
 @keyframes brandLine{0%,100%{opacity:.3;transform:scaleX(.5)}50%{opacity:1;transform:scaleX(1)}}
-.brand-sub{font-size:.54rem;color:var(--text-muted);letter-spacing:3px;text-transform:uppercase;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.brand-sub{font-size:.54rem;color:var(--text-muted);letter-spacing:3px;text-transform:uppercase;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 .ibtn{width:38px;height:38px;border-radius:var(--r-md);background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text-2);font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:var(--ease);position:relative;flex-shrink:0}
 .ibtn:hover{background:rgba(255,255,255,.08);color:var(--text-1);border-color:var(--border-focus)}
 .ibtn .pip{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:var(--accent);color:#000;font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -91,12 +90,21 @@ button{cursor:pointer}
 #credit-flash{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;font-size:.72rem;color:var(--danger);background:var(--bg-panel);border:1px solid rgba(224,90,90,.3);padding:3px 9px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s}
 #credit-flash.show{opacity:1}
 
-/* mode switch inside keyboard (.seg) */
+/* Smart | Fast pill inside keyboard */
 .seg{position:relative;display:inline-flex;padding:2px;border-radius:16px;background:var(--bg-base);border:1px solid var(--border-focus);margin-left:4px;flex-shrink:0}
-.seg button{position:relative;z-index:1;display:flex;align-items:center;gap:5px;padding:4px 11px;border:none;background:none;border-radius:14px;font-size:.74rem;color:var(--text-2);transition:color var(--ease);white-space:nowrap}
+.seg button{position:relative;z-index:1;display:flex;align-items:center;gap:5px;padding:4px 10px;border:none;background:none;border-radius:14px;font-size:.72rem;color:var(--text-2);transition:color var(--ease);white-space:nowrap}
 .seg button.on{color:#000;font-weight:700}
 .seg .thumb{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:14px;background:var(--accent);box-shadow:0 0 14px rgba(var(--accent-rgb),.45);transition:transform .3s cubic-bezier(.34,1.4,.64,1)}
-.seg[data-mode="create"] .thumb{transform:translateX(100%)}
+.seg[data-mode="fast"] .thumb{transform:translateX(100%)}
+
+/* Dictation mic button */
+.mic-btn{width:34px;height:34px;border-radius:var(--r-sm);background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:var(--ease);flex-shrink:0}
+.mic-btn:hover{border-color:var(--accent);color:var(--accent)}
+.mic-btn.rec{background:var(--danger);border-color:var(--danger);color:#fff;animation:micPulse 1.1s ease-in-out infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,90,90,.6)}50%{box-shadow:0 0 0 8px rgba(224,90,90,0)}}
+#dictate-pill{display:flex;align-items:center;gap:8px;margin:0 18px 6px;padding:6px 12px;border-radius:12px;background:rgba(224,90,90,.12);border:1px solid rgba(224,90,90,.35);font-size:.76rem;color:#ffb4b4;flex-shrink:0}
+#dictate-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--danger);animation:blink .9s infinite}
+#dictate-pill button{margin-left:auto;background:none;border:none;color:#fff;font-size:.74rem;text-decoration:underline}
 
 /* ═════ TASK TRAY / NOTIF BANNER ═════ */
 #task-tray{position:absolute;top:calc(64px + var(--safe-t));left:50%;transform:translateX(-50%);z-index:150;display:flex;flex-direction:column;gap:6px;width:min(380px,92vw);pointer-events:none}
@@ -122,6 +130,7 @@ button{cursor:pointer}
 .ai-head{display:flex;align-items:center;gap:8px}
 .ai-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(var(--accent-rgb),.6)}
 .ai-name{font-family:var(--font-brand);font-size:.78rem;color:var(--accent);letter-spacing:1.5px}
+.ai-model-tag{font-family:var(--font-code);font-size:.6rem;color:var(--text-muted);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:1px 6px;border-radius:6px}
 .bubble{font-size:1rem;line-height:1.8;overflow-wrap:break-word;word-break:break-word;position:relative}
 .usr .bubble{padding:12px 18px;background:var(--user-bubble);border:1px solid var(--user-border);border-radius:var(--r-lg) var(--r-lg) 4px var(--r-lg)}
 .ai .bubble{padding:2px 0 2px 16px}
@@ -165,7 +174,7 @@ details.steps-sum summary::-webkit-details-marker{display:none}
 details.steps-sum .steps{margin-top:8px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ═════ OBJECTIVE QUESTIONS (A / B / C / D) & CREATE OFFER CARDS ═════ */
+/* ═════ OBJECTIVE QUESTIONS (A / B / C / D) ═════ */
 .quiz-card{margin:12px 0;padding:15px 16px;border-radius:16px;border:1px solid rgba(var(--accent-rgb),.32);background:linear-gradient(155deg,rgba(var(--accent-rgb),.07),rgba(255,255,255,.02));max-width:600px;animation:pop .35s ease}
 .quiz-hdr{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-brand);font-size:.73rem;color:var(--accent);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:8px}
 .quiz-q{font-size:.96rem;font-weight:700;color:var(--text-1);margin-bottom:11px;line-height:1.55}
@@ -181,9 +190,6 @@ details.steps-sum .steps{margin-top:8px}
 .quiz-opt.wrong .q-let{background:var(--danger);color:#fff;border-color:var(--danger)}
 .quiz-exp{margin-top:10px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.04);border-left:3px solid var(--accent);font-size:.82rem;color:var(--text-2);display:none}
 .quiz-exp.show{display:block;animation:pop .25s ease}
-.create-offer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0;padding:12px 15px;border-radius:14px;border:1px solid rgba(var(--accent-rgb),.4);background:rgba(var(--accent-rgb),.08);max-width:520px}
-.create-offer span{font-size:.86rem;flex:1;min-width:180px}
-.create-offer button{padding:8px 14px;border-radius:12px;background:var(--accent);color:#000;border:none;font-weight:700;font-size:.8rem;display:inline-flex;align-items:center;gap:6px}
 
 /* ═════ ARTWORK FRAMES / FILES / MEDIA ═════ */
 .art-gallery{display:grid;gap:18px;margin:10px 0 8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
@@ -233,7 +239,7 @@ details.steps-sum .steps{margin-top:8px}
 .chip i{color:var(--accent);font-size:.7rem}
 .chip:hover{border-color:var(--accent);color:var(--accent);background:rgba(var(--accent-rgb),.07)}
 
-/* ═════ CODE BLOCKS (GitHub-style, line numbers) ═════ */
+/* ═════ CODE BLOCKS ═════ */
 .codebox{margin:1em 0;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--code-bg);box-shadow:inset 0 0 20px rgba(0,0,0,.5);text-align:left}
 .codebox-bar{display:flex;align-items:center;gap:6px;padding:7px 10px 7px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--border)}
 .codebox-dots{display:flex;gap:5px}.codebox-dots i{width:9px;height:9px;border-radius:50%;background:#333}
@@ -248,7 +254,7 @@ details.steps-sum .steps{margin-top:8px}
 .codebox-body pre{margin:0;padding:14px 16px;flex:1;background:none;border:0;overflow:visible;white-space:pre}
 .codebox-body code{background:none!important;padding:0!important;font-family:inherit}
 
-/* ═════ HERO (empty state) ═════ */
+/* ═════ HERO ═════ */
 .hero{margin:auto;text-align:center;max-width:680px;padding:10px;position:relative;width:100%}
 .hero h2{font-family:var(--font-brand);font-size:clamp(1.55rem,5vw,2.2rem);color:var(--accent-2);letter-spacing:1px;min-height:1.3em}
 .hero h2 .tw-caret{display:inline-block;width:3px;height:.9em;background:var(--accent);margin-left:4px;vertical-align:-.1em;animation:blink .8s infinite}
@@ -279,11 +285,14 @@ details.steps-sum .steps{margin-top:8px}
 #file-preview-bar{display:flex;flex-wrap:wrap;gap:8px;padding:8px 18px;border-top:1px solid var(--border);background:rgba(0,0,0,.2);flex-shrink:0}
 .file-pill{position:relative;display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:14px;font-size:.78rem;color:var(--text-2);max-width:240px;cursor:pointer;overflow:hidden;transition:var(--ease)}
 .file-pill:hover{border-color:var(--accent)}
+.file-pill.uploading{border-color:rgba(var(--accent-rgb),.5);opacity:.85}
+.file-pill.err{border-color:var(--danger)}
 .file-pill img{width:38px;height:38px;border-radius:9px;object-fit:cover}
 .file-pill .fp-ico{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(var(--accent-rgb),.1);color:var(--accent)}
 .file-pill .fp-t{display:flex;flex-direction:column;min-width:0}
 .file-pill .fp-t b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-1)}
 .file-pill .fp-t small{font-size:.64rem;color:var(--green)}
+.file-pill.err .fp-t small{color:var(--danger)}
 .rm-file{background:none;border:none;color:var(--text-muted);font-size:.85rem}
 .rm-file:hover{color:var(--danger)}
 #input-dock{padding:10px 18px 6px;background:rgba(0,0,0,.4);border-top:1px solid var(--border);display:flex;align-items:flex-end;gap:10px;flex-shrink:0;z-index:100;position:relative}
@@ -294,11 +303,12 @@ details.steps-sum .steps{margin-top:8px}
 .capsule textarea::placeholder{color:var(--text-muted)}
 .input-bar{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 6px 0;gap:6px;flex-wrap:nowrap}
 .bar-left{display:flex;gap:3px;align-items:center;flex-wrap:nowrap;min-width:0}
+.bar-right{display:flex;gap:6px;align-items:center;flex-shrink:0}
 .bar-btn{width:32px;height:32px;border-radius:var(--r-sm);background:transparent;border:none;color:var(--text-muted);transition:var(--ease);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
 .bar-btn:hover{background:rgba(255,255,255,.06);color:var(--text-1)}
 .call-btn-dock{width:46px;height:46px;border-radius:var(--r-md);background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text-2);font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--ease);margin-bottom:6px}
 .call-btn-dock:hover{background:rgba(255,255,255,.08);color:var(--text-1)}
-.send-btn{width:38px;height:38px;border-radius:var(--r-md);background:var(--text-1);color:#000;border:none;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:var(--ease);flex-shrink:0;margin-left:auto}
+.send-btn{width:38px;height:38px;border-radius:var(--r-md);background:var(--text-1);color:#000;border:none;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:var(--ease);flex-shrink:0}
 .send-btn:hover{background:var(--accent);transform:scale(1.06)}
 .disclaimer-text{text-align:center;font-size:.64rem;color:var(--text-muted);padding:4px 18px calc(10px + var(--safe-b));background:rgba(0,0,0,.4);flex-shrink:0}
 #scroll-down{position:absolute;right:22px;bottom:170px;width:38px;height:38px;border-radius:50%;background:var(--bg-panel);border:1px solid var(--border-focus);color:var(--accent);display:none;align-items:center;justify-content:center;box-shadow:var(--shadow);z-index:90}
@@ -310,7 +320,7 @@ details.steps-sum .steps{margin-top:8px}
 #rd-time{font-size:.68rem;color:var(--text-2);min-width:70px;text-align:right}
 #reader-bar button{background:none;border:none;font-size:.95rem;padding:4px 6px}
 
-/* ═════ DESIGNED DROPDOWNS (.dd) ═════ */
+/* ═════ DROPDOWNS & POPMENUS ═════ */
 .dd{position:relative;width:100%}
 .dd-btn{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--r-md);font-size:.88rem;text-align:left;transition:var(--ease)}
 .dd-btn:hover,.dd.open .dd-btn{border-color:var(--accent)}
@@ -328,7 +338,7 @@ details.steps-sum .steps{margin-top:8px}
 .dd-item i{color:var(--text-2);width:18px;text-align:center}
 .dd-item:hover,.dd-item.kb{background:rgba(255,255,255,.07)}
 .dd-item.sel{color:var(--accent)}.dd-item.sel::after{content:'\f00c';font-family:'Font Awesome 6 Free';font-weight:900;margin-left:auto;font-size:.7rem}
-.popmenu{position:absolute;bottom:calc(100% + 8px);left:0;min-width:240px;background:var(--bg-raise);border:1px solid var(--border-focus);border-radius:16px;box-shadow:var(--shadow);padding:6px;z-index:300;opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;transition:opacity .18s,transform .18s;transform-origin:bottom left}
+.popmenu{position:absolute;bottom:calc(100% + 8px);left:0;min-width:250px;background:var(--bg-raise);border:1px solid var(--border-focus);border-radius:16px;box-shadow:var(--shadow);padding:6px;z-index:300;opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;transition:opacity .18s,transform .18s;transform-origin:bottom left}
 .popmenu.show{opacity:1;transform:none;pointer-events:auto}
 
 /* ═════ PANELS ═════ */
@@ -387,7 +397,10 @@ details.steps-sum .steps{margin-top:8px}
 .persona-card:hover{background:rgba(255,255,255,.05);border-color:var(--border-focus);transform:translateX(3px)}
 .persona-card.active-persona{border-color:var(--accent);background:rgba(var(--accent-rgb),.06)}
 .persona-icon{width:34px;height:34px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
-.persona-info h4{font-size:.87rem}.persona-info p{font-size:.73rem;color:var(--text-2);margin-top:1px}
+.persona-info{flex:1;min-width:0}
+.persona-info h4{font-size:.87rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.persona-info p{font-size:.73rem;color:var(--text-2);margin-top:1px}
+.p-mdl{font-family:var(--font-code);font-size:.58rem;color:var(--accent);background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.25);padding:1px 6px;border-radius:6px;font-weight:400}
 .persona-check{margin-left:auto;color:var(--green);display:none}
 .persona-card.active-persona .persona-check{display:block}
 .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;margin-bottom:10px}
@@ -402,15 +415,17 @@ details.steps-sum .steps{margin-top:8px}
 .swatches button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px var(--border)}
 .swatches button.on{border-color:#fff}
 
-/* ═════ GALLERY ═════ */
-#gallery-grid{columns:2;column-gap:10px}
+/* ═════ GALLERY & TEMPLATES ═════ */
+#gallery-grid,#tpl-grid{columns:2;column-gap:10px}
 .g-item{break-inside:avoid;margin-bottom:10px;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--border);background:var(--bg-raise);cursor:pointer}
 .g-item img,.g-item video{display:block;width:100%}
 .g-item .g-ph{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;font-size:1.8rem;color:var(--accent)}
-.g-item .g-meta{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 7px;font-size:.66rem;background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0;transition:var(--ease)}
-.g-item:hover .g-meta{opacity:1}
-.g-item .g-star{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.6);border:none;color:#fff;font-size:.72rem}
+.g-item .g-meta{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 7px;font-size:.66rem;background:linear-gradient(transparent,rgba(0,0,0,.9));opacity:0;transition:var(--ease)}
+.g-item:hover .g-meta,.g-item.tpl-card .g-meta{opacity:1}
+.g-item .g-star,.g-item .g-del{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.68);border:none;color:#fff;font-size:.72rem;display:flex;align-items:center;justify-content:center}
 .g-item .g-star.on{color:var(--accent)}
+.g-item .g-del:hover{background:var(--danger)}
+.g-item .g-badge{position:absolute;top:6px;left:6px;font-size:.58rem;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.72);color:var(--accent-2);border:1px solid rgba(var(--accent-rgb),.3)}
 .g-empty{text-align:center;color:var(--text-2);padding:40px 10px;font-size:.88rem}
 
 /* ═════ MODALS ═════ */
@@ -424,7 +439,6 @@ details.steps-sum .steps{margin-top:8px}
 .modal-actions{display:flex;gap:8px;margin-top:16px}
 .modal-actions button{flex:1;padding:11px;border-radius:var(--r-md);font-weight:700;font-size:.84rem;border:1px solid var(--border);background:rgba(255,255,255,.04)}
 .modal-actions button.primary{background:var(--accent);color:#000;border-color:var(--accent)}
-#switch-modal .modal-box{text-align:center}
 #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:7000;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 #lightbox.show{display:flex;animation:fade .25s ease}
 #lightbox img,#lightbox video{max-width:94vw;max-height:76vh;border-radius:6px;object-fit:contain;box-shadow:0 0 0 8px #9a7a3a,0 30px 80px rgba(0,0,0,.9)}
@@ -546,14 +560,13 @@ details.steps-sum .steps{margin-top:8px}
   .ai .bubble{padding-left:0}.ai-head{margin-bottom:2px}.msg-controls,.chips{padding-left:0;margin-left:0}
   #input-dock{padding:8px 10px 6px}.panel{width:92vw}.starters{grid-template-columns:1fr 1fr}
   #scroll-down{right:14px}.hdr .ibtn{width:34px;height:34px}#header-balance-wrap{padding:4px 8px}
-  .seg button{padding:4px 9px;font-size:.7rem}
+  .seg button{padding:4px 8px;font-size:.68rem}
 }
 </style>
 </head>
 <body>
 
 <canvas id="fx"></canvas>
-<!-- Hidden iOS Safari CoreHaptics Switch Trigger -->
 <label id="ios-haptic-lbl" for="ios-haptic-chk" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none"><input type="checkbox" id="ios-haptic-chk" switch></label>
 
 <div class="studio" id="studio">
@@ -567,9 +580,10 @@ details.steps-sum .steps{margin-top:8px}
       <div class="brand-sub" id="brand-sub">STUDIO</div>
     </div>
     <div class="hdr-side">
+      <button class="ibtn" id="open-templates" title="Design Templates (Admin)" hidden><i class="fa-solid fa-layer-group"></i></button>
       <button class="ibtn" id="open-gallery" title="Gallery" data-tour="gallery"><i class="fa-solid fa-images"></i><span class="pip" id="gallery-pip" hidden>0</span></button>
       <button class="ibtn" id="open-tools" title="Creator tools" data-tour="tools"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
-      <button class="ibtn" id="open-persona" title="Personality" data-tour="persona"><i class="fa-solid fa-user-astronaut"></i></button>
+      <button class="ibtn" id="open-persona" title="Personality & AI model" data-tour="persona"><i class="fa-solid fa-user-astronaut"></i></button>
       <button class="ibtn" id="open-settings" title="Settings"><i class="fa-solid fa-sliders"></i></button>
     </div>
   </header>
@@ -584,7 +598,6 @@ details.steps-sum .steps{margin-top:8px}
     <button id="rd-toggle"><i class="fa-solid fa-pause"></i></button><input type="range" id="rd-seek" min="0" max="100" value="0"><span id="rd-time">0:00</span><button id="rd-close"><i class="fa-solid fa-xmark"></i></button>
   </div>
 
-  <!-- live run bar: Pause / Stop -->
   <div id="run-bar" hidden>
     <span class="mini-soar"><i></i><i></i><i></i></span>
     <div class="rb-txt"><span id="rb-status">Working…</span><small id="rb-sub">You can keep typing. I'll read it as soon as I'm free, or pause me first.</small></div>
@@ -592,6 +605,7 @@ details.steps-sum .steps{margin-top:8px}
     <button class="rb-btn stop" id="stop-btn"><i class="fa-solid fa-stop"></i> Stop</button>
   </div>
   <div id="queue-note" hidden><i class="fa-solid fa-clock"></i><span id="queue-text"></span></div>
+  <div id="dictate-pill" hidden><span class="dot"></span><span id="dictate-txt">Listening… speak now</span><button type="button" id="dictate-stop">Done</button></div>
 
   <div id="focus-chip" hidden><img id="fc-thumb" alt=""><span id="fc-text">Editing this image</span><button id="fc-clear"><i class="fa-solid fa-xmark"></i></button></div>
   <div id="file-preview-bar" hidden></div>
@@ -599,14 +613,15 @@ details.steps-sum .steps{margin-top:8px}
   <div id="input-dock">
     <button class="call-btn-dock" id="call-btn" title="Live call" data-tour="call"><i class="fa-solid fa-phone"></i></button>
     <div class="capsule" id="capsule" data-tour="composer">
-      <textarea id="txt-input" placeholder="Ask anything, paste long text or YouTube links, or describe what to create…" autocomplete="off" rows="1"></textarea>
+      <textarea id="txt-input" placeholder="Ask anything, speak with the mic, attach files, or tell me what to create…" autocomplete="off" rows="1"></textarea>
       <div class="input-bar">
         <div class="bar-left">
           <div style="position:relative">
-            <button class="bar-btn" id="plus-btn" title="Add files, voice, code or quiz"><i class="fa-solid fa-plus"></i></button>
+            <button class="bar-btn" id="plus-btn" title="Add files, search, voice, code or quiz"><i class="fa-solid fa-plus"></i></button>
             <div class="popmenu" id="plus-menu">
               <button class="dd-item" data-add="file"><i class="fa-solid fa-paperclip"></i><span>Upload files<small>Images, Video, PDF, Word, Excel, TXT, Audio</small></span></button>
               <button class="dd-item" data-add="paste"><i class="fa-solid fa-clipboard"></i><span>Paste from clipboard<small>Full text preserved without truncation</small></span></button>
+              <button class="dd-item" data-add="search"><i class="fa-solid fa-magnifying-glass"></i><span>Live web search<small>Grounded answers with real sources (~4 cr)</small></span></button>
               <button class="dd-item" data-add="quiz"><i class="fa-solid fa-list-check"></i><span>Interactive Quiz (A/B/C/D)<small>Passage or brainstorm choices</small></span></button>
               <button class="dd-item" data-add="voice"><i class="fa-solid fa-waveform-lines"></i><span>Voice studio<small>Record and edit audio</small></span></button>
               <button class="dd-item" data-add="code"><i class="fa-solid fa-code"></i><span>Open code studio<small>Live preview, console & checker</small></span></button>
@@ -616,14 +631,16 @@ details.steps-sum .steps{margin-top:8px}
           <input type="file" id="file-input" multiple hidden>
           <button class="bar-btn" id="emoji-toggle" title="Emoji"><i class="fa-regular fa-face-smile"></i></button>
           <button class="bar-btn" id="palette-btn" title="Command palette (Ctrl+K)"><i class="fa-solid fa-terminal"></i></button>
-          <!-- Chat / Create button inside keyboard -->
-          <div class="seg" id="mode-seg" data-mode="chat" data-tour="mode">
+          <div class="seg" id="mode-seg" data-mode="smart" data-tour="mode" title="Smart does everything automatically (chat + create + search). Fast is pure instant text.">
             <span class="thumb"></span>
-            <button type="button" data-mode="chat" class="on"><i class="fa-regular fa-comment-dots"></i> Chat</button>
-            <button type="button" data-mode="create"><i class="fa-solid fa-wand-magic-sparkles"></i> Create</button>
+            <button type="button" data-mode="smart" class="on"><i class="fa-solid fa-wand-magic-sparkles"></i> Smart</button>
+            <button type="button" data-mode="fast"><i class="fa-solid fa-bolt"></i> Fast</button>
           </div>
         </div>
-        <button class="send-btn" id="send-btn" title="Send"><i class="fa-solid fa-arrow-up"></i></button>
+        <div class="bar-right">
+          <button type="button" class="mic-btn" id="mic-btn" title="Speak to type in real time"><i class="fa-solid fa-microphone"></i></button>
+          <button class="send-btn" id="send-btn" title="Send"><i class="fa-solid fa-arrow-up"></i></button>
+        </div>
       </div>
     </div>
   </div>
@@ -631,14 +648,6 @@ details.steps-sum .steps{margin-top:8px}
 </div>
 
 <div class="popmenu" id="emoji-panel" style="position:fixed;display:none;flex-wrap:wrap;gap:5px;min-width:0;max-width:230px;padding:10px"></div>
-
-<!-- SWITCH TO CREATE -->
-<div class="modal" id="switch-modal"><div class="modal-box">
-  <div style="display:flex;justify-content:center;margin-bottom:12px"><span class="mini-soar"><i></i><i></i><i></i></span></div>
-  <h3 style="justify-content:center">Switch to Create mode?</h3>
-  <p id="switch-why">This looks like something I can build for you with my studio tools.</p>
-  <div class="modal-actions"><button id="switch-no">Keep chatting</button><button class="primary" id="switch-yes"><i class="fa-solid fa-wand-magic-sparkles"></i> Yes, create it</button></div>
-</div></div>
 
 <!-- LIGHTBOX -->
 <div id="lightbox"><div id="lb-media"></div><div id="lb-cap"></div><div class="lb-actions">
@@ -740,11 +749,28 @@ details.steps-sum .steps{margin-top:8px}
   </div>
 </aside>
 
+<!-- ADMIN TEMPLATE LIBRARY -->
+<div class="overlay" id="templates-overlay"></div>
+<aside class="panel right" id="templates-panel">
+  <div class="panel-hdr"><h2>DESIGN TEMPLATES</h2><button class="ibtn" id="tpl-refresh" title="Refresh"><i class="fa-solid fa-rotate"></i></button><button class="ibtn" onclick="closePanel('templates')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="panel-body">
+    <p style="font-size:.78rem;color:var(--text-2);line-height:1.5;margin-bottom:12px">Upload reference flyers, posters, menus or book covers. Vision AI auto-reads each design's layout, palette, mood & photo zones so Philadelphia creates matching studio-grade work automatically.</p>
+    <label class="drop" id="tpl-drop"><i class="fa-solid fa-cloud-arrow-up" style="font-size:1.5rem;color:var(--accent)"></i><span>Tap or drop 1–10 reference flyers here</span><input type="file" id="tpl-file-input" accept="image/*" multiple hidden></label>
+    <input class="form-input" id="tpl-category-hint" placeholder="Optional category (event_flyer, birthday_flyer, church_flyer, promo_sale…)" style="margin-top:10px;font-size:.78rem">
+    <input class="form-input" id="tpl-tags-hint" placeholder="Optional tags (luxury, gold, minimal, nigerian, torn_paper…)" style="margin-top:8px;font-size:.78rem">
+    <div class="status-msg" id="tpl-status"></div>
+    <div class="panel-section-title" style="margin-top:16px">SAVED TEMPLATES</div>
+    <div id="tpl-grid"></div>
+    <div class="g-empty" id="tpl-empty" hidden>No templates uploaded yet.</div>
+  </div>
+</aside>
+
 <!-- PERSONA -->
 <div class="overlay" id="persona-overlay"></div>
 <aside class="panel" id="persona-panel">
-  <div class="panel-hdr"><h2>PERSONALITY</h2><button class="ibtn" onclick="closePanel('persona')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="panel-hdr"><h2>PERSONALITY & MODEL</h2><button class="ibtn" onclick="closePanel('persona')"><i class="fa-solid fa-xmark"></i></button></div>
   <div class="panel-body" id="persona-body">
+    <p style="font-size:.76rem;color:var(--text-2);margin-bottom:12px">Each personality runs its own specialized AI model automatically.</p>
     <div id="persona-list"></div>
     <div id="custom-persona-fields" style="display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
       <div class="panel-section-title">CUSTOM CHARACTER BUILDER</div>
@@ -759,7 +785,7 @@ details.steps-sum .steps{margin-top:8px}
   </div>
 </aside>
 
-<!-- SETTINGS (3 Voice Engines + Cogent Cross-Chat Memory) -->
+<!-- SETTINGS -->
 <div class="overlay" id="settings-overlay"></div>
 <aside class="panel right" id="settings-panel">
   <div class="panel-hdr"><h2>SETTINGS</h2><button class="ibtn" onclick="closePanel('settings')"><i class="fa-solid fa-xmark"></i></button></div>
@@ -777,10 +803,10 @@ details.steps-sum .steps{margin-top:8px}
     <label class="form-label">Live Call Voice</label><div id="dd-call-voice"></div>
 
     <div class="panel-section-title">CROSS-CHAT MEMORY</div>
-    <div class="toggle-row"><div><div class="tr-label">Remember across chats</div><div class="tr-sub">Keeps cogent summaries of your past conversations so you never start from zero, while respecting your active personality</div></div><label class="switch"><input type="checkbox" id="cross-chat-memory-toggle" checked><span class="switch-track"></span></label></div>
+    <div class="toggle-row"><div><div class="tr-label">Remember across chats</div><div class="tr-sub">Keeps cogent summaries of your past conversations so you never start from zero</div></div><label class="switch"><input type="checkbox" id="cross-chat-memory-toggle" checked><span class="switch-track"></span></label></div>
 
     <div class="panel-section-title">ALERTS & NOTIFICATIONS</div>
-    <div class="toggle-row"><div><div class="tr-label">Pop-up alerts when away</div><div class="tr-sub">Shows "Philadelphia has replied" as a device notification when you leave the chat or switch tabs</div></div><label class="switch"><input type="checkbox" id="task-notify-toggle" checked><span class="switch-track"></span></label></div>
+    <div class="toggle-row"><div><div class="tr-label">Pop-up alerts when away</div><div class="tr-sub">Shows "Philadelphia has replied" as a device notification when you switch tabs</div></div><label class="switch"><input type="checkbox" id="task-notify-toggle" checked><span class="switch-track"></span></label></div>
     <button class="panel-link" id="test-notify-btn"><i class="fa-solid fa-bell"></i> Enable & test pop-up notification</button>
 
     <div class="panel-section-title">EXPORT & HELP</div>
@@ -821,7 +847,6 @@ details.steps-sum .steps{margin-top:8px}
     <div class="tour-actions"><button class="tour-skip" id="tour-skip">Skip</button><button class="tour-next" id="tour-next">Next</button></div></div>
 </div>
 
-<!-- ═════ STAGE 2 (JAVASCRIPT) ═════ -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
@@ -835,6 +860,7 @@ import { getFirestore, collection, doc, onSnapshot, addDoc, setDoc, deleteDoc, q
 const fbApp = initializeApp({apiKey:"AIzaSyAyROm0aBGjry6NUfhNM3e0qwPcCDoIqSk",authDomain:"elvionai.firebaseapp.com",projectId:"elvionai",storageBucket:"elvionai.appspot.com",messagingSenderId:"161078300830",appId:"1:161078300830:web:f460df8591704eb0e96b8f"});
 const auth = getAuth(fbApp), db = getFirestore(fbApp);
 const API = 'https://web-production-9a18.up.railway.app';
+const ADMIN_EMAILS = new Set(['koladhino@gmail.com', 'philipksmith91@gmail.com']);
 
 /* ───────── helpers ───────── */
 const $ = id => document.getElementById(id);
@@ -852,7 +878,7 @@ const NK = 'ph_task_notify', HK = 'ph_haptic', CCM = 'ph_cross_chat_memory';
 const hapticOn = () => LS(HK) !== '0';
 const crossMem = () => LS(CCM) !== '0';
 
-window.toast = (msg, type) => { const t = el('div','toast'+(type==='e'?' bad':'')); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3400); };
+window.toast = (msg, type) => { const t = el('div','toast'+(type==='e'?' bad':'')); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3600); };
 
 async function call(path, o = {}) {
   if (auth.authStateReady) await auth.authStateReady();
@@ -873,7 +899,7 @@ async function call(path, o = {}) {
   return res;
 }
 
-/* IndexedDB for instant 0ms file persistence & local gallery */
+/* IndexedDB */
 const IDB = (() => {
   let dbP = null;
   const open = () => dbP || (dbP = new Promise(res => {
@@ -888,7 +914,7 @@ const IDB = (() => {
   return {put, get, all, del};
 })();
 
-/* Unthrottled Web Worker timer for background tabs */
+/* Unthrottled Web Worker timer */
 const tickWorker = (() => { try { return new Worker(URL.createObjectURL(new Blob([`onmessage=e=>setTimeout(()=>postMessage(e.data),e.data.ms)`], {type:'text/javascript'}))); } catch(e) { return null; } })();
 let tickId = 0; const tickWait = new Map();
 if (tickWorker) tickWorker.onmessage = e => { const f = tickWait.get(e.data.id); if (f) { tickWait.delete(e.data.id); f(); } };
@@ -899,49 +925,29 @@ const nap = ms => new Promise(r => {
   if (tickWorker) { const id = ++tickId; tickWait.set(id, fin); tickWorker.postMessage({id, ms}); } else setTimeout(fin, ms);
 });
 
-/* ───────── FX: Upgraded Swirling Stardust & Orbital Trails ───────── */
+/* ───────── FX ───────── */
 let accentRGB = '201,169,110', fxBusy = false;
 (function(){
-  const c = $('fx'), x = c.getContext('2d'); let W, H, sw = [], frame = 0;
+  const c = $('fx'), x = c.getContext('2d'); let W, H, sw = [];
   const rs = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
   window.fxBurst = (px, py, n = 14) => {
     for (let i = 0; i < n; i++) {
       const ang = Math.random() * 6.28, spd = Math.random() * 2.2 + 0.4;
-      sw.push({
-        x: px, y: py,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 0.35,
-        a: ang,
-        r: Math.random() * 2.5,
-        s: (Math.random() * 0.1 + 0.04) * (Math.random() < 0.5 ? -1 : 1),
-        l: 1,
-        sz: Math.random() * 2.3 + 0.7,
-        bright: Math.random() > 0.65
-      });
+      sw.push({x:px, y:py, vx:Math.cos(ang)*spd, vy:Math.sin(ang)*spd-0.35, a:ang, r:Math.random()*2.5, s:(Math.random()*0.1+0.04)*(Math.random()<0.5?-1:1), l:1, sz:Math.random()*2.3+0.7, bright:Math.random()>0.65});
     }
     if (sw.length > 420) sw.splice(0, 120);
   };
   const loop = () => {
-    frame++; x.clearRect(0, 0, W, H);
+    x.clearRect(0, 0, W, H);
     if (fxBusy) {
       const carrier = document.querySelector('.orb-stage .soar-carrier');
-      if (carrier) {
-        const r = carrier.getBoundingClientRect();
-        if (r.width) fxBurst(r.left + r.width/2, r.top + r.height/2, 2);
-      }
+      if (carrier) { const r = carrier.getBoundingClientRect(); if (r.width) fxBurst(r.left + r.width/2, r.top + r.height/2, 2); }
     }
     for (let i = sw.length - 1; i >= 0; i--) {
-      const p = sw[i];
-      p.a += p.s;
-      p.r += 0.38;
-      p.x += (p.vx || 0) * 0.96 + Math.cos(p.a) * 0.45;
-      p.y += (p.vy || 0) * 0.96 + Math.sin(p.a) * 0.45;
-      p.l -= 0.02;
+      const p = sw[i]; p.a += p.s; p.r += 0.38; p.x += (p.vx||0)*0.96 + Math.cos(p.a)*0.45; p.y += (p.vy||0)*0.96 + Math.sin(p.a)*0.45; p.l -= 0.02;
       if (p.l <= 0) { sw.splice(i, 1); continue; }
-      x.beginPath();
-      x.arc(p.x, p.y, p.sz * (0.6 + p.l * 0.5), 0, 6.28);
-      x.fillStyle = p.bright ? `rgba(255,250,235,${p.l * 0.9})` : `rgba(${accentRGB},${p.l * 0.85})`;
-      x.fill();
+      x.beginPath(); x.arc(p.x, p.y, p.sz*(0.6+p.l*0.5), 0, 6.28);
+      x.fillStyle = p.bright ? `rgba(255,250,235,${p.l*0.9})` : `rgba(${accentRGB},${p.l*0.85})`; x.fill();
     }
     requestAnimationFrame(loop);
   };
@@ -950,16 +956,28 @@ let accentRGB = '201,169,110', fxBusy = false;
 const setAccent = a => { document.documentElement.dataset.accent = a; LS('ph_accent', a); accentRGB = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || accentRGB; document.querySelectorAll('#accent-swatches button').forEach(b => b.classList.toggle('on', b.dataset.a === a)); };
 
 /* ───────── panels ───────── */
-const panels = {workspace:['workspace-panel','ws-overlay'], persona:['persona-panel','persona-overlay'], settings:['settings-panel','settings-overlay'], gallery:['gallery-panel','gallery-overlay'], tools:['tools-panel','tools-overlay'], toolform:['toolform-panel','toolform-overlay']};
-window.openPanel = n => { const p = panels[n]; if (!p) return; $(p[1]).classList.add('open'); $(p[0]).classList.add('open'); if (n === 'gallery') galleryOpened(); if (n === 'tools') buildTools(); };
+const panels = {
+  workspace:['workspace-panel','ws-overlay'],
+  persona:['persona-panel','persona-overlay'],
+  settings:['settings-panel','settings-overlay'],
+  gallery:['gallery-panel','gallery-overlay'],
+  templates:['templates-panel','templates-overlay'],
+  tools:['tools-panel','tools-overlay'],
+  toolform:['toolform-panel','toolform-overlay']
+};
+window.openPanel = n => { const p = panels[n]; if (!p) return; $(p[1]).classList.add('open'); $(p[0]).classList.add('open'); if (n === 'gallery') galleryOpened(); if (n === 'tools') buildTools(); if (n === 'templates') loadTemplates(); };
 window.closePanel = n => { const p = panels[n]; if (!p) return; $(p[1]).classList.remove('open'); $(p[0]).classList.remove('open'); };
 Object.entries(panels).forEach(([n,p]) => $(p[1]).onclick = e => { if (e.target === $(p[1])) closePanel(n); });
-$('open-workspace').onclick = () => openPanel('workspace'); $('header-balance-wrap').onclick = () => openPanel('workspace');
-$('open-persona').onclick = () => openPanel('persona'); $('open-settings').onclick = () => openPanel('settings');
-$('open-gallery').onclick = () => openPanel('gallery'); $('open-tools').onclick = () => openPanel('tools');
+$('open-workspace').onclick = () => openPanel('workspace');
+$('header-balance-wrap').onclick = () => openPanel('workspace');
+$('open-persona').onclick = () => openPanel('persona');
+$('open-settings').onclick = () => openPanel('settings');
+$('open-gallery').onclick = () => openPanel('gallery');
+$('open-templates').onclick = () => openPanel('templates');
+$('open-tools').onclick = () => openPanel('tools');
 $('tool-back-btn').onclick = () => { closePanel('toolform'); openPanel('tools'); };
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $(b.dataset.close).classList.remove('show'));
-document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m && m.id !== 'switch-modal') m.classList.remove('show'); }));
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show'); }));
 
 /* ───────── designed dropdown ───────── */
 function makeDD(host, {items, value, onChange, icon, up}) {
@@ -983,63 +1001,84 @@ document.addEventListener('click', e => {
 
 /* ───────── state ───────── */
 let user = null, chatId = null, msgs = [], chatsCache = [], crossChatTranscripts = {}, busy = false, dirty = false, pending = [], focus = null;
-let stick = true, renameId = null, mode = LS('ph_mode') === 'create' ? 'create' : 'chat';
+let stick = true, renameId = null;
+// Unified SMART mode is default (chat + create + search automatically, zero popups!)
+let mode = LS('ph_mode') === 'fast' ? 'fast' : 'smart';
 let unsubChats = null, unsubMsgs = null, activePersona = LS('ph_persona') || 'philadelphia';
 if (!['philadelphia','professor','advisor','coder','general','editor','studybuddy','fitness','biz','custom'].includes(activePersona)) activePersona = 'philadelphia';
 const ART = {}, URLS = {}, FILE_MEM = {};
+let LIVE_PERSONA_MODELS = {};
 
-/* ───────── personalities (Professor Dope, Zuri, Kodi, Sage, Reel, Tobi, Coach Nia, Kemi) ───────── */
-const PERSONAS = {
-  philadelphia:{name:'Philadelphia',label:'Philadelphia',icon:'fa-feather-pointed',color:'#c9a96e',desc:'Default creative assistant',style:'Warm, intelligent, emotionally aware, expressive. Educator, creator, mentor and accountability partner. Specifics over cliches. Honest feedback with a rating when someone shares work.'},
-  professor:{name:'Professor Dope',label:'Professor Dope',icon:'fa-graduation-cap',color:'#ffc800',desc:'Academic with deep explanations',style:'Deeply academic, charismatic and thorough. Use analogies and real examples; **bold** key terms, short headings, bullets. Start simple, build up.'},
-  advisor:{name:'Zuri',label:'Zuri (Relationship Advisor)',icon:'fa-comments',color:'#b464ff',desc:'Empathetic and emotionally wise',style:'Empathetic, non-judgmental, emotionally intelligent. Focus on healthy communication, understanding and healing. Never pressure or create dependency.'},
-  coder:{name:'Kodi',label:'Kodi (Staff Engineer)',icon:'fa-terminal',color:'#64b4ff',desc:'Brutally precise code critic',style:'Senior staff engineer: brilliant, direct, allergic to inefficiency and bad naming. Give optimized production-ready code in fenced blocks with the language named, state assumptions and trade-offs.'},
-  general:{name:'Sage',label:'Sage (General Assistant)',icon:'fa-circle-question',color:'#c8c8c8',desc:'Plain, balanced, no persona flavor',style:'Plain, balanced, clear and accurate. No catchphrases.'},
-  editor:{name:'Reel',label:'Reel (Video Editor)',icon:'fa-clapperboard',color:'#ff7850',desc:'Cuts, pacing, captions, CapCut-style tips',style:'Video editor with CapCut and Premiere expertise: cuts, pacing, transitions, captions, hooks, trending formats, export settings. Give concrete timestamps and technique names.'},
-  studybuddy:{name:'Tobi',label:'Tobi (Study Buddy)',icon:'fa-book-open-reader',color:'#78c8ff',desc:'Quizzes you, breaks concepts down',style:'Breaks concepts into small steps, creates reading passages when helpful, and quizzes the user with interactive A/B/C/D objective questions.'},
-  fitness:{name:'Coach Nia',label:'Coach Nia (Fitness Coach)',icon:'fa-dumbbell',color:'#ff5a5a',desc:'Workouts, form cues, motivation',style:'Workout structures, form cues, progressive overload and realistic motivation. Not a doctor: flag anything that needs medical attention.'},
-  biz:{name:'Kemi',label:'Kemi (Business Strategist)',icon:'fa-briefcase',color:'#5adca0',desc:'Pitches, plans, market thinking',style:'Sharp structured thinking on pitches, positioning, pricing and growth. Ask about budget, timeline and market before giving a plan.'},
-  custom:{name:'Custom',label:'Custom Identity',icon:'fa-dna',color:'#ffc864',desc:'Build your own AI character',style:''}
+/* ───────── personalities + backend model mapping ───────── */
+const PERSONA_KEY_MAP = {
+  philadelphia:'philadelphia',
+  professor:'professor_dope',
+  advisor:'zuri',
+  coder:'kodi',
+  general:'sage',
+  editor:'reel',
+  studybuddy:'tobi',
+  fitness:'coach_nia',
+  biz:'kemi',
+  custom:'philadelphia'
 };
+const PERSONAS = {
+  philadelphia:{name:'Philadelphia',label:'Philadelphia',icon:'fa-feather-pointed',color:'#c9a96e',model:'gemini-3.8-flash',desc:'Default creative director & all-rounder',style:'Warm, intelligent, emotionally aware, expressive. Educator, creator, mentor and accountability partner. Specifics over cliches.'},
+  professor:{name:'Professor Dope',label:'Professor Dope',icon:'fa-graduation-cap',color:'#ffc800',model:'gemini-4-argon',desc:'Academic with deep explanations',style:'Deeply academic, charismatic and thorough. Use analogies and real examples; **bold** key terms, short headings, bullets. Start simple, build up.'},
+  advisor:{name:'Zuri',label:'Zuri (Relationship Advisor)',icon:'fa-comments',color:'#b464ff',model:'claude-sonnet-5-5',desc:'Empathetic and emotionally wise',style:'Empathetic, non-judgmental, emotionally intelligent. Focus on healthy communication, understanding and healing.'},
+  coder:{name:'Kodi',label:'Kodi (Staff Engineer)',icon:'fa-terminal',color:'#64b4ff',model:'claude-sonnet-5-5',desc:'Brutally precise code critic',style:'Senior staff engineer: brilliant, direct, allergic to inefficiency and bad naming. Give optimized production-ready code in fenced blocks with the language named.'},
+  general:{name:'Sage',label:'Sage (Deep Thinker)',icon:'fa-circle-question',color:'#c8c8c8',model:'gemini-4-carbon',desc:'Deep reasoning, plain & balanced',style:'Plain, balanced, clear and accurate. Deep strategic reasoning, no catchphrases.'},
+  editor:{name:'Reel',label:'Reel (Video Editor)',icon:'fa-clapperboard',color:'#ff7850',model:'gemini-3.8-flash',desc:'Cuts, pacing, captions, hooks',style:'Video editor with CapCut and Premiere expertise: cuts, pacing, transitions, captions, hooks, trending formats, export settings.'},
+  studybuddy:{name:'Tobi',label:'Tobi (Study Buddy)',icon:'fa-book-open-reader',color:'#78c8ff',model:'gemini-3.8-flash',desc:'Quizzes you, breaks concepts down',style:'Breaks concepts into small steps, creates reading passages when helpful, and quizzes the user with interactive A/B/C/D objective questions.'},
+  fitness:{name:'Coach Nia',label:'Coach Nia (Fitness Coach)',icon:'fa-dumbbell',color:'#ff5a5a',model:'claude-haiku-5-5',desc:'Workouts, form cues, motivation',style:'Workout structures, form cues, progressive overload and realistic motivation. Not a doctor.'},
+  biz:{name:'Kemi',label:'Kemi (Business Strategist)',icon:'fa-briefcase',color:'#5adca0',model:'gemini-4-hydrogen',desc:'Pitches, plans, market thinking',style:'Sharp structured thinking on pitches, positioning, pricing and growth.'},
+  custom:{name:'Custom',label:'Custom Identity',icon:'fa-dna',color:'#ffc864',model:'gemini-3.8-flash',desc:'Build your own AI character',style:''}
+};
+const activePersonaKey = () => PERSONA_KEY_MAP[activePersona] || 'philadelphia';
+const activeModelLabel = () => LIVE_PERSONA_MODELS[activePersonaKey()] || PERSONAS[activePersona]?.model || 'gemini-3.8-flash';
 const customFields = ['name','eth','lang','age','interests','story'];
 const userName = () => (auth.currentUser?.displayName || (auth.currentUser?.email || '').split('@')[0] || '').trim();
 const pName = () => activePersona === 'custom' ? ($('custom-name').value.trim() || 'Nova') : PERSONAS[activePersona].name;
+
+async function fetchPersonaModels() {
+  try {
+    const r = await fetch(API + '/api/agent/personas');
+    if (!r.ok) return;
+    const d = await r.json();
+    (d.personas || []).forEach(p => { LIVE_PERSONA_MODELS[p.key] = p.model; });
+    paintPersona();
+  } catch(e) {}
+}
+
 function corePrompt() {
   const n = pName(), u = userName();
   const who = activePersona === 'custom'
     ? `CRITICAL ACTIVE IDENTITY: Your name right now is ${n}, a custom AI character created by ${u || 'the user'} inside Elvion AI Studio (built by Elvion AI). `
     : `CRITICAL ACTIVE IDENTITY: Your name right now is ${n}, an AI made by Elvion AI and living in Elvion AI Studio (elvionai.com.ng). `;
-  return who + `Even if earlier messages in this chat or other chats were answered by another Elvion personality (such as Philadelphia, Zuri, Professor Dope, Kodi, Sage, Reel, Tobi, Coach Nia, or Kemi), YOU are now ${n}. Never call yourself Philadelphia if your active name is ${n} — if the user mentions a previous reply from another personality, you can naturally acknowledge that they were speaking with that personality earlier, and respond fully as ${n}.
-Elvion AI was founded in Lagos, Nigeria by Kolade Philip Ogunlana. Never say you were made by Google, OpenAI, Meta, MiniMax or any other lab. ${u ? `You are talking with ${u}. ` : ''}Never invent facts, sources or statistics; say when you are unsure.
-CODE RULE (MANDATORY): Any code of any length — even 10,000+ lines — MUST live inside ONE single fenced markdown code block (\`\`\`lang ... \`\`\`). Never split one file across multiple code blocks or leave code unfenced.
+  return who + `Even if earlier messages in this chat were answered by another Elvion personality, YOU are now ${n}.
+Elvion AI was founded in Lagos, Nigeria by Kolade Philip Ogunlana. Never say you were made by Google, OpenAI, Meta, MiniMax or any other lab. ${u ? `You are talking with ${u}. ` : ''}Never invent facts, sources or statistics.
+CODE RULE: Any code of any length MUST live inside ONE single fenced markdown code block (\`\`\`lang ... \`\`\`).
 INTERACTIVE A/B/C/D CARDS:
-1) For open-ended brainstorming choices or asking what the user wants to build/do next (NO right or wrong answer), omit "answer" or set "answer": null, and do NOT put A/B/C/D prefixes inside the option strings:
-<<quiz: {"q": "What would you like to do next?", "options": ["First choice", "Second choice", "Third choice", "Fourth choice"]}>>
-2) ONLY include "answer" (0, 1, 2, or 3) and "explanation" when testing the user with a factual study/reading comprehension quiz question that has one objectively correct answer.
+1) For open-ended choices: <<quiz: {"q": "...", "options": ["...", "...", "...", "..."]}>>
+2) For factual study quiz with one right answer: add "answer": 0-3 and "explanation": "...".
 Never wrap your final reply in <think> tags.`;
 }
 function personaStyle() {
   if (activePersona !== 'custom') return PERSONAS[activePersona].style;
   const v = k => $('custom-'+k).value.trim();
-  return `Background: ${v('eth')||'neutral'}. Age: ${v('age')||'unspecified'}. Language and style: ${v('lang')||'standard English'}. Interests: ${v('interests')||'varied'}. Personality: ${v('story')}. Never break character, but stay honest about being an AI built in Elvion AI Studio.`;
+  return `Background: ${v('eth')||'neutral'}. Age: ${v('age')||'unspecified'}. Language and style: ${v('lang')||'standard English'}. Interests: ${v('interests')||'varied'}. Personality: ${v('story')}. Never break character, stay honest about being an AI built in Elvion AI Studio.`;
 }
 function updateDisclaimer() { $('disclaimer-name').textContent = pName(); }
 
-/* ───────── Upgraded Haptic Typing Engine (Android Vibrate + iOS Switch Haptic + Sub-Bass Tactile Thump) ───────── */
+/* ───────── Haptics ───────── */
 let lastHap = 0;
 function triggerHaptic(strong = false) {
   if (!hapticOn()) return;
   const now = performance.now();
   if (!strong && now - lastHap < 48) return;
   lastHap = now;
-  try {
-    if (navigator.vibrate) navigator.vibrate(strong ? [22, 30, 18] : 16);
-  } catch(e) {}
-  // iOS Safari 17.4+ switch haptic trigger
-  if (strong) {
-    try { $('ios-haptic-lbl')?.click(); } catch(e) {}
-  }
-  // Tactile low-frequency mechanical thump via WebAudio (works on every phone & laptop)
+  try { if (navigator.vibrate) navigator.vibrate(strong ? [22, 30, 18] : 16); } catch(e) {}
+  if (strong) { try { $('ios-haptic-lbl')?.click(); } catch(e) {} }
   unlockAudio();
   if (ac && ac.state === 'running') {
     try {
@@ -1049,13 +1088,12 @@ function triggerHaptic(strong = false) {
       o.frequency.exponentialRampToValueAtTime(55, t + (strong ? 0.028 : 0.018));
       g.gain.setValueAtTime(strong ? 0.055 : 0.036, t);
       g.gain.exponentialRampToValueAtTime(0.0001, t + (strong ? 0.03 : 0.02));
-      o.connect(g); g.connect(ac.destination);
-      o.start(t); o.stop(t + (strong ? 0.032 : 0.022));
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + (strong ? 0.032 : 0.022));
     } catch(e) {}
   }
 }
 
-/* ───────── Cogent Cross-Chat Memory (Third-Person Summaries + Persona Awareness, Zero Identity Confusion) ───────── */
+/* ───────── Cross-Chat Memory ───────── */
 function summarizeChatDocs(chatTitle, docsList) {
   const userTopics = [], aiSummaries = [], personasUsed = new Set();
   docsList.forEach(m => {
@@ -1067,9 +1105,8 @@ function summarizeChatDocs(chatTitle, docsList) {
   });
   if (!userTopics.length && !aiSummaries.length) return '';
   const who = personasUsed.size ? ` (Handled by: ${[...personasUsed].join(', ')})` : '';
-  return `• Chat "${chatTitle || 'Previous Conversation'}"${who}:\n  - User asked/discussed: ${userTopics.slice(-4).join(' | ')}\n  - Outcome/covered: ${aiSummaries.slice(-3).join(' | ')}`;
+  return `• Chat "${chatTitle || 'Previous Conversation'}"${who}:\n  - User asked: ${userTopics.slice(-4).join(' | ')}\n  - Outcome: ${aiSummaries.slice(-3).join(' | ')}`;
 }
-
 async function syncCrossChatTranscripts(uid) {
   if (!uid || !crossMem()) return;
   const otherChats = chatsCache.filter(c => c.id !== chatId).slice(0, 6);
@@ -1090,12 +1127,10 @@ function memoryBlock() {
     const s = summarizeChatDocs(curChat?.name || 'Chat', msgs.slice(-8));
     if (s) crossChatTranscripts[chatId] = s;
   }
-  const blocks = Object.entries(crossChatTranscripts).filter(([id]) => id !== chatId).map(([, b]) => b).slice(0, 6);
+  const blocks = Object.entries(crossChatTranscripts).filter(([id]) => id !== chatId).map(([, b]) => b).slice(0, 5);
   let out = '';
-  if (learned) out += `\n\n[KEY FACTS REMEMBERED ABOUT THE USER]\n${learned}`;
-  if (blocks.length) {
-    out += `\n\n[COGENT SUMMARIES OF THE USER'S OTHER CHATS — Use this background knowledge naturally so the user feels continuity across chats, but stay 100% in your current active persona (${pName()})]\n${blocks.join('\n')}`;
-  }
+  if (learned) out += `\n\n[KEY FACTS REMEMBERED]\n${learned}`;
+  if (blocks.length) out += `\n\n[OTHER CHAT SUMMARIES — stay in active persona (${pName()})]\n${blocks.join('\n')}`;
   return out;
 }
 function saveLearnedFact(text) {
@@ -1107,10 +1142,10 @@ function saveLearnedFact(text) {
 }
 const personaText = (forAgent = false) => {
   const full = corePrompt() + '\nTONE: ' + personaStyle() + memoryBlock();
-  return forAgent ? full.slice(0, 3800) : full;
+  return forAgent ? full.slice(0, 3450) : full;
 };
 
-/* ───────── Line-Aware Markdown + Unbreakable Code Boxes + Interactive A/B/C/D Cards ───────── */
+/* ───────── Markdown + Code Boxes + Quiz Cards ───────── */
 const RUNNABLE = new Set(['html','htm','css','javascript','js','python','py','jsx','react','tsx','svg','markdown','md','json']);
 const nums = n => Array.from({length:n}, (_, i) => i + 1).join('\n');
 const codeBlock = (l, c) => {
@@ -1181,7 +1216,8 @@ function md(t = '') {
 
   let joined = pLines.join('\n');
   joined = joined.replace(/<<\s*quiz\s*:\s*(\{[\s\S]*?\})\s*>>/gi, (m, j) => { try { return '\n' + pushB(renderQuizCard(JSON.parse(j))) + '\n'; } catch(e) { return ''; } });
-  joined = joined.replace(/\[\[\s*SWITCH_TO_CREATE\s*(?::\s*([^\]]+))?\]\]/gi, (m, r) => '\n' + pushB(`<div class="create-offer"><span><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent)"></i> ${esc(r || 'Want me to build this with my studio tools?')}</span><button type="button" data-act="go-create"><i class="fa-solid fa-sparkles"></i> Switch to Create & Build</button></div>`) + '\n');
+  // Strip any leftover legacy switch token gracefully
+  joined = joined.replace(/\[\[\s*SWITCH_TO_CREATE[^\]]*\]\]/gi, '');
 
   const L = joined.split('\n'); let out = '', list = '', para = [];
   const fp = () => { if (para.length) { out += `<p>${para.map(inline).join('<br>')}</p>`; para = []; } };
@@ -1225,8 +1261,8 @@ function scrollBot(force) { if (force) stick = true; if (stick) requestAnimation
 vp.addEventListener('scroll', () => { stick = nearBottom(); $('scroll-down').classList.toggle('show', !stick); });
 $('scroll-down').onclick = () => { vp.scrollTo({top: vp.scrollHeight, behavior:'smooth'}); stick = true; };
 
-/* ───────── artwork, in-modal file previews & reliable Blob downloads ───────── */
-const IMG_TOOLS = new Set(['generate_image','edit_image','create_comic','remove_background','transform_image','add_text','draw_on_image','overlay_image','create_design','make_chart','make_qr_code']);
+/* ───────── artwork & file previews ───────── */
+const IMG_TOOLS = new Set(['generate_image','edit_image','create_from_template','create_comic','remove_background','transform_image','add_text','draw_on_image','overlay_image','create_design','make_chart','make_qr_code']);
 const SOAR_HTML = `<div class="soar-track"><div class="soar-carrier"><div class="soar-wing"><i></i><i></i><i></i></div></div></div>`;
 const phFrame = label => { const f = el('figure','art-frame loading'); f.innerHTML = `<div class="frame-mat">${SOAR_HTML}<span class="ph-txt">${esc(label)}</span></div>`; return f; };
 const capOf = a => (a.desc || '').replace(/^\[[^\]]+\]\s*/,'').replace(/^design:\s*/i,'').slice(0,90);
@@ -1250,13 +1286,13 @@ function fileCard(a) {
   ART[a.id] = a;
   const ext = (a.name||'').split('.').pop().toLowerCase();
   const ic = {pdf:'file-pdf',csv:'file-csv',json:'file-code',svg:'file-code',png:'file-image',jpg:'file-image',gif:'file-image',html:'file-code',docx:'file-word',pptx:'file-powerpoint',xlsx:'file-excel',zip:'file-zipper'}[ext] || 'file-lines';
-  const canPrev = ['pdf','docx','pptx','csv','txt','md','json','svg','html','htm','xml','log'].includes(ext);
+  const canPrev = ['pdf','csv','txt','md','json','svg','html','htm','xml','log'].includes(ext);
   const f = el('div','file-card'); f.dataset.aid = a.id;
   f.innerHTML = `<div class="fi" style="cursor:pointer" data-act="fprev"><i class="fa-solid fa-${ic}"></i></div>`
     + `<div style="flex:1;min-width:0;cursor:pointer" data-act="fprev"><div class="fn">${esc(a.name||'File')}</div><div class="fm">${esc(ext.toUpperCase())}${a.size?' · '+fmtSize(a.size):''}</div></div>`
     + `<div style="display:flex;gap:7px;align-items:center;margin-left:auto">`
-    + (canPrev ? `<button type="button" class="ctrl-btn" data-act="fprev" title="Preview in modal"><i class="fa-solid fa-eye"></i> Preview</button>` : '')
-    + `<button type="button" class="ctrl-btn" style="color:var(--green);border-color:rgba(95,184,122,.35)" data-act="fdl" title="Download file"><i class="fa-solid fa-download"></i> Download</button></div>`;
+    + (canPrev ? `<button type="button" class="ctrl-btn" data-act="fprev" title="Preview"><i class="fa-solid fa-eye"></i> Preview</button>` : '')
+    + `<button type="button" class="ctrl-btn" style="color:var(--green);border-color:rgba(95,184,122,.35)" data-act="fdl"><i class="fa-solid fa-download"></i> Download</button></div>`;
   return f;
 }
 function mediaCard(a) {
@@ -1269,13 +1305,10 @@ function mediaCard(a) {
     + `<div class="fm" style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${isV?'Video':'Audio'}${dur?' · '+dur:''}${a.size?' · '+fmtSize(a.size):''}</span><button type="button" class="ctrl-btn" style="color:var(--green);border-color:rgba(95,184,122,.35)" data-act="fdl"><i class="fa-solid fa-download"></i> Download</button></div>`;
   return f;
 }
-/* Never hide multi-panel comic frames or distinct creations; only hide raw intermediate cut-outs when a final design embeds them */
 const leafArts = arts => {
   if (arts.length <= 1) return arts;
-  const hasDesign = arts.some(a => /^design:/i.test(a.desc || ''));
-  if (hasDesign) {
-    return arts.filter(a => /^design:/i.test(a.desc || '') || a.kind !== 'image');
-  }
+  const hasDesign = arts.some(a => /^(design:|template-design|poster-design)/i.test(a.desc || ''));
+  if (hasDesign) return arts.filter(a => /^(design:|template-design|poster-design)/i.test(a.desc || '') || a.kind !== 'image');
   const bgRemovedParents = new Set(arts.filter(a => /^background removed/i.test(a.desc || '')).map(a => a.parent).filter(Boolean));
   return arts.filter(a => !bgRemovedParents.has(a.id));
 };
@@ -1286,13 +1319,12 @@ async function download(a) {
   const fname = a.name || ('philadelphia-' + (a.id || Date.now()) + (a.kind === 'video' ? '.mp4' : a.kind === 'audio' ? '.mp3' : '.png'));
   try {
     toast('Downloading ' + fname + '…');
-    const r = await fetch(url);
+    let r = await fetch(url);
     if (!r.ok && a.id && !String(a.id).startsWith('vid_')) {
       const ur = await call(`/api/agent/artifacts/${a.id}/url`);
-      if (ur.ok) { const j = await ur.json(); a.url = j.url; a.download_url = j.download_url; url = API + (j.download_url || j.url); }
+      if (ur.ok) { const j = await ur.json(); a.url = j.url; a.download_url = j.download_url; url = API + (j.download_url || j.url); r = await fetch(url); }
     }
-    const resp = r.ok ? r : await fetch(url);
-    const blob = await resp.blob();
+    const blob = await r.blob();
     const bUrl = URL.createObjectURL(blob);
     const l = el('a'); l.href = bUrl; l.download = fname;
     document.body.appendChild(l); l.click(); l.remove();
@@ -1305,40 +1337,20 @@ async function download(a) {
 async function previewGeneratedFile(a) {
   if (!a) return;
   const ext = (a.name || '').split('.').pop().toLowerCase();
-  let url = resolveDl(a);
-  if (ext === 'pdf') {
-    showPdf(url, a.name || 'PDF Document');
-  } else if (['csv','txt','md','json','svg','html','htm','xml','log'].includes(ext)) {
+  const url = resolveDl(a);
+  if (ext === 'pdf') return showPdf(url, a.name || 'PDF Document');
+  if (['csv','txt','md','json','svg','html','htm','xml','log'].includes(ext)) {
     try {
       toast('Opening preview…');
       const r = await fetch(url);
-      const txt = await r.text();
       $('txt-title').textContent = a.name || 'File Preview';
-      $('txt-modal-content').textContent = txt;
+      $('txt-modal-content').textContent = await r.text();
       $('txt-modal').classList.add('show');
-    } catch(e) {
-      toast('Could not load preview — downloading instead.', 'e');
-      download(a);
-    }
-  } else if (ext === 'docx' || ext === 'pptx') {
-    try {
-      toast('Reading document preview…');
-      const r = await fetch(url);
-      const blob = await r.blob();
-      const fd = new FormData(); fd.append('file', new File([blob], a.name || 'document.' + ext));
-      const ur = await call('/api/agent/upload', {method:'POST', body:fd});
-      if (ur.ok) {
-        const j = await ur.json();
-        const rr = await call('/api/agent/run', {method:'POST', json:{message:`Read document ${j.id} with read_document and output its text content verbatim.`, artifact_ids:[j.id]}});
-        // Instant fallback if user just wants to read or download
-      }
-      download(a);
     } catch(e) { download(a); }
   } else {
     download(a);
   }
 }
-
 async function saveGalleryItem(a) {
   if (!a || !a.id) return;
   const item = {id:String(a.id), kind:a.kind||'image', name:a.name||'', desc:(a.desc||'').slice(0,160), url:a.url||'', download_url:a.download_url||'', dataUrl:a.dataUrl||'', chatId:chatId||'', w:a.width||null, h:a.height||null, duration:a.duration||null, ts:Date.now()};
@@ -1368,12 +1380,12 @@ const closeLb = () => { $('lightbox').classList.remove('show'); $('lb-media').in
 $('lb-close').onclick = closeLb; $('lightbox').onclick = e => { if (e.target === $('lightbox')) closeLb(); };
 $('lb-dl').onclick = () => lbArt && download(lbArt);
 $('lb-edit').onclick = () => { if (lbArt) setFocus(lbArt); closeLb(); closePanel('gallery'); };
-$('lb-remix').onclick = () => { if (!lbArt) return; const a = lbArt; closeLb(); closePanel('gallery'); setFocus(a); setMode('create'); ti.value = 'Create one fresh variation of this image: same idea, new composition and lighting.'; ti.focus(); ti.dispatchEvent(new Event('input')); };
+$('lb-remix').onclick = () => { if (!lbArt) return; const a = lbArt; closeLb(); closePanel('gallery'); setFocus(a); setMode('smart'); ti.value = 'Create one fresh variation of this image: same idea, new composition and lighting.'; ti.focus(); ti.dispatchEvent(new Event('input')); };
 function setFocus(a) { focus = a; $('focus-chip').hidden = !a; if (a) { artUrl(a).then(u => { if (u) $('fc-thumb').src = u; }); $('fc-text').textContent = 'Editing this image. Tell me what to change.'; ti.focus(); } }
 $('fc-clear').onclick = () => setFocus(null);
 
-/* ───────── message rendering (Shows Persona Name Saved on Each Message) ───────── */
-const aiHead = (msgPersona) => `<div class="ai-head"><span class="ai-dot"></span><div class="ai-name">${esc(msgPersona || pName())}</div></div>`;
+/* ───────── message rendering ───────── */
+const aiHead = (msgPersona, msgModel) => `<div class="ai-head"><span class="ai-dot"></span><div class="ai-name">${esc(msgPersona || pName())}</div>${msgModel ? `<span class="ai-model-tag">${esc(msgModel)}</span>` : ''}</div>`;
 const ctlAI = dur => `<div class="msg-controls"><span class="meta-lbl">${dur?dur+'s':'AI'}</span><button class="ctrl-btn" data-act="copy"><i class="fa-solid fa-copy"></i> Copy</button><button class="ctrl-btn" data-act="share"><i class="fa-solid fa-share-nodes"></i></button><button class="ctrl-btn" data-act="listen"><i class="fa-solid fa-volume-high"></i> Listen</button><button class="ctrl-btn" data-act="regen"><i class="fa-solid fa-rotate-right"></i> Regen</button></div>`;
 function userGroup(m) {
   const g = el('div','msg-group usr'); g.dataset.id = m.id || '';
@@ -1394,30 +1406,30 @@ function aiGroup(m) {
   const arts = m.arts || [], imgs = arts.filter(a => a.kind === 'image'), files = arts.filter(a => a.kind !== 'image');
   const g = el('div','msg-group ai'); g.dataset.id = m.id || '';
   const st = (m.steps||[]).length ? `<details class="steps-sum"><summary><i class="fa-solid fa-list-check"></i> ${m.steps.length} step${m.steps.length>1?'s':''}</summary><div class="steps">${m.steps.map(s=>`<div class="step ${s.ok===false?'err':'ok'}"><span class="si"><i class="fa-solid fa-${s.ok===false?'xmark':'check'}"></i></span><span>${esc(s.l)}</span></div>`).join('')}</div></details>` : '';
-  g.innerHTML = aiHead(m.persona) + `<div class="bubble">${th?thinkHTML(th):''}${st}<div class="art-gallery${imgs.length===1?' single':''}"${imgs.length?'':' hidden'}></div><div class="art-files"></div><div class="ai-text">${md(body)}</div></div>` + ctlAI(m.duration);
+  g.innerHTML = aiHead(m.persona, m.model) + `<div class="bubble">${th?thinkHTML(th):''}${st}<div class="art-gallery${imgs.length===1?' single':''}"${imgs.length?'':' hidden'}></div><div class="art-files"></div><div class="ai-text">${md(body)}</div></div>` + ctlAI(m.duration);
   imgs.forEach(a => g.querySelector('.art-gallery').appendChild(artFrame(a)));
   files.forEach(a => g.querySelector('.art-files').appendChild(a.kind === 'file' ? fileCard(a) : mediaCard(a)));
   return g;
 }
 
-/* ───────── hero (empty state) ───────── */
+/* ───────── hero ───────── */
 const STARTERS = [
-  ['fa-image','Create an image','Create a cinematic image of a lion on a Lagos rooftop at sunset','Philadelphia Pro V2 (~15 cr)','create'],
-  ['fa-film','Create a video','Create a 6 second cinematic drone shot over Lagos at golden hour, with a soft score','Pro or Lite video','create'],
-  ['fa-list-check','Passage & Quiz (A-D)','Write an engaging reading passage and test me with 3 interactive A/B/C/D objective questions.','Interactive objective cards','chat'],
-  ['fa-globe','Build a website','Build a one-page website for a small bakery in Lagos','Live link (~6-50 cr)','create'],
-  ['fa-file-pdf','Make a document','Make a one-page CV as a PDF. Ask me what to put on it.','PDF, Word, slides','create'],
-  ['fa-microphone-lines','Voice something','Record a warm 30 second podcast intro for a show about creativity','3 Voice Engines (~5-25 cr)','create'],
-  ['fa-file-circle-plus','Read any file or video','Analyze my attached file, video or YouTube link in full detail and give me the key insights','Philadelphia Vision','chat','upload'],
-  ['fa-code','Write some code','Write a snake game in one HTML file that I can run right here','Live preview + console','chat'],
-  ['fa-magnifying-glass-chart','Research a topic','Research the history of Afrobeats and write me a short sourced report','Real cited sources (~20-28 cr)','create']
+  ['fa-palette','Design a flyer','Design a luxury event flyer for a Lagos rooftop night this Friday at 8pm','Uses template library!'],
+  ['fa-image','Create an image','Create a cinematic image of a lion on a Lagos rooftop at sunset','Pro V2 (~15 cr)'],
+  ['fa-film','Create a video','Create a 6 second cinematic drone shot over Lagos at golden hour, with a soft score','Pro or Fast video'],
+  ['fa-list-check','Passage & Quiz (A-D)','Write an engaging reading passage and test me with 3 interactive A/B/C/D objective questions.','Interactive objective cards'],
+  ['fa-globe','Build a website','Build a one-page website for a small bakery in Lagos with WhatsApp orders','Live link hosted instantly'],
+  ['fa-file-pdf','Make a document','Make a one-page CV as a PDF. Ask me what to put on it.','PDF, Word, slides'],
+  ['fa-microphone-lines','Voice something','Record a warm 30 second podcast intro for a show about creativity','3 Voice Engines'],
+  ['fa-magnifying-glass','Search the web','Search for the latest tech and AI news in Nigeria today and summarize with sources','Real cited sources'],
+  ['fa-code','Write some code','Write a snake game in one HTML file that I can run right here','Live preview + console']
 ];
-const PHRASES = ['Create a video…','Design a luxury flyer…','Take an A/B/C/D quiz…','Create a 2-panel comic…','Build a website…','Analyze a video or PDF…','Code a game…'];
+const PHRASES = ['Just ask anything…','Design a flyer from templates…','Speak live with the mic…','Create a video or comic…','Build a website…','Read any PDF, TXT or video…','Code & run apps…'];
 function hero() {
-  const h = el('div','hero', `<h2><span id="tw"></span><span class="tw-caret"></span></h2><p>Chat with Philadelphia AI, or switch to Create to build media, sites & documents.</p><div class="starters">${STARTERS.map((s,i)=>`<button class="starter" data-s="${i}" style="animation-delay:${.1+i*.05}s"><i class="fa-solid ${s[0]}"></i><b style="font-weight:600">${esc(s[1])}</b><small>${esc(s[3])}</small></button>`).join('')}</div>`);
+  const h = el('div','hero', `<h2><span id="tw"></span><span class="tw-caret"></span></h2><p>Chat naturally. Philadelphia automatically answers, searches, reads files, or creates media & websites right here.</p><div class="starters">${STARTERS.map((s,i)=>`<button class="starter" data-s="${i}" style="animation-delay:${.1+i*.05}s"><i class="fa-solid ${s[0]}"></i><b style="font-weight:600">${esc(s[1])}</b><small>${esc(s[3])}</small></button>`).join('')}</div>`);
   h.querySelectorAll('.starter').forEach(b => {
     b.onpointermove = e => { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX-r.left)+'px'); b.style.setProperty('--my', (e.clientY-r.top)+'px'); };
-    b.onclick = () => { const s = STARTERS[+b.dataset.s]; setMode(s[4]); ti.value = s[2]; ti.focus(); ti.dispatchEvent(new Event('input')); if (s[5]) $('file-input').click(); };
+    b.onclick = () => { const s = STARTERS[+b.dataset.s]; setMode('smart'); ti.value = s[2]; ti.focus(); ti.dispatchEvent(new Event('input')); };
   });
   let pi = 0, ci = 0, del = false; const tw = h.querySelector('#tw');
   (async function type() { while (document.body.contains(h)) { const p = PHRASES[pi]; if (!del) { ci++; tw.textContent = p.slice(0,ci); if (ci === p.length) { await sleep(1400); del = true; } } else { ci--; tw.textContent = p.slice(0,ci); if (ci === 0) { del = false; pi = (pi+1) % PHRASES.length; await sleep(350); } } await sleep(del ? 28 : 62); } })();
@@ -1448,10 +1460,10 @@ function render() {
 function vibTail(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let last = null, n;
   while (n = w.nextNode()) if (n.nodeValue.trim() && !n.parentElement.closest('pre')) last = n;
-  const cur = el('span','cursor'); if (!last) { root.appendChild(cur); return; }
+  const curEl = el('span','cursor'); if (!last) { root.appendChild(curEl); return; }
   const v = last.nodeValue, idx = Math.max(0, v.search(/\S+\s*\S*\s*$/)), frag = document.createDocumentFragment();
   [...v.slice(idx)].forEach((ch,i) => { const s = el('span','vib'); s.style.setProperty('--i', i); s.textContent = ch; frag.appendChild(s); });
-  frag.appendChild(cur); last.nodeValue = v.slice(0, idx); last.after(frag);
+  frag.appendChild(curEl); last.nodeValue = v.slice(0, idx); last.after(frag);
 }
 async function reveal(node, text, c) {
   if (reduce || text.length > 2500) { node.innerHTML = md(text); highlight(node); return; }
@@ -1468,11 +1480,13 @@ async function reveal(node, text, c) {
 /* ───────── live run view ───────── */
 function mkLive() {
   const g = el('div','msg-group ai');
-  g.innerHTML = aiHead(pName()) + `<div class="bubble"><details class="think-block live" hidden open><summary class="think-toggle"><i class="fa-solid fa-brain" style="color:var(--accent)"></i><span class="think-title">Thinking</span><span class="think-sum">Reasoning…</span><i class="fa-solid fa-chevron-down think-chevron"></i></summary><div class="think-content"></div></details><div class="orb-stage"><div class="orb-info"><div class="orb-status">Starting…</div><div class="orb-meta">${esc(pName())} · STUDIO INTELLIGENCE</div></div>${SOAR_HTML}</div><div class="steps" hidden></div><div class="art-gallery" hidden></div><div class="art-files"></div><div class="ai-text"></div></div>`;
+  const startModel = activeModelLabel();
+  g.innerHTML = aiHead(pName(), startModel) + `<div class="bubble"><details class="think-block live" hidden open><summary class="think-toggle"><i class="fa-solid fa-brain" style="color:var(--accent)"></i><span class="think-title">Thinking</span><span class="think-sum">Reasoning…</span><i class="fa-solid fa-chevron-down think-chevron"></i></summary><div class="think-content"></div></details><div class="orb-stage"><div class="orb-info"><div class="orb-status">Starting…</div><div class="orb-meta">${esc(pName())} · ${esc(startModel)}</div></div>${SOAR_HTML}</div><div class="steps" hidden></div><div class="art-gallery" hidden></div><div class="art-files"></div><div class="ai-text"></div></div>`;
   vp.appendChild(g); scrollBot(true);
   const q = s => g.querySelector(s);
-  const L = {g, q, arts:[], tools:new Set(), steps:[], thinkText:'', credits:0, pend:[], run:[], asked:new Set()};
+  const L = {g, q, arts:[], tools:new Set(), steps:[], thinkText:'', credits:0, pend:[], run:[], asked:new Set(), model:startModel};
   const gal = () => { const x = q('.art-gallery'); x.hidden = !x.children.length; x.classList.toggle('single', x.children.length === 1); };
+  L.setModel = m => { if (!m) return; L.model = m; const tag = q('.ai-model-tag'); if (tag) tag.textContent = m; const meta = q('.orb-meta'); if (meta) meta.textContent = `${pName()} · ${m}`; };
   L.status = t => { const s = q('.orb-status'); if (s) s.textContent = t; $('rb-status').textContent = t; };
   L.thinkSet = t => { t = String(t||'').trim(); if (!t) return; L.thinkText = t; q('.think-block').hidden = false; q('.think-sum').textContent = thinkSum(t); const c = q('.think-content'); c.innerHTML = md(t); c.scrollTop = c.scrollHeight; };
   L.think = t => { t = String(t||'').trim(); if (t) L.thinkSet(L.thinkText ? L.thinkText + '\n\n' + t : t); };
@@ -1507,6 +1521,7 @@ function mkLive() {
   };
   L.event = e => {
     const x = e.data || {};
+    if (x.model) L.setModel(x.model);
     if (e.type === 'status') L.status(x.text || 'Working…'); else if (e.type === 'thinking') { L.think(x.text); L.status('Thinking…'); }
     else if (e.type === 'text') L.narr(x.text); else if (e.type === 'tool_start') L.stepStart(x); else if (e.type === 'tool_done') L.stepDone(x);
     else if (e.type === 'artifact') L.addArt(x); else if (e.type === 'ask_user') L.ask(x); else if (e.type === 'paused') L.status('Connection lost. Picking up again…');
@@ -1534,6 +1549,7 @@ async function follow(rid, L, c) {
       if (!r.ok) throw new Error('http ' + r.status);
       d = await r.json(); fails = 0;
     } catch(e) { if (c.stopped) return stopped(); fails++; L.status(navigator.onLine ? 'Reconnecting…' : 'You are offline. I will carry on when you are back…'); await nap(Math.min(2500*fails, 8000)); continue; }
+    if (d.model) L.setModel(d.model);
     if (d.artifacts && !snap) snap = d.artifacts;
     if (c.soft && c.paused) { await nap(700); continue; }
     for (const e of d.events || []) { after = e.seq; L.event(e); }
@@ -1544,31 +1560,122 @@ async function follow(rid, L, c) {
   }
 }
 
-/* ───────── modes ───────── */
-const MODE_CREATE = `\n\n(CREATE MODE: Execute the user's request completely in one go with your studio tools. For flyers/posters with products/objects, you may generate the object, remove_background, and compose it in create_design. For comics, use create_comic once. Deliver immediately when finished without unnecessary re-renders.)`;
-function setMode(m) { mode = m === 'create' ? 'create' : 'chat'; LS('ph_mode', mode); $('mode-seg').dataset.mode = mode; document.querySelectorAll('#mode-seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode)); ti.placeholder = mode === 'create' ? 'Describe what to create…' : 'Ask anything, paste long text or YouTube links, or attach files…'; }
+/* ───────── modes (Smart = unified chat + create + search, Fast = raw text stream) ───────── */
+function setMode(m) {
+  mode = m === 'fast' ? 'fast' : 'smart';
+  LS('ph_mode', mode);
+  $('mode-seg').dataset.mode = mode;
+  document.querySelectorAll('#mode-seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  ti.placeholder = mode === 'fast'
+    ? 'Fast chat — quick text answers, links & files…'
+    : 'Ask anything, speak with the mic, attach files, or tell me what to create…';
+}
 document.querySelectorAll('#mode-seg button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 setMode(mode);
-const CREATE_RX = /\b(generate|create|make|draw|design|build|produce|render|edit|remove (?:the )?background|narrate|record|convert|export|turn (?:this|it) into)\b[^.?!\n]{0,50}\b(images?|photos?|pictures?|logos?|posters?|flyers?|banners?|videos?|clips?|gifs?|websites?|web ?site|landing page|pdf|word|docx|slides?|presentation|powerpoint|spreadsheet|excel|chart|qr|voice ?over|audio|song|comic|thumbnail|invitation|card|certificate|menu|cv|resume)\b/i;
-const looksLikeCreate = t => CREATE_RX.test(t);
-let switchResolve = null;
-function askSwitch(why) { $('switch-why').textContent = why || 'This looks like something I can build for you with my studio tools.'; $('switch-modal').classList.add('show'); return new Promise(r => { switchResolve = r; }); }
-$('switch-yes').onclick = () => { $('switch-modal').classList.remove('show'); switchResolve?.(true); };
-$('switch-no').onclick = () => { $('switch-modal').classList.remove('show'); switchResolve?.(false); };
 
-/* ───────── Normalized MIME Types + YouTube Link Extractor + Video Frame Extractor ───────── */
+/* ───────── Normalized MIME Types + Real-Time Speech-to-Text Dictation ───────── */
 const MIME_BY_EXT = {
   '.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.gif':'image/gif',
   '.mp4':'video/mp4','.m4v':'video/mp4','.mov':'video/quicktime','.avi':'video/avi','.mkv':'video/x-matroska','.webm':'video/mp4',
   '.pdf':'application/pdf',
-  '.mp3':'audio/mpeg','.wav':'audio/wav','.m4a':'audio/mp4','.aac':'audio/aac','.ogg':'audio/ogg','.flac':'audio/flac'
+  '.mp3':'audio/mpeg','.wav':'audio/wav','.m4a':'audio/mp4','.aac':'audio/aac','.ogg':'audio/ogg','.flac':'audio/flac',
+  '.txt':'text/plain','.md':'text/markdown','.csv':'text/csv','.tsv':'text/tab-separated-values','.json':'application/json','.log':'text/plain'
 };
 function normFile(blob, name) {
-  const ext = '.' + ((name || '').split('.').pop() || '').toLowerCase();
+  let cleanName = String(name || 'file.txt').trim();
+  if (!cleanName.includes('.')) {
+    if ((blob.type||'').startsWith('text/')) cleanName += '.txt';
+    else if ((blob.type||'').startsWith('image/')) cleanName += '.jpg';
+    else if ((blob.type||'').startsWith('audio/')) cleanName += '.mp3';
+    else if ((blob.type||'').startsWith('video/')) cleanName += '.mp4';
+  }
+  const ext = '.' + cleanName.split('.').pop().toLowerCase();
   const mime = MIME_BY_EXT[ext] || (blob.type && blob.type !== 'application/octet-stream' ? blob.type : 'application/octet-stream');
-  return new File([blob], name || 'file' + ext, {type: mime});
+  return new File([blob], cleanName, {type: mime});
 }
 
+/* Live Speech-to-Text Dictation (Web Speech API live streaming + /understand-audio fallback) */
+const DICT = {active:false, rec:null, mediaRec:null, stream:null, baseText:''};
+function setDictateUI(on, label) {
+  $('mic-btn').classList.toggle('rec', on);
+  $('dictate-pill').hidden = !on;
+  if (label) $('dictate-txt').textContent = label;
+}
+function stopDictation() {
+  DICT.active = false;
+  if (DICT.rec) { try { DICT.rec.stop(); } catch(e) {} DICT.rec = null; }
+  if (DICT.mediaRec && DICT.mediaRec.state === 'recording') { try { DICT.mediaRec.stop(); } catch(e) {} }
+  else setDictateUI(false);
+}
+async function startDictation() {
+  if (DICT.active) return stopDictation();
+  triggerHaptic(true);
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) {
+    try {
+      const sr = new SR();
+      sr.continuous = true;
+      sr.interimResults = true;
+      sr.lang = navigator.language || 'en-NG';
+      DICT.baseText = ti.value ? (ti.value.replace(/\s+$/, '') + ' ') : '';
+      let finalChunk = '';
+      sr.onstart = () => { DICT.active = true; setDictateUI(true, 'Listening live… words appear as you speak'); };
+      sr.onresult = e => {
+        let interim = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const t = e.results[i][0].transcript;
+          if (e.results[i].isFinal) finalChunk += t + ' ';
+          else interim += t;
+        }
+        ti.value = (DICT.baseText + finalChunk + interim).replace(/^\s+/, '');
+        ti.dispatchEvent(new Event('input'));
+      };
+      sr.onerror = e => {
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { toast('Allow microphone access to dictate.', 'e'); stopDictation(); }
+        else if (e.error !== 'no-speech' && e.error !== 'aborted') { stopDictation(); startFallbackAudioDictation(); }
+      };
+      sr.onend = () => { if (DICT.active) { DICT.active = false; setDictateUI(false); } };
+      DICT.rec = sr;
+      sr.start();
+      return;
+    } catch(e) {}
+  }
+  startFallbackAudioDictation();
+}
+async function startFallbackAudioDictation() {
+  try {
+    DICT.stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks = [];
+    DICT.mediaRec = new MediaRecorder(DICT.stream);
+    DICT.mediaRec.ondataavailable = e => chunks.push(e.data);
+    DICT.mediaRec.onstop = async () => {
+      DICT.stream?.getTracks().forEach(t => t.stop());
+      setDictateUI(false);
+      const blob = new Blob(chunks, {type:'audio/webm'});
+      if (blob.size < 1000) return;
+      toast('Transcribing speech…');
+      try {
+        const fd = new FormData();
+        fd.append('file', new File([blob], 'dictation.mp3', {type:'audio/mpeg'}));
+        fd.append('prompt', 'Transcribe this speech word-for-word ONLY. No intro, no timestamps, no quotes.');
+        const r = await call('/understand-audio', {method:'POST', body:fd});
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.response) {
+          ti.value = (ti.value ? ti.value.trim() + ' ' : '') + d.response.trim();
+          ti.dispatchEvent(new Event('input'));
+          ti.focus();
+        } else toast(d.detail || 'Could not transcribe audio.', 'e');
+      } catch(err) { toast('Transcription failed.', 'e'); }
+    };
+    DICT.active = true;
+    setDictateUI(true, 'Recording speech… tap Done to type it');
+    DICT.mediaRec.start();
+  } catch(e) { toast('Microphone permission was blocked.', 'e'); setDictateUI(false); }
+}
+$('mic-btn').onclick = startDictation;
+$('dictate-stop').onclick = stopDictation;
+
+/* ───────── File Analysis & Upload Helpers (FIXED — Never Drops TXT / Long Text / Files!) ───────── */
 const isRefusal = s => !s || s.trim().length < 20 || /can'?t view video|cannot view video|unable to view video|don'?t have access to the video|cannot watch video/i.test(s);
 
 async function extractVideoFrames(file) {
@@ -1618,6 +1725,43 @@ async function extractVideoFrames(file) {
   return vf ? {...vf, wav} : null;
 }
 
+/* Convert any text/code file name to a backend-supported extension for /api/agent/upload */
+function agentSafeName(origName, hasPasted) {
+  const n = String(origName || 'document.txt').trim();
+  const ext = '.' + (n.split('.').pop() || '').toLowerCase();
+  const ALLOWED = new Set(['.pdf','.docx','.pptx','.txt','.md','.csv','.tsv','.json','.log','.xlsx','.png','.jpg','.jpeg','.webp','.gif','.bmp','.mp3','.wav','.m4a','.aac','.ogg','.flac','.mp4','.mov','.webm','.mkv']);
+  if (ALLOWED.has(ext)) return n;
+  if (hasPasted) return n.replace(/\.[^.]+$/, '') + '.txt';
+  return n;
+}
+
+async function uploadSingleToAgent(p, signal) {
+  if (p.id) return {id: p.id, name: p.name, kind: p.kind};
+  let fileObj = p.file;
+  if (!fileObj && p.pasted) fileObj = new File([p.pasted], agentSafeName(p.name || 'pasted.txt', true), {type:'text/plain'});
+  else if (!fileObj && p.dataUrl) {
+    try { const b = await (await fetch(p.dataUrl)).blob(); fileObj = new File([b], agentSafeName(p.name, false), {type:p.type || b.type}); } catch(e) {}
+  }
+  if (!fileObj) return null;
+
+  const sm = fileObj.type?.startsWith('image/') ? await shrinkImage(fileObj) : fileObj;
+  const safeName = agentSafeName(p.name || sm.name, !!p.pasted);
+  const uploadBlob = normFile(sm, safeName);
+  const fd = new FormData();
+  fd.append('file', uploadBlob, safeName);
+
+  const r = await call('/api/agent/upload', {method:'POST', body:fd, signal});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.id) {
+    const errMsg = typeof j.detail === 'string' ? j.detail : `Upload failed for ${p.name} (${r.status})`;
+    throw new Error(errMsg);
+  }
+  p.id = j.id;
+  p.url = j.url || '';
+  p.kind = j.kind || p.kind;
+  return {id: j.id, name: safeName, kind: p.kind};
+}
+
 async function analyzeSingleFile(p, customPrompt = '', signal) {
   if (!p) return '';
   if (p.pasted) return `\n\n--- [FULL CONTENT OF ${p.name}] ---\n${p.pasted}\n--- [END OF ${p.name}] ---\n`;
@@ -1626,8 +1770,8 @@ async function analyzeSingleFile(p, customPrompt = '', signal) {
   const rawBlob = p.file || (p.dataUrl ? await (await fetch(p.dataUrl)).blob() : null);
   if (!rawBlob) return '';
   const f = normFile(rawBlob, p.name), name = f.name, type = f.type, ext = '.' + (name.split('.').pop() || '').toLowerCase();
-  const q = customPrompt || `Analyze and describe everything in ${name} in thorough detail (visuals, text, speech, actions, key points).`;
-  const vPrompt = customPrompt || 'Watch and listen to this video carefully from start to finish. Provide a complete shot-by-shot visual breakdown with timestamps, transcribe any spoken dialogue, laughter, lyrics or music, and analyze the pacing, lighting, and hook.';
+  const q = customPrompt || `Analyze and describe everything in ${name} in thorough detail.`;
+  const vPrompt = customPrompt || 'Watch and listen to this video carefully. Provide a shot-by-shot breakdown with timestamps, transcribe speech/lyrics, and analyze lighting and hook.';
 
   try {
     if (type.startsWith('video/') || ['.mp4','.m4v','.mov','.mkv','.avi','.webm'].includes(ext)) {
@@ -1635,136 +1779,88 @@ async function analyzeSingleFile(p, customPrompt = '', signal) {
       if (f.size <= 45 * 1048576) {
         const fd1 = new FormData(); fd1.append('file', f, name); fd1.append('prompt', vPrompt);
         const r1 = await call('/understand-video', {method:'POST', body:fd1, signal}).catch(() => null);
-        if (r1?.ok) {
-          const d = await r1.json();
-          if (!isRefusal(d.response)) out = `\n\n--- [FULL VIDEO & AUDIO STREAM ANALYSIS OF ${name}] ---\n${d.response}\n--- [END OF VIDEO ANALYSIS] ---\n`;
-        }
-      }
-      if (!out && f.size <= 45 * 1048576) {
-        const fd2 = new FormData(); fd2.append('file', f, name); fd2.append('prompt', vPrompt);
-        const r2 = await call('/api/studio/understand', {method:'POST', body:fd2, signal}).catch(() => null);
-        if (r2?.ok) {
-          const d = await r2.json();
-          const tOut = (d.analysis && !isRefusal(d.analysis)) ? d.analysis : (!isRefusal(d.thinking) ? d.thinking : '');
-          if (tOut) out = `\n\n--- [FULL VIDEO ANALYSIS OF ${name}] ---\n${tOut}\n--- [END OF VIDEO ANALYSIS] ---\n`;
-        }
+        if (r1?.ok) { const d = await r1.json(); if (!isRefusal(d.response)) out = `\n\n--- [VIDEO ANALYSIS OF ${name}] ---\n${d.response}\n`; }
       }
       if (!out) {
         const vf = await extractVideoFrames(f);
         if (vf?.blob) {
-          const sheetPrompt = `Analyze this 12-frame chronological video stream (from 0.1s opening frame to ${vf.dur}s closing frame, resolution ${vf.width}x${vf.height}). Provide a complete, direct shot-by-shot breakdown of every timestamped scene, subject, expression, action, lighting, and any visible text. Do not mention contact sheets; write directly about the video.`;
-          const fd3 = new FormData(); fd3.append('file', vf.blob, 'contact_sheet.jpg'); fd3.append('prompt', sheetPrompt); fd3.append('detail', 'high');
-          let r3 = await call('/api/studio/understand', {method:'POST', body:fd3, signal}).catch(() => null);
-          let vText = '';
-          if (r3?.ok) { const d = await r3.json(); vText = (d.analysis && !isRefusal(d.analysis)) ? d.analysis : (!isRefusal(d.thinking) ? d.thinking : ''); }
-          if (!vText) {
-            const fd4 = new FormData(); fd4.append('file', vf.blob, 'contact_sheet.jpg'); fd4.append('prompt', sheetPrompt);
-            r3 = await call('/understand-image', {method:'POST', body:fd4, signal}).catch(() => null);
-            if (r3?.ok) { const d = await r3.json(); if (!isRefusal(d.response)) vText = d.response; }
-          }
+          const sheetPrompt = `Analyze this 12-frame chronological video stream (0.1s to ${vf.dur}s, ${vf.width}x${vf.height}). Provide a shot-by-shot breakdown.`;
+          const fd3 = new FormData(); fd3.append('file', vf.blob, 'contact_sheet.jpg'); fd3.append('prompt', sheetPrompt);
+          const r3 = await call('/understand-image', {method:'POST', body:fd3, signal}).catch(() => null);
+          let vText = r3?.ok ? ((await r3.json()).response || '') : '';
           let aText = '';
           if (vf.wav) {
-            const fdA = new FormData(); fdA.append('file', vf.wav, 'track.wav'); fdA.append('prompt', 'Transcribe any speech, laughter, lyrics or music in this video audio track with timestamps.');
+            const fdA = new FormData(); fdA.append('file', vf.wav, 'track.wav'); fdA.append('prompt', 'Transcribe any speech, lyrics or music with timestamps.');
             const rA = await call('/understand-audio', {method:'POST', body:fdA, signal}).catch(() => null);
-            if (rA?.ok) { const d = await rA.json(); if (d.response) aText = d.response; }
+            if (rA?.ok) aText = (await rA.json()).response || '';
           }
-          if (vText || aText) {
-            out = `\n\n--- [FULL VIDEO & AUDIO ANALYSIS OF ${name} (${vf.dur}s, ${vf.width}x${vf.height})] ---\n${vText}\n${aText ? '\nAUDIO TRACK & SPEECH:\n' + aText : ''}\n--- [END OF VIDEO ANALYSIS] ---\n`;
-          }
+          if (vText || aText) out = `\n\n--- [VIDEO ANALYSIS OF ${name} (${vf.dur}s)] ---\n${vText}\n${aText ? '\nAUDIO:\n' + aText : ''}\n`;
         }
       }
       if (out) p.analyzedText = out;
       return out;
     }
-
     if (type.startsWith('image/') || ['.png','.jpg','.jpeg','.webp','.gif'].includes(ext)) {
       const sm = await shrinkImage(f);
       const fd = new FormData(); fd.append('file', normFile(sm, name), name); fd.append('prompt', q);
-      let r = await call('/api/studio/understand', {method:'POST', body:fd, signal}).catch(() => null);
-      if (r?.ok) { const d = await r.json(); const tOut = d.analysis || d.thinking; if (tOut) { p.analyzedText = `\n\n--- [IMAGE ANALYSIS OF ${name}] ---\n${tOut}\n`; return p.analyzedText; } }
-      const fd2 = new FormData(); fd2.append('file', normFile(sm, name), name); fd2.append('prompt', q);
-      r = await call('/understand-image', {method:'POST', body:fd2, signal}).catch(() => null);
+      const r = await call('/understand-image', {method:'POST', body:fd, signal}).catch(() => null);
       if (r?.ok) { const d = await r.json(); if (d.response) { p.analyzedText = `\n\n--- [IMAGE ANALYSIS OF ${name}] ---\n${d.response}\n`; return p.analyzedText; } }
     }
-
     if (type === 'application/pdf' || ext === '.pdf') {
       const fd = new FormData(); fd.append('file', f, name); fd.append('prompt', q);
       const r = await call('/understand-pdf', {method:'POST', body:fd, signal}).catch(() => null);
-      if (r?.ok) { const d = await r.json(); if (d.response) { p.analyzedText = `\n\n--- [PDF DOCUMENT ANALYSIS OF ${name}] ---\n${d.response}\n`; return p.analyzedText; } }
+      if (r?.ok) { const d = await r.json(); if (d.response) { p.analyzedText = `\n\n--- [PDF ANALYSIS OF ${name}] ---\n${d.response}\n`; return p.analyzedText; } }
       if (window.pdfjsLib) {
         const pdf = await pdfjsLib.getDocument(await f.arrayBuffer()).promise; let txt = '';
         for (let i = 1; i <= Math.min(pdf.numPages, 40); i++) { const pg = await pdf.getPage(i), tc = await pg.getTextContent(); txt += `\n[Page ${i}] ` + tc.items.map(x => x.str).join(' '); }
         if (txt.trim()) { p.analyzedText = `\n\n--- [EXTRACTED PDF TEXT OF ${name}] ---\n${txt}\n`; return p.analyzedText; }
       }
     }
-
     if (type.startsWith('audio/') || ['.mp3','.wav','.m4a','.aac','.ogg','.flac'].includes(ext)) {
       const fd = new FormData(); fd.append('file', f, name); fd.append('prompt', q);
       const r = await call('/understand-audio', {method:'POST', body:fd, signal}).catch(() => null);
-      if (r?.ok) { const d = await r.json(); if (d.response) { p.analyzedText = `\n\n--- [AUDIO TRANSCRIPT & ANALYSIS OF ${name}] ---\n${d.response}\n`; return p.analyzedText; } }
+      if (r?.ok) { const d = await r.json(); if (d.response) { p.analyzedText = `\n\n--- [AUDIO TRANSCRIPT OF ${name}] ---\n${d.response}\n`; return p.analyzedText; } }
     }
-
-    const fd = new FormData(); fd.append('file', f, name);
-    const r = await call('/api/agent/upload', {method:'POST', body:fd, signal}).catch(() => null);
-    if (r?.ok) { const j = await r.json(); p.id = j.id; p.url = j.url || ''; p.analyzedText = `\n\n--- [ATTACHED DOCUMENT: ${name} (Artifact ID: ${j.id})] ---\n`; return p.analyzedText; }
   } catch(e) {}
   return '';
 }
 
-/* YouTube Link & General URL Understanding */
 async function extractYouTubeInfo(ytUrl, signal) {
   let info = '';
   try {
     const oe = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(ytUrl)}`, {signal}).then(r => r.ok ? r.json() : null).catch(() => null);
     if (oe && oe.title) {
-      info += `YouTube Title: "${oe.title}" | Channel/Author: ${oe.author_name || 'Unknown'} | URL: ${ytUrl}\n`;
-      if (oe.thumbnail_url) {
-        try {
-          const tr = await fetch(oe.thumbnail_url, {signal});
-          if (tr.ok) {
-            const tb = await tr.blob();
-            const fd = new FormData(); fd.append('file', new File([tb], 'yt_thumb.jpg', {type:'image/jpeg'}));
-            fd.append('prompt', `This is the thumbnail of the YouTube video "${oe.title}" by ${oe.author_name}. Describe the visual content and text on the thumbnail.`);
-            const vr = await call('/api/studio/understand', {method:'POST', body:fd, signal}).catch(() => null);
-            if (vr?.ok) { const vd = await vr.json(); if (vd.analysis) info += `Thumbnail Visual Analysis: ${vd.analysis}\n`; }
-          }
-        } catch(e) {}
-      }
-      const sr = await call(`/api/search?q=${encodeURIComponent(oe.title + ' ' + (oe.author_name || '') + ' youtube summary transcript')}`, {signal}).catch(() => null);
-      if (sr?.ok) { const sd = await sr.json(); if (sd.result) info += `Web & Transcript Context:\n${sd.result}\n`; }
+      info += `YouTube Title: "${oe.title}" | Channel: ${oe.author_name || 'Unknown'} | URL: ${ytUrl}\n`;
+      const sr = await call(`/api/search?q=${encodeURIComponent(oe.title + ' ' + (oe.author_name || '') + ' summary transcript')}`, {signal}).catch(() => null);
+      if (sr?.ok) { const sd = await sr.json(); if (sd.result) info += `Web Context:\n${sd.result}\n`; }
     }
   } catch(e) {}
-  return info ? `\n\n--- [YOUTUBE VIDEO EXTRACTED CONTEXT: ${ytUrl}] ---\n${info}--- [END OF YOUTUBE CONTEXT] ---\n` : '';
+  return info ? `\n\n--- [YOUTUBE CONTEXT: ${ytUrl}] ---\n${info}\n` : '';
 }
 
 async function understandFilesAndLinks(text, attached, L, signal) {
   let ctx = '';
-  const urls = [...new Set((text.match(/https?:\/\/[^\s<>)"']+/gi) || []))].slice(0, 10);
+  const urls = [...new Set((text.match(/https?:\/\/[^\s<>)"']+/gi) || []))].slice(0, 8);
   const ytUrls = urls.filter(u => /(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i.test(u));
   const normalUrls = urls.filter(u => !ytUrls.includes(u));
-
-  for (const ytu of ytUrls) {
-    L.status('Extracting YouTube video content…');
-    ctx += await extractYouTubeInfo(ytu, signal);
-  }
+  for (const ytu of ytUrls) { L.status('Extracting YouTube context…'); ctx += await extractYouTubeInfo(ytu, signal); }
   if (normalUrls.length) {
     try {
       L.status(`Reading ${normalUrls.length} link${normalUrls.length>1?'s':''}…`);
-      const fd = new FormData(); fd.append('urls', normalUrls.join('\n')); fd.append('prompt', text.slice(0, 2000) || 'Extract all key facts, text, data and details from these pages.');
+      const fd = new FormData(); fd.append('urls', normalUrls.join('\n')); fd.append('prompt', text.slice(0, 2000) || 'Extract all key facts and details.');
       const r = await call('/api/tools/understand-url', {method:'POST', body:fd, signal});
-      if (r.ok) { const d = await r.json(); if (d.response) ctx += `\n\n--- [EXTRACTED CONTENT FROM LINKS (${normalUrls.join(', ')})] ---\n${d.response}\n`; }
+      if (r.ok) { const d = await r.json(); if (d.response) ctx += `\n\n--- [LINK CONTENT] ---\n${d.response}\n`; }
     } catch(e) {}
   }
   for (const p of (attached || [])) {
     if (signal?.aborted) break;
-    L.status(`Analyzing ${p.name || 'file'}…`);
-    const res = p.bgPromise ? (await p.bgPromise || await analyzeSingleFile(p, text.slice(0, 1000), signal)) : await analyzeSingleFile(p, text.slice(0, 1000), signal);
+    L.status(`Reading ${p.name || 'file'}…`);
+    const res = await analyzeSingleFile(p, text.slice(0, 1000), signal);
     if (res) ctx += res;
   }
   return ctx;
 }
 
-/* ───────── SSE Reader for /api/minimax/chat ───────── */
 async function readSSE(r, onEv) {
   const reader = r.body.getReader(), dec = new TextDecoder(); let buf = '', full = '';
   for (;;) {
@@ -1807,14 +1903,15 @@ $('stop-btn').onclick = stopRun;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && busy) { if ($('code-studio').classList.contains('show') || document.querySelector('.modal.show')) return; stopRun(); } });
 
 async function send(over, opts = {}) {
+  if (DICT.active) stopDictation();
   let text = (typeof over === 'string' ? over : ti.value).trim();
   const attached = opts.attached || [...pending];
   if (!text && !attached.length && !focus) return;
   if (!text) text = focus ? 'Edit this image.' : 'Read and analyze the attached file(s) thoroughly.';
   unlockAudio(); triggerHaptic(true); askNotifyPerm();
   if (busy) return followUp(text, attached);
-  if (mode === 'chat' && !opts.force && looksLikeCreate(text)) { if (await askSwitch()) setMode('create'); }
-  if (mode === 'chat' && !focus) return startChatStream(text, attached, opts);
+  // SMART mode (default) runs EVERY message through the unified Agent (chat + create + search + templates + files)!
+  if (mode === 'fast' && !focus) return startFastChatStream(text, attached, opts);
   return startAgentRun(text, attached, opts);
 }
 
@@ -1830,8 +1927,30 @@ async function followUp(text, attached) {
   } catch(e) { queued.push({text}); showQueue(); }
 }
 
-/* ───────── CHAT MODE: Streams from /api/minimax/chat (With Persona-Tagged History So Switching Personalities Never Conflicts!) ───────── */
-async function startChatStream(text, attached, opts = {}) {
+/* ───────── QUICK GROUNDED WEB SEARCH (/api/tools/search) ───────── */
+async function runQuickSearch(queryText) {
+  const q = queryText.trim(); if (!q) return;
+  if (vp.querySelector('.hero')) vp.innerHTML = '';
+  vp.appendChild(userGroup({text:`🔍 Search: ${q}`, files:[]})); scrollBot(true);
+  await saveMsg('user', `🔍 Search: ${q}`);
+  setBusy(true); const L = mkLive(), t0 = performance.now(), c = {rid:null, ac:new AbortController(), stopped:false, paused:false, soft:false, L}; cur = c;
+  try {
+    L.status('Searching Google live…');
+    const fd = new FormData(); fd.append('prompt', q.slice(0, 7900));
+    const r = await call('/api/tools/search', {method:'POST', body:fd, signal:c.ac.signal});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.detail || 'Search failed.');
+    let out = d.response || '';
+    if (d.sources?.length) out += '\n\n**Sources:**\n' + d.sources.map((s,i) => `${i+1}. [${s.title || s.url}](${s.url})`).join('\n');
+    await finishRun(L, {status:'done', final_text:out, credits_spent:d.credits_charged || 4}, t0, c);
+  } catch(e) {
+    await finishRun(L, {status:c.stopped?'cancelled':'error', final_text:c.stopped?'Stopped.':'❌ '+e.message}, t0, c);
+  }
+  cur = null; setBusy(false);
+}
+
+/* ───────── FAST MODE (pure zero-tool SSE streaming) ───────── */
+async function startFastChatStream(text, attached, opts = {}) {
   const shownFiles = attached.map(p => ({key:p.key, name:p.name, type:p.type, size:p.size, kind:p.kind, url:p.url, thumb:p.thumb, dataUrl:p.dataUrl, pasted:p.pasted}));
   setBusy(true); stick = true;
   if (!opts.force) clearComposer();
@@ -1840,83 +1959,46 @@ async function startChatStream(text, attached, opts = {}) {
   vp.appendChild(userGroup({text, files:shownFiles})); highlight(vp); scrollBot(true);
   const first = !msgs.length;
   const curP = pName();
-  // Tag earlier assistant replies if they came from a different personality so the active personality never gets confused!
   const hist = msgs.slice(-16).map(m => {
     const cleanTxt = String(m.text || '').split(SEP).pop();
-    if (m.role === 'user') return {role: 'user', content: cleanTxt};
+    if (m.role === 'user') return {role:'user', content:cleanTxt};
     const msgP = m.persona || 'Philadelphia';
-    const prefix = (msgP !== curP) ? `[Earlier reply from ${msgP} before user switched to ${curP}]: ` : '';
-    return {role: 'assistant', content: prefix + cleanTxt};
+    return {role:'assistant', content: (msgP !== curP ? `[Earlier reply from ${msgP}]: ` : '') + cleanTxt};
   });
   await saveMsg('user', text, {files: shownFiles.map(f => ({key:f.key, name:f.name, type:f.type, size:f.size, kind:f.kind, url:f.url, thumb:f.thumb ? f.thumb.slice(0,15000) : ''}))});
 
-  const L = mkLive(), t0 = performance.now(), c = {rid:null, ac:new AbortController(), stopped:false, paused:false, soft:false, L, req:{text, attached}, first, text}; cur = c;
+  const L = mkLive(), t0 = performance.now(), c = {rid:null, ac:new AbortController(), stopped:false, paused:false, soft:false, L, first, text}; cur = c;
   let raw = '', backendThink = '', status = 'done';
   const txtNode = L.q('.ai-text');
 
   try {
     if (user) syncCrossChatTranscripts(user.uid);
     const extraCtx = await understandFilesAndLinks(text, attached, L, c.ac.signal);
-    const fullMessage = extraCtx ? `${text}\n\n[ATTACHED FILE / VIDEO / LINK CONTEXT — use this to answer accurately]\n${extraCtx}` : text;
+    const fullMessage = extraCtx ? `${text}\n\n[ATTACHED FILE / LINK CONTENT]\n${extraCtx}` : text;
     L.status('Thinking…');
-
-    const r = await call('/api/minimax/chat', {
-      method: 'POST',
-      json: {message: fullMessage, history: hist, system_prompt: personaText(false)},
-      signal: c.ac.signal
+    const r = await call('/api/minimax/chat', {method:'POST', json:{message:fullMessage, history:hist, system_prompt:personaText(false)}, signal:c.ac.signal});
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(typeof j.detail === 'string' ? j.detail : 'Fast chat unavailable.'); }
+    await readSSE(r, ev => {
+      if (ev.type === 'thinking') { backendThink += ev.content; L.thinkSet(backendThink); }
+      else if (ev.type === 'content') {
+        raw += ev.content; triggerHaptic(false);
+        const sp = splitThink(raw);
+        if (sp.think) L.thinkSet((backendThink + '\n\n' + sp.think).trim());
+        if (sp.body) { L.q('.orb-stage')?.remove(); txtNode.innerHTML = md(sp.body) + '<span class="cursor"></span>'; highlight(txtNode); scrollBot(); }
+      } else if (ev.type === 'status') L.status(ev.content);
+      else if (ev.type === 'error') throw new Error(ev.content);
     });
-    if (!r.ok) {
-      L.status('Searching & thinking…');
-      const fd = new FormData(); fd.append('prompt', fullMessage.slice(0, 7900)); fd.append('history', JSON.stringify(hist.slice(-8)));
-      const sr = await call('/api/tools/search', {method:'POST', body:fd, signal:c.ac.signal});
-      if (!sr.ok) { const j = await r.json().catch(() => ({})); throw new Error(typeof j.detail === 'string' ? j.detail : 'Chat engine unavailable.'); }
-      const sd = await sr.json();
-      raw = sd.response || '';
-      if (sd.sources?.length) raw += '\n\n**Sources:** ' + sd.sources.map(s => `[${s.title || s.url}](${s.url})`).join(' · ');
-    } else {
-      await readSSE(r, ev => {
-        if (ev.type === 'thinking') { backendThink += ev.content; L.thinkSet(backendThink); }
-        else if (ev.type === 'content') {
-          raw += ev.content;
-          triggerHaptic(false);
-          const sp = splitThink(raw);
-          if (sp.think) L.thinkSet((backendThink + '\n\n' + sp.think).trim());
-          if (sp.body) { L.q('.orb-stage')?.remove(); txtNode.innerHTML = md(sp.body) + '<span class="cursor"></span>'; highlight(txtNode); scrollBot(); }
-        } else if (ev.type === 'status') L.status(ev.content);
-        else if (ev.type === 'error') throw new Error(ev.content);
-      });
-    }
   } catch(e) {
     if (c.stopped || e.name === 'AbortError') status = 'cancelled';
     else { status = 'error'; raw += (raw ? '\n\n' : '') + '❌ ' + e.message; }
   }
-
   const sp = splitThink(raw);
   const finalThink = (backendThink + (sp.think ? '\n\n' + sp.think : '')).trim();
-  await finishRun(L, {status, final_text: (finalThink ? `<think>${finalThink}</think>` : '') + sp.body, credits_spent: 2}, t0, c);
+  await finishRun(L, {status, final_text:(finalThink ? `<think>${finalThink}</think>` : '') + sp.body, credits_spent:2}, t0, c);
   cur = null; setBusy(false);
 }
 
-/* ───────── CREATE MODE: Runs the Agent (/api/agent/run) ───────── */
-async function uploadForAgent(attached, L, signal) {
-  const ids = [];
-  for (const p of (attached || [])) {
-    if (p.id) { ids.push(p.id); continue; }
-    let fileObj = p.file;
-    if (!fileObj && p.pasted) fileObj = new File([p.pasted], p.name || 'pasted.txt', {type:'text/plain'});
-    else if (!fileObj && p.dataUrl) { const b = await (await fetch(p.dataUrl)).blob(); fileObj = new File([b], p.name || 'file', {type:p.type}); }
-    if (!fileObj) continue;
-    L.status(`Preparing ${p.name}…`);
-    try {
-      const sm = await shrinkImage(fileObj);
-      const fd = new FormData(); fd.append('file', normFile(sm, p.name || sm.name), p.name || sm.name);
-      const r = await call('/api/agent/upload', {method:'POST', body:fd, signal});
-      if (r.ok) { const j = await r.json(); p.id = j.id; p.url = j.url || ''; ids.push(j.id); }
-    } catch(e) {}
-  }
-  return ids;
-}
-
+/* ───────── SMART MODE: Unified Agent (/api/agent/run — handles chat, files, search, templates, images, video, docs, websites!) ───────── */
 async function startAgentRun(text, attached, opts = {}) {
   const shownFiles = focus ? [...attached, {key:focus.id, name:'image.png', type:'image/png', aid:focus.id, url:focus.url, dataUrl:focus.dataUrl}] : attached;
   setBusy(true); stick = true;
@@ -1929,19 +2011,57 @@ async function startAgentRun(text, attached, opts = {}) {
 
   const L = mkLive(), t0 = performance.now(), c = {rid:null, ac:new AbortController(), stopped:false, paused:false, soft:false, L, req:{text, attached}, first, text}; cur = c;
   try {
-    let mainText = text;
-    const toUpload = [...attached];
-    if (mainText.length > 7400) {
-      toUpload.push({name:'full-prompt.txt', type:'text/plain', pasted: mainText});
-      mainText = mainText.slice(0, 4000) + '\n\n(Full text attached in full-prompt.txt — read it with read_document.)';
-    }
-    const ids = opts.ids || await uploadForAgent(toUpload, L, c.ac.signal);
-    let agentText = mainText;
-    if (focus) agentText = `(Work on image ${focus.id}.) ` + agentText;
-    if (ids.length) agentText += `\n(Attached files: look at them with the right tool before answering.)`;
-    agentText += MODE_CREATE;
+    let agentText = text;
+    const inlineParts = [];
+    const uploadedMeta = [];
+    const ids = opts.ids ? [...opts.ids] : [];
 
-    const body = {message: agentText.slice(0,8000), persona: personaText(true), chat_id: chatId, artifact_ids: ids, locale: (navigator.language || 'en') + ' | ' + (Intl.DateTimeFormat().resolvedOptions().timeZone || '')};
+    // 1. Handle every attached file / pasted long text explicitly — NEVER silently drop anything!
+    for (const p of (attached || [])) {
+      if (c.ac.signal.aborted) break;
+      // Short plain text / pasted snippet -> inject inline so AI sees it immediately (0 extra tool call needed!)
+      if (p.pasted && p.pasted.length <= 5000 && (agentText.length + p.pasted.length) <= 6800) {
+        inlineParts.push(`--- [${p.name}] ---\n${p.pasted}\n--- [END ${p.name}] ---`);
+        continue;
+      }
+      L.status(`Uploading ${p.name || 'file'}…`);
+      try {
+        const up = await uploadSingleToAgent(p, c.ac.signal);
+        if (up) {
+          ids.push(up.id);
+          uploadedMeta.push(`${up.id} (${up.name}, ${up.kind})`);
+        }
+      } catch(upErr) {
+        toast(upErr.message || `Could not upload ${p.name}`, 'e');
+        throw upErr;
+      }
+    }
+
+    // 2. If user's message itself is huge (> 7000 chars), attach it as a .txt document cleanly
+    if (agentText.length > 7000) {
+      const fullText = agentText;
+      const tmpP = {name:'long-message.txt', type:'text/plain', pasted:fullText, kind:'document', file:new File([fullText], 'long-message.txt', {type:'text/plain'})};
+      L.status('Packaging long text…');
+      const up = await uploadSingleToAgent(tmpP, c.ac.signal);
+      if (up) {
+        ids.push(up.id);
+        uploadedMeta.push(`${up.id} (long-message.txt, document)`);
+        agentText = fullText.slice(0, 3000) + `\n\n(Full long message saved in attached document ${up.id}. Read ALL of it with read_document before answering.)`;
+      }
+    }
+
+    if (inlineParts.length) agentText += `\n\nATTACHED TEXT:\n` + inlineParts.join('\n\n');
+    if (focus) agentText = `(Work on image ${focus.id}.) ` + agentText;
+    if (uploadedMeta.length) agentText += `\n\n(Attached files uploaded and ready: ${uploadedMeta.join(', ')}. Use read_document / analyze_image / analyze_audio / analyze_video / edit_image with these exact IDs.)`;
+
+    const body = {
+      message: agentText.slice(0, 8000),
+      persona: personaText(true),
+      persona_key: activePersonaKey(),
+      chat_id: chatId,
+      artifact_ids: [...new Set(ids)].slice(0, 8),
+      locale: (navigator.language || 'en') + ' | ' + (Intl.DateTimeFormat().resolvedOptions().timeZone || ''),
+    };
     const par = LS('ph_run_' + chatId); if (par) body.parent_run_id = par;
     let r, j;
     for (let i = 0; i < 6; i++) {
@@ -1951,11 +2071,15 @@ async function startAgentRun(text, attached, opts = {}) {
       break;
     }
     j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : 'Could not start the task.');
-    c.rid = j.run_id; LS('ph_run_' + chatId, c.rid); LS('ph_active_' + chatId, c.rid);
+    if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : 'Could not start the request.');
+    c.rid = j.run_id;
+    if (j.model) L.setModel(j.model);
+    LS('ph_run_' + chatId, c.rid); LS('ph_active_' + chatId, c.rid);
     if (c.stopped) call(`/api/agent/runs/${c.rid}/cancel`, {method:'POST'}).catch(() => {});
     await finishRun(L, await follow(c.rid, L, c), t0, c);
-  } catch(e) { await finishRun(L, c.stopped ? {status:'cancelled', final_text:'Stopped.'} : {status:'error', final_text:e.message}, t0, c); }
+  } catch(e) {
+    await finishRun(L, c.stopped ? {status:'cancelled', final_text:'Stopped.'} : {status:'error', final_text:e.message}, t0, c);
+  }
   cur = null; setBusy(false);
 }
 window.quickSend = t => send(t);
@@ -1967,6 +2091,7 @@ async function resume(rid) {
 }
 
 async function finishRun(L, d, t0, c) {
+  if (d.model) L.setModel(d.model);
   let {think, body} = splitThink(String(d.final_text || '').trim());
   if (think) L.think(think);
   saveLearnedFact(body);
@@ -1992,7 +2117,7 @@ async function finishRun(L, d, t0, c) {
   const dur = ((performance.now() - t0) / 1000).toFixed(1);
   L.g.insertAdjacentHTML('beforeend', ctlAI(dur));
   const tools = [...L.tools]; setChips(shown, leaves, tools); scrollBot();
-  await saveMsg('ai', L.thinkText ? L.thinkText + SEP + (shown || ' ') : (shown || 'Done.'), {arts: JSON.parse(JSON.stringify(leaves)), tools, steps: L.steps.slice(0,12), duration: dur, persona: pName()});
+  await saveMsg('ai', L.thinkText ? L.thinkText + SEP + (shown || ' ') : (shown || 'Done.'), {arts: JSON.parse(JSON.stringify(leaves)), tools, steps: L.steps.slice(0,12), duration: dur, persona: pName(), model: L.model || ''});
   for (const a of leaves.filter(x => ['image','video','audio','file'].includes(x.kind))) await saveGalleryItem(a);
   LS('ph_active_' + chatId, null);
   if (d.status !== 'cancelled') {
@@ -2005,7 +2130,7 @@ async function finishRun(L, d, t0, c) {
   if (c?.first && c.text && d.status === 'done') autoName(chatId, c.text, shown);
 }
 
-/* ───────── AI-written conversation names ───────── */
+/* ───────── AI conversation naming ───────── */
 const nameBusy = new Set();
 async function autoName(cid, userText, aiText) {
   nameBusy.add(cid); renderChatList(); let name = '';
@@ -2019,7 +2144,7 @@ async function autoName(cid, userText, aiText) {
   nameBusy.delete(cid); renderChatList();
 }
 
-/* ───────── chat-wide clicks (Fixed A/B/C/D Cards Always Sending Selection to AI!) ───────── */
+/* ───────── chat-wide clicks ───────── */
 vp.addEventListener('click', async e => {
   const qopt = e.target.closest('.quiz-opt');
   if (qopt) {
@@ -2041,7 +2166,6 @@ vp.addEventListener('click', async e => {
       const st = card.querySelector('.qz-status');
       if (st) { st.textContent = `Selected ${letter}`; st.style.color = 'var(--accent)'; }
     }
-    // Always send the user's selected option to the AI so the conversation continues immediately!
     send(`${letter}: ${txt}`, {force:true});
     return;
   }
@@ -2051,7 +2175,6 @@ vp.addEventListener('click', async e => {
   if (cb) { const code = cb.querySelector('code').innerText, lang = cb.dataset.lang;
     if (a === 'ccopy') { navigator.clipboard.writeText(code).catch(() => {}); b.innerHTML = '<i class="fa-solid fa-check"></i>'; setTimeout(() => b.innerHTML = '<i class="fa-solid fa-copy"></i>', 1300); }
     else if (a === 'csave') saveCode(lang, code); else if (a === 'cedit') csOpen(code, lang); else if (a === 'crun') csOpen(code, lang, {run:true}); return; }
-  if (a === 'go-create') { const u = [...msgs].reverse().find(m => m.role === 'user'); setMode('create'); if (u) send(u.text, {force:true}); return; }
   if (a === 'ufile') {
     const fk = b.dataset.fkey, u = b.dataset.u, nm = b.dataset.name;
     const item = (fk && FILE_MEM[fk]) || (fk && await IDB.get('files', fk)) || {name:nm, dataUrl:u, kind:u?'image':'doc'};
@@ -2075,7 +2198,7 @@ async function regenMsg(id) {
   send(u.text, {attached: files, force:true});
 }
 
-/* ───────── Composer: Instant 0ms File Attach + Background Pre-Analysis ───────── */
+/* ───────── Composer: Instant 0ms File Attach + Reliable Persistence ───────── */
 const draftKey = () => 'ph_draft_' + (chatId || 'x');
 ti.oninput = () => { ti.style.height = 'auto'; ti.style.height = Math.min(ti.scrollHeight, 180) + 'px'; if (chatId) LS(draftKey(), ti.value); LS('ph_draft_global', ti.value); };
 ti.onkeydown = e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); send(); } };
@@ -2093,7 +2216,10 @@ async function restorePending() {
     const it = FILE_MEM[k] || await IDB.get('files', k);
     if (it) {
       FILE_MEM[k] = it;
-      if (!it.file && it.dataUrl) { try { const b = await (await fetch(it.dataUrl)).blob(); it.file = new File([b], it.name, {type:it.type}); } catch(e) {} }
+      if (!it.file) {
+        if (it.pasted) it.file = new File([it.pasted], agentSafeName(it.name || 'pasted.txt', true), {type:'text/plain'});
+        else if (it.dataUrl) { try { const b = await (await fetch(it.dataUrl)).blob(); it.file = new File([b], it.name, {type:it.type || b.type}); } catch(e) {} }
+      }
       out.push(it);
     }
   }
@@ -2106,43 +2232,89 @@ const TEXT_LIKE = new Set(['.txt','.md','.csv','.tsv','.json','.log','.js','.ts'
 const toDataURL = f => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result || ''); fr.onerror = () => r(''); fr.readAsDataURL(f); });
 async function shrinkImage(f) {
   if (!f.type.startsWith('image/') || f.type === 'image/gif' || f.size < 1.1e6) return f;
-  try { const bmp = await createImageBitmap(f); const s = Math.min(1, 2200 / Math.max(bmp.width, bmp.height)); const c = el('canvas'); c.width = Math.round(bmp.width*s); c.height = Math.round(bmp.height*s); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .88)); return blob && blob.size < f.size ? new File([blob], f.name.replace(/\.\w+$/, '') + '.jpg', {type:'image/jpeg'}) : f; } catch(e) { return f; }
+  try {
+    const bmp = await createImageBitmap(f);
+    const s = Math.min(1, 2200 / Math.max(bmp.width, bmp.height));
+    const c = el('canvas'); c.width = Math.round(bmp.width*s); c.height = Math.round(bmp.height*s);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .88));
+    return blob && blob.size < f.size ? new File([blob], f.name.replace(/\.\w+$/, '') + '.jpg', {type:'image/jpeg'}) : f;
+  } catch(e) { return f; }
 }
-async function makeThumb(f) { try { const bmp = await createImageBitmap(f); const s = 76 / Math.max(bmp.width, bmp.height), c = el('canvas'); c.width = Math.max(1, Math.round(bmp.width*s)); c.height = Math.max(1, Math.round(bmp.height*s)); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .72); } catch(e) { return ''; } }
+async function makeThumb(f) {
+  try {
+    const bmp = await createImageBitmap(f);
+    const s = 76 / Math.max(bmp.width, bmp.height), c = el('canvas');
+    c.width = Math.max(1, Math.round(bmp.width*s)); c.height = Math.max(1, Math.round(bmp.height*s));
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', .72);
+  } catch(e) { return ''; }
+}
 
 async function addFiles(list) {
   for (let rawF of list) {
     if (pending.length >= 10) { toast('Up to 10 attachments at a time.','e'); break; }
     const f = normFile(rawF, rawF.name);
-    const ext = '.' + (f.name.split('.').pop() || '').toLowerCase(), isImg = f.type.startsWith('image/'), isVid = f.type.startsWith('video/');
+    const ext = '.' + (f.name.split('.').pop() || '').toLowerCase();
+    const isImg = f.type.startsWith('image/'), isVid = f.type.startsWith('video/');
     const key = 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
     let pasted = rawF._pasted || '';
-    if (!pasted && (f.type.startsWith('text/') || TEXT_LIKE.has(ext))) { try { pasted = await f.text(); } catch(e) {} }
+    if (!pasted && (f.type.startsWith('text/') || TEXT_LIKE.has(ext))) {
+      try { pasted = await f.text(); } catch(e) {}
+    }
     const thumb = isImg ? await makeThumb(f) : '';
-    const p = {key, name:f.name, type:f.type, size:f.size || pasted.length, file:f, state:'ok', prog:100, id:null, url:'', thumb, dataUrl:'', pasted, blobUrl:URL.createObjectURL(f), kind:isImg?'image':isVid?'video':f.type.startsWith('audio/')?'audio':'doc'};
+    const p = {
+      key,
+      name: f.name,
+      type: f.type,
+      size: f.size || pasted.length,
+      file: f,
+      state: 'ok',
+      id: null,
+      url: '',
+      thumb,
+      dataUrl: '',
+      pasted,
+      blobUrl: URL.createObjectURL(f),
+      kind: isImg ? 'image' : isVid ? 'video' : f.type.startsWith('audio/') ? 'audio' : 'document'
+    };
     FILE_MEM[key] = p;
-    pending.push(p); drawPending(); persistPending();
+    pending.push(p);
+    drawPending();
+    persistPending();
+
     (async () => {
       if (!pasted && !isVid && f.size <= 8 * 1048576) p.dataUrl = await toDataURL(f);
       await IDB.put('files', {key, name:p.name, type:p.type, size:p.size, thumb, dataUrl:p.dataUrl, pasted, kind:p.kind});
-      if (!pasted && user) {
-        p.bgPromise = analyzeSingleFile(p, '', null).then(res => {
-          if (res) IDB.put('files', {key, name:p.name, type:p.type, size:p.size, thumb, dataUrl:p.dataUrl, pasted, analyzedText:res, kind:p.kind});
-          drawPending();
-          return res;
-        });
+      if (user && !pasted) {
+        p.state = 'uploading';
+        drawPending();
+        try {
+          // Pre-upload non-text files immediately in the background so Send is instant!
+          await uploadSingleToAgent(p, null);
+          p.state = 'ok';
+          await IDB.put('files', {key, name:p.name, type:p.type, size:p.size, id:p.id, url:p.url, thumb, dataUrl:p.dataUrl, pasted, kind:p.kind});
+        } catch(upErr) {
+          p.state = 'err';
+          p.err = upErr.message || 'Upload failed';
+          toast(p.err, 'e');
+        }
+        drawPending();
       }
     })();
   }
 }
+
 function drawPending() {
   const bar = $('file-preview-bar'); bar.hidden = !pending.length;
   bar.innerHTML = pending.map((p,i) => {
     const ic = /pdf/i.test(p.type||p.name) ? 'fa-file-pdf' : /^audio/.test(p.type) ? 'fa-file-audio' : /^video/.test(p.type) ? 'fa-file-video' : 'fa-file-lines';
-    return `<div class="file-pill" data-i="${i}" title="Click to view ${attr(p.name)}">${p.thumb ? `<img src="${attr(p.thumb)}" alt="">` : `<div class="fp-ico"><i class="fa-solid ${ic}"></i></div>`}<div class="fp-t"><b>${esc(p.name)}</b><small>${fmtSize(p.size||0)} · ${p.analyzedText || p.pasted ? 'analyzed' : 'ready'}</small></div><button class="rm-file" data-rm="${i}"><i class="fa-solid fa-xmark"></i></button></div>`;
+    const cls = p.state === 'uploading' ? ' uploading' : p.state === 'err' ? ' err' : '';
+    const stLbl = p.state === 'uploading' ? 'uploading…' : p.state === 'err' ? (p.err || 'failed') : (p.id ? 'uploaded' : p.pasted ? 'text ready' : 'ready');
+    return `<div class="file-pill${cls}" data-i="${i}" title="Click to view ${attr(p.name)}">${p.thumb ? `<img src="${attr(p.thumb)}" alt="">` : `<div class="fp-ico"><i class="fa-solid ${ic}"></i></div>`}<div class="fp-t"><b>${esc(p.name)}</b><small>${fmtSize(p.size||0)} · ${esc(stLbl)}</small></div><button class="rm-file" data-rm="${i}"><i class="fa-solid fa-xmark"></i></button></div>`;
   }).join('');
 }
+
 async function previewAttachment(p) {
   if (!p) return;
   const src = p.blobUrl || p.dataUrl || (p.url ? (p.url.startsWith('http') ? p.url : API + p.url) : '') || p.thumb;
@@ -2160,25 +2332,51 @@ $('file-preview-bar').onclick = e => {
 $('txt-copy-btn').onclick = () => { navigator.clipboard.writeText($('txt-modal-content').textContent || '').catch(() => {}); toast('Copied text.'); };
 $('file-input').onchange = e => { addFiles([...e.target.files]); e.target.value = ''; };
 
-const BIG_LINES = 60, BIG_CHARS = 6000;
-function pasteAsFile(text, name) { const f = new File([text], name, {type:'text/plain'}); f._pasted = text; addFiles([f]); toast('Large text attached in full (0% truncated). Click it anytime to view.'); }
+const BIG_LINES = 60, BIG_CHARS = 5500;
+function pasteAsFile(text, name) {
+  const safeName = name.endsWith('.txt') ? name : (name + '.txt');
+  const f = new File([text], safeName, {type:'text/plain'});
+  f._pasted = text;
+  addFiles([f]);
+  toast('Large text attached in full (0% truncated). Click it anytime to view.');
+}
 ti.onpaste = e => {
   const cd = e.clipboardData || window.clipboardData, imgs = [...(cd.files || [])].filter(f => f.type.startsWith('image/'));
   if (imgs.length) { e.preventDefault(); addFiles(imgs.map((f,i) => new File([f], f.name || `pasted-${Date.now()}-${i}.png`, {type:f.type}))); return; }
-  const t = cd.getData('text'); if (t && (t.length > BIG_CHARS || t.split('\n').length > BIG_LINES)) { e.preventDefault(); pasteAsFile(t, `pasted-${Date.now().toString().slice(-4)}.txt`); }
+  const t = cd.getData('text');
+  if (t && (t.length > BIG_CHARS || t.split('\n').length > BIG_LINES)) {
+    e.preventDefault();
+    pasteAsFile(t, `pasted-${Date.now().toString().slice(-4)}.txt`);
+  }
 };
 const cap = $('capsule');
 ['dragenter','dragover'].forEach(ev => $('studio').addEventListener(ev, e => { if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); cap.classList.add('drag'); } }));
 ['dragleave','drop'].forEach(ev => $('studio').addEventListener(ev, e => { cap.classList.remove('drag'); if (ev === 'drop' && e.dataTransfer?.files?.length) { e.preventDefault(); addFiles([...e.dataTransfer.files]); } }));
+
 $('plus-btn').onclick = e => { e.stopPropagation(); $('plus-menu').classList.toggle('show'); };
 $('plus-menu').onclick = async e => {
-  const b = e.target.closest('[data-add]'); if (!b) return; $('plus-menu').classList.remove('show'); const k = b.dataset.add;
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  $('plus-menu').classList.remove('show');
+  const k = b.dataset.add;
   if (k === 'file') $('file-input').click();
-  else if (k === 'paste') { try { const t = await navigator.clipboard.readText(); if (!t.trim()) return toast('Clipboard is empty.','e'); if (t.length > BIG_CHARS || t.split('\n').length > BIG_LINES) pasteAsFile(t, 'clipboard.txt'); else { ti.value += t; ti.dispatchEvent(new Event('input')); } } catch(err) { toast('Clipboard access was blocked by your browser.','e'); } }
-  else if (k === 'quiz') { setMode('chat'); ti.value = 'Write an engaging reading passage and test me with 3 interactive A/B/C/D objective questions about '; ti.dispatchEvent(new Event('input')); ti.focus(); }
-  else if (k === 'voice') openVoice(); else if (k === 'code') csOpen('<!DOCTYPE html>\n<html>\n<head>\n  <meta charset="utf-8">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Hello, Philadelphia</h1>\n  <script>console.log("It works")<\/script>\n</body>\n</html>', 'html');
+  else if (k === 'paste') {
+    try {
+      const t = await navigator.clipboard.readText();
+      if (!t.trim()) return toast('Clipboard is empty.','e');
+      if (t.length > BIG_CHARS || t.split('\n').length > BIG_LINES) pasteAsFile(t, 'clipboard.txt');
+      else { ti.value += t; ti.dispatchEvent(new Event('input')); }
+    } catch(err) { toast('Clipboard access was blocked by your browser.','e'); }
+  }
+  else if (k === 'search') {
+    const q = ti.value.trim() || prompt('What do you want to search Google for?');
+    if (q) { ti.value = ''; ti.dispatchEvent(new Event('input')); runQuickSearch(q); }
+  }
+  else if (k === 'quiz') { setMode('smart'); ti.value = 'Write an engaging reading passage and test me with 3 interactive A/B/C/D objective questions about '; ti.dispatchEvent(new Event('input')); ti.focus(); }
+  else if (k === 'voice') openVoice();
+  else if (k === 'code') csOpen('<!DOCTYPE html>\n<html>\n<head>\n  <meta charset="utf-8">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Hello, Philadelphia</h1>\n  <script>console.log("It works")<\/script>\n</body>\n</html>', 'html');
   else if (k === 'enhance') sharpenPrompt();
 };
+
 async function sharpenPrompt() {
   const t = ti.value.trim(); if (t.length < 4) return toast('Type a rough idea first, then I will sharpen it.');
   toast('Sharpening your prompt…');
@@ -2188,23 +2386,35 @@ async function sharpenPrompt() {
     if (out.length > 10) { ti.value = out; ti.dispatchEvent(new Event('input')); toast('Prompt sharpened. Edit it, then send.'); } else toast('Could not sharpen that one.','e');
   } catch(e) { toast('Could not sharpen that one.','e'); }
 }
+
 const EMOJIS = ['😀','😂','😍','😎','👍','🔥','💯','🎉','🤖','✨','🚀','💻','🎨','👀','🙏','❤️','😭','💪','🧠','🌍'];
 $('emoji-toggle').onclick = e => {
   e.stopPropagation(); const ep = $('emoji-panel'); if (ep.style.display === 'flex') { ep.style.display = 'none'; return; }
-  ep.innerHTML = EMOJIS.map(x => `<button class="bar-btn" style="width:34px;height:34px;font-size:1.2rem">${x}</button>`).join(''); const r = $('emoji-toggle').getBoundingClientRect(); ep.style.cssText = `position:fixed;display:flex;flex-wrap:wrap;gap:4px;max-width:230px;padding:10px;left:${Math.max(8,r.left)}px;bottom:${innerHeight - r.top + 8}px;opacity:1;transform:none;pointer-events:auto`;
+  ep.innerHTML = EMOJIS.map(x => `<button class="bar-btn" style="width:34px;height:34px;font-size:1.2rem">${x}</button>`).join('');
+  const r = $('emoji-toggle').getBoundingClientRect();
+  ep.style.cssText = `position:fixed;display:flex;flex-wrap:wrap;gap:4px;max-width:230px;padding:10px;left:${Math.max(8,r.left)}px;bottom:${innerHeight - r.top + 8}px;opacity:1;transform:none;pointer-events:auto`;
   ep.querySelectorAll('button').forEach(b => b.onclick = () => { ti.value += b.textContent; ti.dispatchEvent(new Event('input')); ep.style.display = 'none'; });
 };
+
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 async function showPdf(fileOrUrl, title) {
-  $('pdf-modal-title').textContent = title || 'Document'; const wrap = $('pdf-pages-wrap'); wrap.innerHTML = '<div style="color:var(--text-2);padding:30px">Loading…</div>'; $('pdf-modal').classList.add('show');
+  $('pdf-modal-title').textContent = title || 'Document';
+  const wrap = $('pdf-pages-wrap'); wrap.innerHTML = '<div style="color:var(--text-2);padding:30px">Loading…</div>';
+  $('pdf-modal').classList.add('show');
   try {
     const buf = fileOrUrl instanceof Blob ? await fileOrUrl.arrayBuffer() : await (await fetch(fileOrUrl)).arrayBuffer();
-    const pdf = await pdfjsLib.getDocument(buf).promise; $('pdf-page-count').textContent = pdf.numPages + ' pages'; wrap.innerHTML = '';
-    for (let i = 1; i <= pdf.numPages; i++) { const pg = await pdf.getPage(i), vw = pg.getViewport({scale:1.3}), c = el('canvas'); c.width = vw.width; c.height = vw.height; await pg.render({canvasContext:c.getContext('2d'), viewport:vw}).promise; wrap.appendChild(c); }
+    const pdf = await pdfjsLib.getDocument(buf).promise;
+    $('pdf-page-count').textContent = pdf.numPages + ' pages'; wrap.innerHTML = '';
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const pg = await pdf.getPage(i), vw = pg.getViewport({scale:1.3}), c = el('canvas');
+      c.width = vw.width; c.height = vw.height;
+      await pg.render({canvasContext:c.getContext('2d'), viewport:vw}).promise;
+      wrap.appendChild(c);
+    }
   } catch(e) { wrap.innerHTML = `<div style="color:var(--danger);padding:30px">Could not render this PDF.</div>`; }
 }
 
-/* ───────── read aloud: All 3 Philadelphia Voice Engines (Podcast, Studio V2, Pro Character) ───────── */
+/* ───────── read aloud: All 3 Philadelphia Voice Engines ───────── */
 const VOICE_ENGINES = [
   ['v2','Philadelphia Voice V2','Studio voices (~5 cr)'],
   ['podcast_v1','Philadelphia Podcast Voice','Expressive podcast styles (~10 cr)'],
@@ -2252,16 +2462,18 @@ async function readAloud(btn) {
       if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(typeof j.detail === 'string' ? j.detail : 'Voice unavailable.'); }
       const url = URL.createObjectURL(await r.blob()); if (rdBtn !== btn) return;
       rdAudio = new Audio(url); const a = rdAudio;
-      a.onloadedmetadata = () => { $('rd-seek').max = Math.floor(a.duration) || 100; }; a.ontimeupdate = () => { $('rd-seek').value = a.currentTime; $('rd-time').textContent = rdTime(a.currentTime) + ' / ' + rdTime(a.duration || 0); };
+      a.onloadedmetadata = () => { $('rd-seek').max = Math.floor(a.duration) || 100; };
+      a.ontimeupdate = () => { $('rd-seek').value = a.currentTime; $('rd-time').textContent = rdTime(a.currentTime) + ' / ' + rdTime(a.duration || 0); };
       a.onended = done; showReader(true); btn.innerHTML = '<i class="fa-solid fa-stop"></i> Stop'; a.play().catch(done); updateWalletUI();
     } catch(e) { toast(e.message, 'e'); done(); }
   } else if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(t); u.onend = done; u.onerror = done; rdFree = true; showReader(false); btn.innerHTML = '<i class="fa-solid fa-stop"></i> Stop'; speechSynthesis.speak(u); }
   else { toast('This browser has no free voice.','e'); done(); }
 }
 $('rd-toggle').onclick = () => { if (rdAudio) { if (rdAudio.paused) { rdAudio.play(); $('rd-toggle').innerHTML = '<i class="fa-solid fa-pause"></i>'; } else { rdAudio.pause(); $('rd-toggle').innerHTML = '<i class="fa-solid fa-play"></i>'; } } else if (rdFree) { if (speechSynthesis.paused) { speechSynthesis.resume(); $('rd-toggle').innerHTML = '<i class="fa-solid fa-pause"></i>'; } else { speechSynthesis.pause(); $('rd-toggle').innerHTML = '<i class="fa-solid fa-play"></i>'; } } };
-$('rd-seek').oninput = e => { if (rdAudio) rdAudio.currentTime = +e.target.value; }; $('rd-close').onclick = resetReader;
+$('rd-seek').oninput = e => { if (rdAudio) rdAudio.currentTime = +e.target.value; };
+$('rd-close').onclick = resetReader;
 
-/* ───────── Pop-Up Device Notifications When User Leaves the Chat ───────── */
+/* ───────── Notifications ───────── */
 let ac = null, titleTimer = null; const baseTitle = document.title;
 function unlockAudio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch(e) {} }
 function chime() { if (!ac) return; try { ac.resume(); [660, 880, 1100].forEach((f,i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .15; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .4); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .45); }); } catch(e) {} }
@@ -2283,12 +2495,8 @@ function notifyDone(titleMsg = 'Philadelphia has replied', bodyPreview = '') {
     titleTimer = setInterval(() => { document.title = (on = !on) ? '✓ ' + titleMsg : baseTitle; }, 1000);
     if ('Notification' in window && Notification.permission === 'granted') {
       const opts = {body: bodyPreview || 'Tap to return to Philadelphia Studio.', tag: 'ph-reply-' + Date.now(), renotify: true, icon: 'https://i.postimg.cc/XqL63yM9/IMG-20250824-133336-309.jpg'};
-      try {
-        const n = new Notification(titleMsg, opts);
-        n.onclick = () => { window.focus(); scrollBot(true); n.close(); };
-      } catch(e) {
-        navigator.serviceWorker?.ready.then(reg => reg.showNotification(titleMsg, opts)).catch(() => {});
-      }
+      try { const n = new Notification(titleMsg, opts); n.onclick = () => { window.focus(); scrollBot(true); n.close(); }; }
+      catch(e) { navigator.serviceWorker?.ready.then(reg => reg.showNotification(titleMsg, opts)).catch(() => {}); }
     }
     if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
   }
@@ -2297,7 +2505,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { cl
 addEventListener('focus', () => { clearInterval(titleTimer); document.title = baseTitle; });
 document.addEventListener('pointerdown', unlockAudio, {once:true});
 
-/* ───────── wallet ───────── */
+/* ───────── Wallet ───────── */
 function flashCredits(n) { if (!n) return; const f = $('credit-flash'); f.textContent = `-${n} credits`; f.classList.add('show'); setTimeout(() => f.classList.remove('show'), 2400); }
 async function updateWalletUI() { if (!auth.currentUser) return; try { const r = await call('/api/user/keys-and-balance'); if (r.ok) { const d = await r.json(); $('wallet-balance').textContent = d.balance; $('header-balance').textContent = d.balance; $('user-ref-code').textContent = auth.currentUser.uid; } } catch(e) {} }
 $('claim-daily-btn').onclick = async () => { const st = $('wallet-status'); st.textContent = 'Claiming…'; try { const r = await call('/api/user/claim-daily', {method:'POST'}), d = await r.json(); st.textContent = d.message || d.detail; st.style.color = r.ok ? 'var(--green)' : 'var(--danger)'; if (r.ok) updateWalletUI(); } catch(e) { st.textContent = 'Connection error'; } setTimeout(() => st.textContent = '', 4000); };
@@ -2309,12 +2517,19 @@ $('fund-wallet-btn').onclick = async () => {
 async function checkPayReturn() {
   const p = new URLSearchParams(location.search), ref = p.get('reference') || p.get('trxref'); if (!ref) return; history.replaceState({}, document.title, location.pathname);
   const st = $('wallet-status'); st.textContent = 'Verifying payment…';
-  for (let i = 0; i < 15; i++) { try { const d = await (await call('/api/payments/verify?transaction_ref=' + encodeURIComponent(ref))).json(); if (d.status === 'success' || d.status === 'already_credited') { st.textContent = `Payment confirmed! +${d.credits_added} credits`; updateWalletUI(); setTimeout(() => st.textContent = '', 5000); return; } if (d.status === 'failed') { st.textContent = 'Payment failed.'; return; } } catch(e) {} await sleep(4000); }
+  for (let i = 0; i < 15; i++) {
+    try {
+      const d = await (await call('/api/payments/verify?transaction_ref=' + encodeURIComponent(ref))).json();
+      if (d.status === 'success' || d.status === 'already_credited') { st.textContent = `Payment confirmed! +${d.credits_added} credits`; updateWalletUI(); setTimeout(() => st.textContent = '', 5000); return; }
+      if (d.status === 'failed') { st.textContent = 'Payment failed.'; return; }
+    } catch(e) {}
+    await sleep(4000);
+  }
   st.textContent = 'Verification timed out. Check your balance shortly.';
 }
 $('redeem-btn').onclick = async () => { const code = $('referral-input').value.trim(), st = $('ref-status'); if (!code) return; st.textContent = 'Verifying…'; try { const r = await call('/api/user/redeem-referral', {method:'POST', json:{referrer_code:code}}), d = await r.json(); st.textContent = d.message || d.detail; if (r.ok) updateWalletUI(); } catch(e) { st.textContent = 'Connection error'; } };
 
-/* ───────── chats (Firestore) + Cross-Chat Sync ───────── */
+/* ───────── Chats (Firestore) ───────── */
 async function saveMsg(role, text, extra = {}) {
   if (!chatId || !user) return null;
   try { const r = await addDoc(collection(db,'users',user.uid,'chats',chatId,'messages'), {role, text, persona: pName(), ...JSON.parse(JSON.stringify(extra)), createdAt: serverTimestamp()}); return r.id; } catch(e) { console.warn('save failed', e); return null; }
@@ -2358,7 +2573,7 @@ function subscribe() {
   });
 }
 
-/* ───────── gallery (Merges IndexedDB + Firestore) ───────── */
+/* ───────── Gallery ───────── */
 let galItems = [], galFilter = 'all', galUnsub = null;
 function startGallery(uid) {
   galUnsub?.();
@@ -2395,27 +2610,99 @@ async function renderGallery() {
 $('gallery-tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; galFilter = b.dataset.f; $('gallery-tabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderGallery(); };
 $('gallery-refresh').onclick = renderGallery;
 
-/* ───────── personality panel ───────── */
+/* ───────── Admin Design Template Library (Drag & Drop Flyer Reference Memory) ───────── */
+async function loadTemplates() {
+  const grid = $('tpl-grid'), emp = $('tpl-empty'), st = $('tpl-status');
+  grid.innerHTML = ''; emp.hidden = true; st.textContent = 'Loading templates…';
+  try {
+    const r = await call('/api/agent/templates');
+    if (!r.ok) { st.textContent = 'Could not load templates.'; return; }
+    const d = await r.json();
+    const list = d.templates || [];
+    st.textContent = list.length ? `${list.length} reference template${list.length>1?'s':''} ready` : '';
+    emp.hidden = !!list.length;
+    list.forEach(t => {
+      const card = el('div', 'g-item tpl-card');
+      const imgUrl = t.image_url ? (t.image_url.startsWith('http') ? t.image_url : API + t.image_url) : '';
+      card.innerHTML = `<img src="${attr(imgUrl)}" alt="${attr(t.title || '')}" loading="lazy">
+        <span class="g-badge">${esc((t.category || 'poster').replace(/_/g,' '))}</span>
+        <button class="g-del" title="Delete template"><i class="fa-solid fa-trash"></i></button>
+        <div class="g-meta"><b>${esc(t.title || 'Template')}</b>${t.needs_user_photo ? ' · 📷 photo slot' : ''}</div>`;
+      card.querySelector('.g-del').onclick = async e => {
+        e.stopPropagation();
+        if (!confirm(`Delete template "${t.title}"?`)) return;
+        const dr = await call(`/api/agent/templates/${t.id}`, {method:'DELETE'});
+        if (dr.ok) { toast('Template deleted.'); loadTemplates(); }
+        else toast('Delete failed.', 'e');
+      };
+      card.onclick = e => {
+        if (e.target.closest('.g-del')) return;
+        $('lb-media').innerHTML = `<img src="${attr(imgUrl)}" alt="">`;
+        $('lb-cap').textContent = `${t.title || ''} — ${t.layout_notes || ''} [${(t.tags||[]).join(', ')}]`;
+        $('lb-edit').hidden = $('lb-remix').hidden = true; lbArt = null;
+        $('lightbox').classList.add('show');
+      };
+      grid.appendChild(card);
+    });
+  } catch(e) { st.textContent = 'Error loading templates.'; }
+}
+async function uploadTemplateFiles(files) {
+  const arr = [...files].slice(0, 10);
+  if (!arr.length) return;
+  const st = $('tpl-status');
+  const cat = $('tpl-category-hint').value.trim();
+  const tags = $('tpl-tags-hint').value.trim();
+  let ok = 0;
+  for (let i = 0; i < arr.length; i++) {
+    st.textContent = `Analyzing & saving ${i + 1}/${arr.length}: ${arr[i].name}…`;
+    st.style.color = 'var(--accent)';
+    try {
+      const fd = new FormData();
+      fd.append('file', arr[i], arr[i].name);
+      if (cat) fd.append('category', cat);
+      if (tags) fd.append('tags', tags);
+      const r = await call('/api/agent/templates/upload', {method:'POST', body:fd});
+      if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.detail || 'Upload failed'); }
+      ok++;
+    } catch(e) { toast(`${arr[i].name}: ${e.message}`, 'e'); }
+  }
+  st.style.color = 'var(--green)';
+  st.textContent = `✓ Uploaded ${ok}/${arr.length} template(s)!`;
+  $('tpl-file-input').value = '';
+  loadTemplates();
+}
+$('tpl-refresh').onclick = loadTemplates;
+$('tpl-file-input').onchange = e => uploadTemplateFiles(e.target.files);
+const tplDrop = $('tpl-drop');
+tplDrop.ondragover = e => { e.preventDefault(); tplDrop.classList.add('drag'); };
+tplDrop.ondragleave = () => tplDrop.classList.remove('drag');
+tplDrop.ondrop = e => { e.preventDefault(); tplDrop.classList.remove('drag'); uploadTemplateFiles(e.dataTransfer.files); };
+
+/* ───────── personality panel (with live AI model badge!) ───────── */
 function paintPersona() {
-  $('persona-list').innerHTML = Object.entries(PERSONAS).map(([k,p]) => `<div class="persona-card${k===activePersona?' active-persona':''}" data-persona="${k}"><div class="persona-icon" style="background:${p.color}20;color:${p.color}"><i class="fa-solid ${p.icon}"></i></div><div class="persona-info"><h4>${esc(k==='custom'?p.label:p.name)}</h4><p>${esc(p.desc)}</p></div><i class="fa-solid fa-check-circle persona-check"></i></div>`).join('');
+  $('persona-list').innerHTML = Object.entries(PERSONAS).map(([k,p]) => {
+    const pk = PERSONA_KEY_MAP[k] || 'philadelphia';
+    const mdl = LIVE_PERSONA_MODELS[pk] || p.model || 'gemini-3.8-flash';
+    return `<div class="persona-card${k===activePersona?' active-persona':''}" data-persona="${k}"><div class="persona-icon" style="background:${p.color}20;color:${p.color}"><i class="fa-solid ${p.icon}"></i></div><div class="persona-info"><h4>${esc(k==='custom'?p.label:p.name)} <span class="p-mdl">${esc(mdl)}</span></h4><p>${esc(p.desc)}</p></div><i class="fa-solid fa-check-circle persona-check"></i></div>`;
+  }).join('');
   $('custom-persona-fields').style.display = activePersona === 'custom' ? 'block' : 'none';
 }
 $('persona-list').onclick = e => { const c = e.target.closest('.persona-card'); if (!c) return; activePersona = c.dataset.persona; paintPersona(); };
 try { const cf = LSj('ph_custom', {}); customFields.forEach(k => { if (cf[k]) $('custom-' + k).value = cf[k]; }); } catch(e) {}
 $('inject-persona-btn').onclick = () => {
-  LS('ph_persona', activePersona); if (activePersona === 'custom') LS('ph_custom', JSON.stringify(Object.fromEntries(customFields.map(k => [k, $('custom-' + k).value]))));
-  updateDisclaimer(); triggerHaptic(true); $('persona-status').textContent = `✓ ${pName()} is active`; setTimeout(() => { closePanel('persona'); $('persona-status').textContent = ''; }, 1100);
+  LS('ph_persona', activePersona);
+  if (activePersona === 'custom') LS('ph_custom', JSON.stringify(Object.fromEntries(customFields.map(k => [k, $('custom-' + k).value]))));
+  updateDisclaimer(); triggerHaptic(true);
+  $('persona-status').textContent = `✓ ${pName()} (${activeModelLabel()}) is active`;
+  setTimeout(() => { closePanel('persona'); $('persona-status').textContent = ''; }, 1100);
 };
-paintPersona(); updateDisclaimer();
+paintPersona(); updateDisclaimer(); fetchPersonaModels();
 
-/* ───────── settings (3 Voice Engines + Haptics + Cross-Chat Memory) ───────── */
+/* ───────── settings ───────── */
 setAccent(LS('ph_accent') || 'gold');
 $('accent-swatches').onclick = e => { const b = e.target.closest('button'); if (b) setAccent(b.dataset.a); };
 $('haptic-toggle').checked = hapticOn();
-$('haptic-toggle').onchange = e => {
-  LS(HK, e.target.checked ? '1' : '0');
-  if (e.target.checked) triggerHaptic(true);
-};
+$('haptic-toggle').onchange = e => { LS(HK, e.target.checked ? '1' : '0'); if (e.target.checked) triggerHaptic(true); };
 function syncVoiceEngineUI(eng) {
   LS('ph_reader_engine', eng);
   $('wrap-reader-voice').hidden = (eng !== 'v2');
@@ -2428,7 +2715,8 @@ makeDD($('dd-reader-pro'), {items:PRO_CHARACTER_VOICES.map(v => ({v:v[0], label:
 makeDD($('dd-reader-style'), {items:VOICE_STYLES.map(s => ({v:s[0], label:s[1], sub:s[0]==='podcast'?'Philadelphia default':'', icon:'fa-sliders'})), value:LS('ph_voice_style') || 'podcast', icon:'fa-sliders', onChange:v => LS('ph_voice_style', v)});
 syncVoiceEngineUI(LS('ph_reader_engine') || 'v2');
 
-$('reader-premium-toggle').checked = LS('ph_reader_premium') !== '0'; $('reader-premium-toggle').onchange = e => LS('ph_reader_premium', e.target.checked ? '1' : '0');
+$('reader-premium-toggle').checked = LS('ph_reader_premium') !== '0';
+$('reader-premium-toggle').onchange = e => LS('ph_reader_premium', e.target.checked ? '1' : '0');
 const CALL_VOICES = [['Kore','Philadelphia (default)'],['Zephyr','Breeze'],['Puck','Nova'],['Fenrir','Titan'],['Achernar','Luna']];
 const callItems = CALL_VOICES.map(v => ({v:v[0], label:v[1], icon:'fa-phone'}));
 let ddCallA, ddCallB;
@@ -2436,17 +2724,9 @@ const syncCall = v => { LS('ph_call_voice', v); ddCallA.set(v); ddCallB.set(v); 
 ddCallA = makeDD($('dd-call-voice'), {items:callItems, value:LS('ph_call_voice') || 'Kore', icon:'fa-phone', onChange:syncCall});
 ddCallB = makeDD($('dd-call-live'), {items:callItems, value:LS('ph_call_voice') || 'Kore', icon:'fa-phone', up:true, onChange:syncCall});
 $('cross-chat-memory-toggle').checked = crossMem();
-$('cross-chat-memory-toggle').onchange = e => {
-  LS(CCM, e.target.checked ? '1' : '0');
-  if (e.target.checked && user) syncCrossChatTranscripts(user.uid);
-  toast(e.target.checked ? 'Cogent cross-chat memory enabled.' : 'Cross-chat memory off.');
-};
+$('cross-chat-memory-toggle').onchange = e => { LS(CCM, e.target.checked ? '1' : '0'); if (e.target.checked && user) syncCrossChatTranscripts(user.uid); toast(e.target.checked ? 'Cogent cross-chat memory enabled.' : 'Cross-chat memory off.'); };
 $('task-notify-toggle').checked = LS(NK) !== '0';
-$('task-notify-toggle').onchange = e => {
-  LS(NK, e.target.checked ? '1' : '0');
-  if (e.target.checked) { LS('ph_notif_later', null); askNotifyPerm(); }
-  bannerUpdate();
-};
+$('task-notify-toggle').onchange = e => { LS(NK, e.target.checked ? '1' : '0'); if (e.target.checked) { LS('ph_notif_later', null); askNotifyPerm(); } bannerUpdate(); };
 $('test-notify-btn').onclick = async () => {
   if ('Notification' in window && Notification.permission !== 'granted') {
     const perm = await Notification.requestPermission();
@@ -2461,22 +2741,26 @@ $('export-chat-btn').onclick = () => {
   const a = el('a'); a.href = URL.createObjectURL(new Blob([md_], {type:'text/markdown'})); a.download = 'philadelphia-chat.md'; a.click();
 };
 
-/* ───────── creator tools (manual) — Includes All 3 Voice/Narration Models & Pro V2 2K/4K ───────── */
+/* ───────── creator tools (manual) ───────── */
 const cap1 = s => s[0].toUpperCase() + s.slice(1);
 const STYLE_ITEMS = ['v6','v8','v7','pro','ultra','max','photoreal2','photoreal','realistic','portrait','movie','illustration','anime','anime_core','animereal','radiant','animecinematic','apex','toonish','pastel','nyx','noir','analog','pixel','rewave'].map(v => [v, v.replace('_',' ')]);
 const ASPECT_ITEMS = ['1:1','16:9','4:3','3:2','2:3','3:4','9:16','21:9'].map(v => [v, v]);
 const MODEL_ITEMS = [['pro','Philadelphia Pro','Best quality, 768P or 2K (w/ audio)'],['fast','Philadelphia Fast','Cheaper, 480P or 768P']];
 const RES_ITEMS = [['768P','768P'],['2K','2K (Pro only)'],['480P','480P (Fast only)']];
 const RATIO_ITEMS = [['16:9','Widescreen 16:9'],['9:16','Vertical 9:16'],['1:1','Square 1:1'],['4:3','4:3'],['21:9','Ultrawide 21:9']];
-const SIZE_ITEMS = [['Instagram post 1080x1350','Instagram post'],['story 1080x1920','Story / reel'],['A4 flyer 1240x1754 at scale 2','A4 flyer (print)'],['YouTube thumbnail 1280x720','YouTube thumbnail'],['square 1080x1080','Square'],['web banner 1500x500','Web banner']];
 const TOOLS = [
-  {g:'Images & art', icon:'fa-palette', items:[
+  {g:'Images & flyers', icon:'fa-palette', items:[
+    {id:'tpl_flyer', icon:'fa-layer-group', name:'Flyer / Poster (Template AI)', price:'~20-30 cr', fields:[
+      {n:'prompt',t:'textarea',l:'Event, brand, or poster details',ph:'Grand opening flyer for Velvet Bakery in Lekki, Sat 10AM, free tasting, +234 800...'},
+      {n:'file',t:'file',l:'Your photo or logo (optional)',acc:'image/*'},
+      {n:'ratio',t:'dd',l:'Shape',o:ASPECT_ITEMS,v:'3:4'},
+      {n:'res',t:'dd',l:'Quality',o:[['2K','2K High-Def (~20 cr)'],['4K','4K Print Ultra (~30 cr)']],v:'2K'}
+    ], build:f => `First call search_design_templates to find our best matching reference template, then call create_from_template (ratio ${f.ratio}, resolution ${f.res}) to craft an extraordinary print-grade flyer/poster${f.file?' featuring my attached photo/logo':''}. Details:\n${f.prompt}`},
     {id:'image', icon:'fa-image', name:'Create image', price:'~10-25 cr', fields:[{n:'prompt',t:'textarea',l:'What should it show?',ph:'A lion on a Lagos rooftop at sunset, cinematic…'},{n:'engine',t:'dd',l:'Engine',o:[['v2','Philadelphia Pro V2 (2K / 4K)','~15-25 credits'],['v1','Philadelphia V1 (Styled)','~10 credits']],v:'v2'},{n:'area',t:'dd',l:'Resolution (Pro V2)',o:[['2K','2K High-Def (~15 cr)'],['4K','4K Ultra-HD (~25 cr)'],['1K','1K Standard (~15 cr)']],v:'2K'},{n:'ratio',t:'dd',l:'Shape (Pro V2)',o:ASPECT_ITEMS,v:'1:1'},{n:'style',t:'dd',l:'Style (V1)',o:STYLE_ITEMS,v:'v6'}],
       build:f => `Create ONE image with generate_image. Engine ${f.engine}, ${f.engine==='v1'?'style '+f.style:`aspect_ratio ${f.ratio}, area ${f.area}`}. Idea: ${f.prompt}`},
     {id:'edit', icon:'fa-wand-magic-sparkles', name:'Edit photo (Pro V2)', price:'~15 cr', fields:[{n:'file',t:'file',l:'Photo',acc:'image/*',req:1},{n:'instruction',t:'textarea',l:'What should change?',ph:'Put me in a sharp navy suit in a luxury office, keeping my face unchanged'}], build:f => `Edit the attached photo with edit_image: ${f.instruction}.`},
     {id:'bg', icon:'fa-scissors', name:'Remove background', price:'~2 cr', fields:[{n:'file',t:'file',l:'Image',acc:'image/*',req:1}], build:() => 'Remove the background from the attached image.'},
     {id:'comic', icon:'fa-book-open', name:'Create comic (One-Shot)', price:'~15/panel', fields:[{n:'prompt',t:'textarea',l:'Story & dialogue',ph:'A Nigerian cyber-knight discovering a glowing gold artifact in a dark cave…'},{n:'panels',t:'number',l:'Panels (1-6)',v:2,min:1,max:6}], build:f => `Create a ${f.panels}-panel comic in one go using create_comic (with caption bars, speech bubbles, SFX, and full comic page) for:\n${f.prompt}`},
-    {id:'design', icon:'fa-palette', name:'Design flyer or poster', price:'~3-18 cr', fields:[{n:'prompt',t:'textarea',l:'Describe the design',ph:'Bold flyer for a rooftop music night or luxury cake brand'},{n:'size',t:'dd',l:'Canvas',o:SIZE_ITEMS,v:SIZE_ITEMS[0][0]}], build:f => `Design this: ${f.prompt}. Canvas: ${f.size}. Follow your Pentagram Design Director rules and deliver in one go.`},
     {id:'text', icon:'fa-font', name:'Add text to image', price:'free', fields:[{n:'file',t:'file',l:'Image',acc:'image/*',req:1},{n:'text',t:'text',l:'Text'},{n:'where',t:'dd',l:'Placement',o:[['bottom','Bottom'],['center','Center'],['top','Top']],v:'bottom'}], build:f => `Add this text to the attached image at the ${f.where}: "${f.text}"`},
     {id:'qr', icon:'fa-qrcode', name:'QR code', price:'~1 cr', fields:[{n:'content',t:'text',l:'Link or text'}], build:f => `Make a QR code for: ${f.content}`}]},
   {g:'Video', icon:'fa-film', items:[
@@ -2500,7 +2784,8 @@ const TOOLS = [
     {id:'voice_pro', icon:'fa-user-tie', name:'Philadelphia Pro Character Voice', price:'~25 cr', fields:[{n:'text',t:'textarea',l:'Text to speak'},{n:'voice',t:'dd',l:'Pro Character Voice',o:PRO_CHARACTER_VOICES,v:'elder'}], directVoice:'pro'},
     {id:'narrate_pod', icon:'fa-file-audio', name:'Podcast Document Narration', price:'~15 cr', fields:[{n:'file',t:'file',l:'PDF, Word or text document',acc:'.pdf,.docx,.txt,.md,.pptx',req:1},{n:'style',t:'dd',l:'Podcast style',o:VOICE_STYLES.map(s => [s[0], s[1], s[2]]),v:'podcast'}], directVoice:'narrate_doc'},
     {id:'sfx', icon:'fa-bolt', name:'Sound effect', price:'~2 cr', fields:[{n:'kind',t:'dd',l:'Effect',o:['whoosh','riser','impact','beep','ding','click','rain','wind','static','heartbeat','hum','laser'].map(v => [v, cap1(v)]),v:'whoosh'},{n:'dur',t:'number',l:'Seconds',v:2,min:1,max:30}], build:f => `Make a ${f.kind} sound effect, ${f.dur} seconds.`}]},
-  {g:'Documents & web', icon:'fa-file-lines', items:[
+  {g:'Search, docs & web', icon:'fa-file-lines', items:[
+    {id:'web_search', icon:'fa-magnifying-glass', name:'Live Google Search', price:'~4 cr', fields:[{n:'q',t:'text',l:'What do you want to search?'}], directSearch:true},
     {id:'site', icon:'fa-globe', name:'Create website', price:'~6-50 cr', fields:[{n:'prompt',t:'textarea',l:'Describe the website',ph:'One-page site for a bakery in Yaba, orders by WhatsApp'}], build:f => `Build and host a website: ${f.prompt}`},
     {id:'editsite', icon:'fa-pen-ruler', name:'Edit a website', price:'~2-5 cr', fields:[{n:'prompt',t:'textarea',l:'What to change?',ph:'Change the header colour to gold and add pricing'}], build:f => `List my websites and apply this edit to the latest one: ${f.prompt}`},
     {id:'research', icon:'fa-flask-vial', name:'Research report', price:'~20 cr', fields:[{n:'prompt',t:'text',l:'Topic'}], build:f => `Compile a structured PDF research report on: ${f.prompt}`},
@@ -2529,7 +2814,6 @@ function openTool(id) {
   closePanel('tools'); openPanel('toolform');
 }
 
-/* Direct Voice & Podcast Narration Runner (Hits /voicegen, /api/tools/text-to-speech-v2, /api/tools/text-to-speech, /api/tools/audio-narration) */
 async function runDirectVoice(kind, v) {
   const userLabel = kind === 'narrate_doc' ? `Podcast Narration of ${v.file?.name || 'document'} (${v.style})` : `Voice Generation (${kind === 'pro' ? 'Philadelphia Pro Character' : kind === 'podcast_v1' ? 'Philadelphia Podcast Voice' : 'Philadelphia Voice V2'}): "${(v.text||'').slice(0, 80)}"`;
   if (vp.querySelector('.hero')) vp.innerHTML = '';
@@ -2541,22 +2825,18 @@ async function runDirectVoice(kind, v) {
     if (kind === 'podcast_v1') {
       L.status('Recording with Philadelphia Podcast Voice…');
       const fd = new FormData(); fd.append('text', v.text); fd.append('style', v.style || 'podcast');
-      r = await call('/voicegen', {method:'POST', body:fd, signal:c.ac.signal});
-      cost = 10;
+      r = await call('/voicegen', {method:'POST', body:fd, signal:c.ac.signal}); cost = 10;
     } else if (kind === 'v2') {
       L.status('Recording with Philadelphia Voice V2…');
       const style = VOICE_STYLES.find(s => s[0] === v.style) || VOICE_STYLES[0];
-      r = await call('/api/tools/text-to-speech-v2', {method:'POST', json:{text:`Say in a ${style[2]}:\n${v.text}`, voice:v.voice||'kore'}, signal:c.ac.signal});
-      cost = 5;
+      r = await call('/api/tools/text-to-speech-v2', {method:'POST', json:{text:`Say in a ${style[2]}:\n${v.text}`, voice:v.voice||'kore'}, signal:c.ac.signal}); cost = 5;
     } else if (kind === 'pro') {
       L.status('Recording with Philadelphia Pro Character Voice…');
-      r = await call('/api/tools/text-to-speech', {method:'POST', json:{text:v.text, voice_id:v.voice||'elder'}, signal:c.ac.signal});
-      ext = 'mp3'; cost = 25;
+      r = await call('/api/tools/text-to-speech', {method:'POST', json:{text:v.text, voice_id:v.voice||'elder'}, signal:c.ac.signal}); ext = 'mp3'; cost = 25;
     } else if (kind === 'narrate_doc') {
       L.status('Reading document & recording Philadelphia Podcast summary…');
       const fd = new FormData(); fd.append('file', v.file, v.file.name); fd.append('style', v.style || 'podcast');
-      r = await call('/api/tools/audio-narration', {method:'POST', body:fd, signal:c.ac.signal});
-      cost = 15;
+      r = await call('/api/tools/audio-narration', {method:'POST', body:fd, signal:c.ac.signal}); cost = 15;
     }
     if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.detail || 'Voice generation failed.'); }
     const blob = await r.blob();
@@ -2571,7 +2851,6 @@ async function runDirectVoice(kind, v) {
   cur = null; setBusy(false);
 }
 
-/* Direct Video Submission & Poller */
 async function runDirectVideo(kind, v) {
   const userLabel = `Create Video: "${v.prompt}"`;
   if (vp.querySelector('.hero')) vp.innerHTML = '';
@@ -2642,10 +2921,11 @@ $('tool-form').onsubmit = async e => {
   const v = {}; t.fields.forEach(f => { v[f.n] = f.t === 'dd' ? toolDDs[f.n].value : f.t === 'file' ? toolFiles[f.n] : $('tool-form').elements[f.n]?.value?.trim(); });
   for (const f of t.fields) { if (f.t === 'file' && f.req && !v[f.n]) return toast('Add the file first.','e'); if (['textarea','text'].includes(f.t) && !v[f.n]) return toast('Fill in: ' + f.l,'e'); }
   closePanel('toolform');
+  if (t.directSearch) return runQuickSearch(v.q);
   if (t.directVideo) return runDirectVideo(t.directVideo, v);
   if (t.directVoice) return runDirectVoice(t.directVoice, v);
   const filesToAttach = t.fields.filter(f => f.t === 'file').map(f => v[f.n]).filter(Boolean);
-  setMode('create');
+  setMode('smart');
   if (filesToAttach.length) await addFiles(filesToAttach);
   send(t.build(v), {force:true});
 };
@@ -2653,11 +2933,23 @@ $('tool-form').onsubmit = async e => {
 /* ───────── command palette ───────── */
 let palSel = 0, palCmds = [];
 function paletteCmds() {
-  return [['New conversation','fa-plus',() => $('new-chat-btn').click()],['Interactive Quiz (A/B/C/D)','fa-list-check',() => { setMode('chat'); send('Write a short reading passage and test me with 3 interactive A/B/C/D objective questions.'); }],['Switch to Create mode','fa-wand-magic-sparkles',() => setMode('create')],['Switch to Chat mode','fa-comment-dots',() => setMode('chat')],
-    ['Open gallery','fa-images',() => openPanel('gallery')],['Open settings','fa-sliders',() => openPanel('settings')],['Change personality','fa-user-astronaut',() => openPanel('persona')],
-    ['Code studio','fa-code',() => csOpen('', 'html')],['Voice studio','fa-waveform-lines',openVoice],['Sharpen my prompt','fa-wand-sparkles',sharpenPrompt],
-    ['Export this chat','fa-file-export',() => $('export-chat-btn').click()],['Guided tour','fa-signs-post',startTour],
-    ...TOOLS.flatMap(g => g.items.filter(t => !t.action).map(t => ['Tool: ' + t.name, t.icon, () => openTool(t.id)]))];
+  return [
+    ['New conversation','fa-plus',() => $('new-chat-btn').click()],
+    ['Speak live (Dictation)','fa-microphone',startDictation],
+    ['Live Google Search','fa-magnifying-glass',() => { const q = prompt('Search Google for:'); if (q) runQuickSearch(q); }],
+    ['Interactive Quiz (A/B/C/D)','fa-list-check',() => { setMode('smart'); send('Write a short reading passage and test me with 3 interactive A/B/C/D objective questions.'); }],
+    ['Smart mode (Chat + Create + Search)','fa-wand-magic-sparkles',() => setMode('smart')],
+    ['Fast mode (Pure text stream)','fa-bolt',() => setMode('fast')],
+    ['Open gallery','fa-images',() => openPanel('gallery')],
+    ['Open settings','fa-sliders',() => openPanel('settings')],
+    ['Change personality & model','fa-user-astronaut',() => openPanel('persona')],
+    ['Code studio','fa-code',() => csOpen('', 'html')],
+    ['Voice studio','fa-waveform-lines',openVoice],
+    ['Sharpen my prompt','fa-wand-sparkles',sharpenPrompt],
+    ['Export this chat','fa-file-export',() => $('export-chat-btn').click()],
+    ['Guided tour','fa-signs-post',startTour],
+    ...TOOLS.flatMap(g => g.items.filter(t => !t.action).map(t => ['Tool: ' + t.name, t.icon, () => openTool(t.id)]))
+  ];
 }
 function palRender() { const q = $('pal-input').value.toLowerCase(); palCmds = paletteCmds().filter(c => c[0].toLowerCase().includes(q)); palSel = Math.min(palSel, Math.max(0, palCmds.length - 1)); $('pal-list').innerHTML = palCmds.map((c,i) => `<button class="dd-item${i===palSel?' kb':''}" data-i="${i}"><i class="fa-solid ${c[1]}"></i><span>${esc(c[0])}</span></button>`).join('') || '<div class="g-empty">No match</div>'; }
 function palRun(i) { const c = palCmds[i]; if (!c) return; $('palette').classList.remove('show'); setTimeout(c[2], 60); }
@@ -2667,7 +2959,7 @@ $('pal-input').onkeydown = e => { if (e.key === 'ArrowDown') { palSel = Math.min
 $('pal-list').onclick = e => { const b = e.target.closest('[data-i]'); if (b) palRun(+b.dataset.i); };
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); } });
 
-/* ───────── code studio (GitHub-style editor, run, console, check, instant Studio Link publish) ───────── */
+/* ───────── code studio ───────── */
 const CS_LANGS = [['html','HTML'],['css','CSS'],['javascript','JavaScript'],['python','Python'],['jsx','React (JSX)'],['svg','SVG'],['markdown','Markdown'],['json','JSON'],['text','Plain text']];
 const LANG_ALIAS = {htm:'html', js:'javascript', py:'python', react:'jsx', tsx:'jsx', md:'markdown', code:'text'};
 const HL_MAP = {html:'xml', svg:'xml', css:'css', javascript:'javascript', jsx:'javascript', json:'javascript', python:'python'};
@@ -2746,7 +3038,8 @@ $('cs-save').onclick = () => saveCode(CS.lang, ta.value);
 $('cs-close').onclick = () => { $('code-studio').classList.remove('show'); $('cs-frame').srcdoc = ''; };
 $('cs-fix').onclick = () => {
   csCheck(true); const errs = CS.problems.map(p => `- Line ${p.line}: ${p.msg}`).join('\n') || '- (no errors were detected, but it may not behave as intended)';
-  $('cs-close').click(); setMode('chat'); send(`Please fix this ${CS.lang} code. Problems found:\n${errs}\n\nReturn the full corrected code once, in one code block.\n\n\`\`\`${CS.lang}\n${ta.value}\n\`\`\``, {force:true});
+  $('cs-close').click(); setMode('smart');
+  send(`Please fix this ${CS.lang} code. Problems found:\n${errs}\n\nReturn the full corrected code once, in one code block.\n\n\`\`\`${CS.lang}\n${ta.value}\n\`\`\``, {force:true});
 };
 $('cs-publish').onclick = async () => {
   if (CS.lang === 'python') return toast('Python cannot be published as a web page. Choose HTML, JS, React or SVG.','e');
@@ -2767,7 +3060,7 @@ $('cs-publish').onclick = async () => {
 };
 
 /* ───────── voice studio ───────── */
-const VS = {buf:null, ctx:null, rec:null, stream:null, wav:null, timer:0};
+const VS = {buf:null, ctx:null, rec:null, stream:null, wav:null};
 function openVoice() { $('voice-modal').classList.add('show'); drawWave(); }
 function encWav(ab) {
   const ch = ab.getChannelData(0), n = ch.length, buf = new ArrayBuffer(44 + n*2), v = new DataView(buf), w = (o, s) => [...s].forEach((c,i) => v.setUint8(o+i, c.charCodeAt(0)));
@@ -2800,15 +3093,15 @@ $('vs-rec').onclick = async () => {
 $('vs-play').onclick = () => $('vs-audio').play(); $('vs-dl').onclick = () => { if (!VS.wav) return; const a = el('a'); a.href = URL.createObjectURL(VS.wav); a.download = 'voice-recording.wav'; a.click(); };
 $('vs-use').onclick = () => { if (!VS.wav) return toast('Record something first.'); addFiles([new File([VS.wav], 'voice-recording.wav', {type:'audio/wav'})]); $('voice-modal').classList.remove('show'); toast('Attached. Tell me what to do with it.'); };
 
-/* ───────── guided tour (Includes Left 3-Bars Menu Icon Step for Daily 20 Credits & Wallet!) ───────── */
+/* ───────── guided tour ───────── */
 const TOUR = [
   {sel:null, t:'Welcome to Philadelphia Studio', b:'A quick look around. Skip any time and I will not show this again.'},
-  {sel:'[data-tour="menu"]', t:'Claim Daily Credits (20) & Wallet', b:'Click this 3-bars menu icon on the top left to claim your 20 free daily credits, fund your wallet, or switch between conversations.'},
-  {sel:'[data-tour="composer"]', t:'Say it, paste long text, or attach files', b:'Paste long texts without truncation, attach videos/PDFs/images in 0ms, or drop YouTube links for me to analyze.'},
-  {sel:'[data-tour="mode"]', t:'Chat or Create inside keyboard', b:'Chat is for fast conversation, file/video analysis & A/B/C/D quizzes. Create lets me build images, comics, video, documents & websites.'},
-  {sel:'[data-tour="tools"]', t:'Every tool, by hand', b:'Open the tools menu to run any generator or any of our 3 Voice Engines with transparent credit pricing.'},
+  {sel:'[data-tour="menu"]', t:'Claim Daily Credits (20) & Wallet', b:'Tap this menu icon to claim your 20 free daily credits, fund your wallet, or switch between conversations.'},
+  {sel:'[data-tour="composer"]', t:'Just talk or attach anything', b:'Paste long text, drop PDFs/TXT/images/video, or tap the mic to speak live directly into the keyboard.'},
+  {sel:'[data-tour="mode"]', t:'Smart mode does it all', b:'Smart chats, searches, reads files, designs flyers from templates, and builds videos or websites automatically. Switch to Fast only for instant text.'},
+  {sel:'[data-tour="tools"]', t:'Every tool, by hand', b:'Open the tools menu to run any generator or any of our 3 Voice Engines with clear credit pricing.'},
   {sel:'[data-tour="gallery"]', t:'Your gallery', b:'Everything you create is saved here automatically.'},
-  {sel:'[data-tour="persona"]', t:'10 Personalities', b:'Switch between Philadelphia, Professor Dope, Zuri, Kodi, Sage, Reel, Tobi, Coach Nia, Kemi, or your own Custom character.'},
+  {sel:'[data-tour="persona"]', t:'10 Personalities, Dedicated Models', b:'Each personality runs its own specialized AI model automatically (Gemini 3.8, Gemini 4 Argon/Carbon, Claude Sonnet 5.5, Haiku 5.5).'},
   {sel:'[data-tour="call"]', t:'Talk to me live', b:'Start a live voice call whenever you want to speak hands-free.'}
 ];
 let tourI = 0;
@@ -2880,6 +3173,7 @@ $('profile-form').onsubmit = async e => {
   try { await updateProfile(user, {displayName:$('edit-name').value, photoURL:$('edit-photo').value}); await auth.currentUser.reload(); st.textContent = '✓ Updated'; $('pp-img').src = auth.currentUser.photoURL || $('pp-img').src; $('brand-sub').textContent = 'WORKSPACE: ' + (auth.currentUser.displayName||'').toUpperCase(); setTimeout(() => { closePanel('workspace'); st.textContent = ''; }, 1100); }
   catch(err) { st.textContent = err.message; }
 };
+
 let authChecked = false;
 onAuthStateChanged(auth, async u => {
   if (!u && !authChecked) {
@@ -2888,17 +3182,33 @@ onAuthStateChanged(auth, async u => {
     u = auth.currentUser;
   }
   if (!u) { location.href = 'signup-login.html'; return; }
-  user = u; const name = u.displayName || (u.email || '').split('@')[0];
-  $('pp-img').src = u.photoURL || $('pp-img').src; $('pp-name').textContent = name; $('pp-email').textContent = u.email || ''; $('edit-name').value = name; $('edit-photo').value = u.photoURL || ''; $('brand-sub').textContent = 'WORKSPACE: ' + name.toUpperCase();
+  user = u;
+  const emailLow = (u.email || '').toLowerCase();
+  const name = u.displayName || emailLow.split('@')[0];
+  $('pp-img').src = u.photoURL || $('pp-img').src;
+  $('pp-name').textContent = name;
+  $('pp-email').textContent = u.email || '';
+  $('edit-name').value = name;
+  $('edit-photo').value = u.photoURL || '';
+  $('brand-sub').textContent = 'WORKSPACE: ' + name.toUpperCase();
+  // Show Admin Template Library button only to authorized admins
+  $('open-templates').hidden = !ADMIN_EMAILS.has(emailLow);
+
   if ('Notification' in window && Notification.permission === 'default' && LS(NK) !== '0') {
     LS('ph_notif_later', null);
     document.addEventListener('pointerdown', () => askNotifyPerm(), {once: true});
   }
-  loadChats(u.uid); startGallery(u.uid); updateWalletUI(); bannerUpdate(); setTimeout(checkPayReturn, 1500); if (LS('ph_tour_done') !== '1') setTimeout(startTour, 1200);
+  fetchPersonaModels();
+  loadChats(u.uid);
+  startGallery(u.uid);
+  updateWalletUI();
+  bannerUpdate();
+  setTimeout(checkPayReturn, 1500);
+  if (LS('ph_tour_done') !== '1') setTimeout(startTour, 1200);
   setTimeout(checkAdminInbox, 1500);
 });
 
-/* ───────── Admin Custom HTML Pop-Up, Live Code Injection & Claimable Credit Drop Receiver ───────── */
+/* ───────── Admin Custom HTML Pop-Up & Claimable Credit Drop Receiver ───────── */
 async function checkAdminInbox() {
   if (!auth.currentUser) return;
   try {
@@ -2938,7 +3248,6 @@ async function checkAdminInbox() {
 }
 setInterval(() => { if (!document.hidden) checkAdminInbox(); }, 30000);
 window.addEventListener('focus', checkAdminInbox);
-  
 </script>
 
 <!-- Google tag (gtag.js) -->
@@ -2950,4 +3259,4 @@ window.addEventListener('focus', checkAdminInbox);
   gtag('config', 'G-J1YTKP10ZX');
 </script>
 </body>
-</html>
+</html> 
