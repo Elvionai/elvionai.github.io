@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#070707">
+<title>Elvion AI × ToAPIs Benchmark Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --bg:#070707;--surface:#0d0d0d;--panel:#111;--raise:#181818;
+  --bdr:rgba(255,255,255,.09);--bdr-g:rgba(201,169,110,.35);
+  --gold:#c9a96e;--gold2:#e8d5b0;--green:#5fb87a;--red:#e05a5a;--blue:#6aa8ff;
+  --t1:#efefef;--t2:#8f8f8f;--t3:#555;
+  --ft:'Playfair Display',serif;--fb:'DM Sans',sans-serif;--fc:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--t1);font-family:var(--fb);min-height:100vh;line-height:1.55}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+
+/* AUTH GATE */
+#auth-gate{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at 50% 20%,#1b1710,#060606 75%);display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-box{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--bdr-g);border-radius:22px;padding:32px 24px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.9)}
+.gate-logo{width:68px;height:68px;border-radius:18px;border:1.5px solid var(--gold);margin:0 auto 14px;overflow:hidden}
+.gate-logo img{width:100%;height:100%;object-fit:cover}
+.gate-box h1{font-family:var(--ft);color:var(--gold);font-size:1.3rem;letter-spacing:2px;margin-bottom:6px}
+.gate-box p{font-size:.82rem;color:var(--t2);margin-bottom:20px}
+
+/* LAYOUT */
+#app{display:none;max-width:1020px;margin:0 auto;padding:14px 14px 60px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--panel);border:1px solid var(--bdr);border-radius:16px;margin-bottom:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:38px;height:38px;border-radius:10px;border:1px solid var(--gold);object-fit:cover}
+.brand h2{font-family:var(--ft);font-size:1rem;color:var(--gold);letter-spacing:2px;line-height:1.1}
+.brand small{display:block;font-size:.66rem;color:var(--t2)}
+.badge{padding:4px 10px;border-radius:10px;background:rgba(201,169,110,.12);border:1px solid var(--bdr-g);color:var(--gold2);font-size:.66rem;font-weight:700;letter-spacing:.8px}
+
+/* TABS */
+.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 16px;border-radius:12px;border:1px solid var(--bdr);background:var(--panel);color:var(--t2);font-size:.8rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0}
+.tab.on{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+
+/* PANES & CARDS */
+.pane{display:none}
+.pane.on{display:block}
+.card{background:var(--panel);border:1px solid var(--bdr);border-radius:18px;padding:18px;margin-bottom:16px}
+.card-title{font-family:var(--ft);font-size:.92rem;color:var(--gold2);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:680px){.grid2{grid-template-columns:1fr 1fr}}
+.grid3{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:680px){.grid3{grid-template-columns:1fr 1fr 1fr}}
+
+.lbl{display:block;font-size:.68rem;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin:10px 0 4px;font-weight:600}
+.inp{width:100%;padding:10px 12px;background:var(--surface);border:1px solid var(--bdr);border-radius:10px;font-size:.84rem;outline:none;transition:.18s}
+.inp:focus{border-color:var(--gold)}
+textarea.inp{resize:vertical;min-height:76px}
+
+.btn{padding:10px 16px;border-radius:11px;border:1px solid var(--bdr-g);background:rgba(201,169,110,.1);color:var(--gold2);font-size:.8rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.18s}
+.btn:hover{background:var(--gold);color:#000}
+.btn.prim{background:var(--gold);color:#000;border:none;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* CHAT STREAM */
+.chat-box{height:380px;overflow-y:auto;background:var(--surface);border:1px solid var(--bdr);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:.85rem;white-space:pre-wrap;word-break:break-word}
+.msg.usr{align-self:flex-end;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.msg.ai{align-self:flex-start;background:rgba(201,169,110,.08);border:1px solid var(--bdr-g)}
+.think{font-size:.74rem;color:var(--t2);font-style:italic;border-left:2px solid var(--gold);padding-left:8px;margin-bottom:8px;max-height:110px;overflow-y:auto}
+.meta{font-family:var(--fc);font-size:.66rem;color:var(--gold);margin-top:6px}
+
+/* OUTPUTS */
+.status-line{font-family:var(--fc);font-size:.74rem;color:var(--gold2);margin-top:10px;min-height:20px}
+.out-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.out-card{background:var(--surface);border:1px solid var(--bdr-g);border-radius:14px;padding:10px}
+.out-card img,.out-card video{width:100%;border-radius:10px;display:block;background:#000}
+.out-card .oc-bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:.7rem;color:var(--t2)}
+.out-card a{color:var(--green);text-decoration:none;font-weight:600}
+.result-pre{background:var(--surface);border:1px solid var(--bdr);border-radius:12px;padding:14px;font-size:.84rem;white-space:pre-wrap;word-break:break-word;max-height:360px;overflow-y:auto;margin-top:12px}
+.drop-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px dashed var(--bdr-g);border-radius:10px;background:rgba(201,169,110,.04);font-size:.78rem;color:var(--gold2);cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="auth-gate">
+  <div class="gate-box">
+    <div class="gate-logo"><img src="https://i.postimg.cc/8cNLwzjz/IMG-20251229-124110-433.png" alt="Elvion AI"></div>
+    <h1>TOAPIS TEST LAB</h1>
+    <p>Admin-only playground to benchmark Gemini Chat, Nano Banana, Seedream 5.5, GPT-Image-2.6, Video & Media Understanding on your free 1,000 credits.</p>
+    <button class="btn prim" style="width:100%;padding:13px" onclick="loginAdmin()"><i class="fa-brands fa-google"></i> Sign in with Admin Google</button>
+    <div id="auth-err" style="color:var(--red);font-size:.76rem;margin-top:12px"></div>
+  </div>
+</div>
+
+<div id="app">
+  <header class="hdr">
+    <div class="brand">
+      <img src="https://i.postimg.cc/8cNLwzjz/IMG-20251229-124110-433.png" alt="">
+      <div>
+        <h2>PHILADELPHIA × TOAPIS LAB</h2>
+        <small id="who">Admin Benchmark Console</small>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="badge"><i class="fa-solid fa-flask"></i> TEST MODE · 0 ELVION CR</span>
+      <button class="btn" style="padding:7px 11px" onclick="fetchLiveModels()"><i class="fa-solid fa-list"></i> Live Models</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab on" onclick="showTab('chat',this)"><i class="fa-solid fa-comments"></i> Gemini Chat</button>
+    <button class="tab" onclick="showTab('image',this)"><i class="fa-solid fa-palette"></i> Image Lab (5 Beasts)</button>
+    <button class="tab" onclick="showTab('video',this)"><i class="fa-solid fa-film"></i> Video Lab (Gemini + 6)</button>
+    <button class="tab" onclick="showTab('understand',this)"><i class="fa-solid fa-eye"></i> Media Understanding</button>
+  </nav>
+
+  <!-- 1. GEMINI CHAT -->
+  <section class="pane on" id="pane-chat">
+    <div class="card">
+      <div class="card-title">
+        <span><i class="fa-solid fa-bolt"></i> Streaming Gemini Chat</span>
+        <button class="btn" style="padding:4px 10px;font-size:.7rem" onclick="clearChat()">Clear</button>
+      </div>
+      <div class="grid2" style="margin-bottom:10px">
+        <div>
+          <label class="lbl" style="margin-top:0">Model</label>
+          <select class="inp" id="chat-model">
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash (Fast & Balanced)</option>
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Fast Gemini 4)</option>
+            <option value="gemini-4-neon">Gemini 4 Neon (Coding & Deep Work)</option>
+            <option value="gemini-4-argon">Gemini 4 Argon (General Reasoning)</option>
+            <option value="gemini-4-carbon">Gemini 4 Carbon (Flagship Deep Think)</option>
+            <option value="gemini-3.1-pro">Gemini 3.1 Pro (1M Multimodal)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" style="margin-top:0">Reasoning Effort</label>
+          <select class="inp" id="chat-effort">
+            <option value="low">Low (Fastest / Cheapest)</option>
+            <option value="medium" selected>Medium (Balanced)</option>
+            <option value="high">High (Deep Thinking)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chat-box" id="chat-box"></div>
+      <div style="display:flex;gap:8px">
+        <input class="inp" id="chat-inp" placeholder="Test any Gemini model on ToAPIs…" onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="btn prim" id="chat-send" onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i> Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. IMAGE LAB -->
+  <section class="pane" id="pane-image">
+    <div class="card">
+      <div class="card-title"><span><i class="fa-solid fa-wand-magic-sparkles"></i> Image Generation & Editing Benchmark</span></div>
+      <div class="grid3">
+        <div>
+          <label class="lbl" style="margin-top:0">Image Model</label>
+          <select class="inp" id="img-model">
+            <option value="gemini-nano-banana-2.1">Nano Banana 2.1 (~$0.015)</option>
+            <option value="gemini-nano-banana-3">Nano Banana 3 (~$0.02 · 8K/PNG)</option>
+            <option value="doubao-seedream-5-5">Seedream 5.5 (~$0.016 · Design)</option>
+            <option value="gpt-image-2.6-flare">GPT-Image-2.6 Flare (Text/Realism)</option>
+            <option value="minimax-h3-image">MiniMax H3 Image (Batch n=1..4)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" style="margin-top:0">Aspect Ratio</label>
+          <select class="inp" id="img-ar">
+            <option value="1:1">1:1 Square</option>
+            <option value="3:4">3:4 Portrait</option>
+            <option value="2:3">2:3 Book Cover</option>
+            <option value="9:16">9:16 Story / Reel</option>
+            <option value="16:9">16:9 Cinema</option>
+            <option value="4:3">4:3 Classic</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" style="margin-top:0">Resolution / Batch</label>
+          <div style="display:flex;gap:6px">
+            <select class="inp" id="img-res">
+              <option value="1K">1K</option>
+              <option value="2K">2K</option>
+              <option value="4K">4K</option>
+            </select>
+            <input type="number" class="inp" id="img-n" min="1" max="4" value="1" style="width:68px" title="Batch (MiniMax only)">
+          </div>
+        </div>
+      </div>
+
+      <label class="lbl">Prompt</label>
+      <textarea class="inp" id="img-prompt" placeholder="A luxury Nigerian fashion magazine cover titled 'ELVION' in crisp gold serif typography, editorial lighting…"></textarea>
+
+      <div class="grid2" style="margin-top:10px;align-items:center">
+        <label class="drop-btn">
+          <i class="fa-solid fa-image"></i>
+          <span id="img-file-lbl">Optional: Upload reference image to edit</span>
+          <input type="file" id="img-file" accept="image/*" hidden onchange="$('img-file-lbl').textContent=this.files[0]?.name||'Optional: Upload reference image to edit'">
+        </label>
+        <button class="btn prim" id="img-btn" style="padding:12px" onclick="runImage()"><i class="fa-solid fa-bolt"></i> Generate Image</button>
+      </div>
+      <div class="status-line" id="img-status"></div>
+      <div class="out-grid" id="img-out"></div>
+    </div>
+  </section>
+
+  <!-- 3. VIDEO LAB -->
+  <section class="pane" id="pane-video">
+    <div class="card">
+      <div class="card-title"><span><i class="fa-solid fa-clapperboard"></i> Video Generation Benchmark</span></div>
+      <div class="grid2">
+        <div>
+          <label class="lbl" style="margin-top:0">Video Model</label>
+          <select class="inp" id="vid-model">
+            <option value="gemini-omni-1.2-flash-preview">Gemini Omni 1.2 Flash (Audio + Frames)</option>
+            <option value="gemini-omni-1.1-flash-preview-official">Gemini Omni 1.1 Official (Up to 1080p)</option>
+            <option value="seedance-2-5">Seedance 2.5 (ByteDance Flagship)</option>
+            <option value="happywan">HappyWan (2–45s All-in-One)</option>
+            <option value="kling-4.0">Kling v4 (3–30s Cinematic)</option>
+            <option value="MiniMax-Hailuo-02">MiniMax Hailuo-02 (6s/10s)</option>
+            <option value="grok-imagine-video-official">Grok Imagine Video Official</option>
+          </select>
+        </div>
+        <div class="grid3" style="gap:6px">
+          <div>
+            <label class="lbl" style="margin-top:0">Secs</label>
+            <input type="number" class="inp" id="vid-dur" value="6" min="2" max="15">
+          </div>
+          <div>
+            <label class="lbl" style="margin-top:0">Res</label>
+            <select class="inp" id="vid-res">
+              <option value="480p">480p</option>
+              <option value="720p" selected>720p</option>
+              <option value="1080p">1080p</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl" style="margin-top:0">Ratio</label>
+            <select class="inp" id="vid-ar">
+              <option value="16:9">16:9</option>
+              <option value="9:16">9:16</option>
+              <option value="1:1">1:1</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <label class="lbl">Video Prompt</label>
+      <textarea class="inp" id="vid-prompt" placeholder="Smooth aerial drone shot sweeping over Lagos skyline at golden hour, warm cinematic lighting, soft ambient orchestral score…"></textarea>
+
+      <div class="grid3" style="margin-top:10px">
+        <label class="drop-btn">
+          <i class="fa-solid fa-film"></i>
+          <span id="vid-first-lbl">First Frame (opt)</span>
+          <input type="file" id="vid-first" accept="image/*" hidden onchange="$('vid-first-lbl').textContent=this.files[0]?.name||'First Frame (opt)'">
+        </label>
+        <label class="drop-btn">
+          <i class="fa-solid fa-flag-checkered"></i>
+          <span id="vid-last-lbl">Last Frame (opt)</span>
+          <input type="file" id="vid-last" accept="image/*" hidden onchange="$('vid-last-lbl').textContent=this.files[0]?.name||'Last Frame (opt)'">
+        </label>
+        <button class="btn prim" id="vid-btn" onclick="runVideo()"><i class="fa-solid fa-play"></i> Generate Video</button>
+      </div>
+      <div class="status-line" id="vid-status"></div>
+      <div class="out-grid" id="vid-out"></div>
+    </div>
+  </section>
+
+  <!-- 4. MEDIA UNDERSTANDING -->
+  <section class="pane" id="pane-understand">
+    <div class="card">
+      <div class="card-title"><span><i class="fa-solid fa-eye"></i> Image / Video / Audio Understanding</span></div>
+      <div class="grid2">
+        <div>
+          <label class="lbl" style="margin-top:0">Model</label>
+          <select class="inp" id="und-model">
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
+            <option value="gemini-3.1-pro">Gemini 3.1 Pro</option>
+            <option value="gemini-4-argon">Gemini 4 Argon</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" style="margin-top:0">Or Public Image/Video URL</label>
+          <input class="inp" id="und-url" placeholder="https://...">
+        </div>
+      </div>
+
+      <label class="lbl">Upload Image, Video, or Audio File</label>
+      <label class="drop-btn" style="padding:14px">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <span id="und-file-lbl">Tap to choose Image / Video / Audio file</span>
+        <input type="file" id="und-file" accept="image/*,video/*,audio/*" hidden onchange="$('und-file-lbl').textContent=this.files[0]?.name||'Tap to choose file'">
+      </label>
+
+      <label class="lbl">Question / Instruction</label>
+      <textarea class="inp" id="und-prompt" placeholder="Describe everything in detail, transcribe speech with timestamps, or extract text verbatim…"></textarea>
+      <button class="btn prim" id="und-btn" style="margin-top:10px;width:100%" onclick="runUnderstand()"><i class="fa-solid fa-magnifying-glass"></i> Analyze Media</button>
+      <div class="status-line" id="und-status"></div>
+      <div class="result-pre" id="und-out" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- LIVE MODELS MODAL -->
+  <div class="card" id="models-box" style="display:none">
+    <div class="card-title">
+      <span><i class="fa-solid fa-server"></i> Live Models Returned by Your ToAPIs Key</span>
+      <button class="btn" style="padding:4px 9px" onclick="$('models-box').style.display='none'">Close</button>
+    </div>
+    <pre class="result-pre" id="models-pre" style="margin-top:0"></pre>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
+
+const API = "https://web-production-9a18.up.railway.app";
+const fbApp = initializeApp({
+  apiKey:"AIzaSyAyROm0aBGjry6NUfhNM3e0qwPcCDoIqSk",
+  authDomain:"elvionai.firebaseapp.com",
+  projectId:"elvionai",
+  storageBucket:"elvionai.appspot.com",
+  messagingSenderId:"161078300830",
+  appId:"1:161078300830:web:f460df8591704eb0e96b8f"
+});
+const auth = getAuth(fbApp), provider = new GoogleAuthProvider();
+const $ = id => document.getElementById(id);
+window.$ = $;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+let chatHist = [];
+
+onAuthStateChanged(auth, u => {
+  if (!u) return;
+  $('auth-gate').style.display = 'none';
+  $('app').style.display = 'block';
+  $('who').textContent = `Admin: ${u.email}`;
+});
+
+window.loginAdmin = async () => {
+  try { await signInWithPopup(auth, provider); }
+  catch(e) { $('auth-err').textContent = e.message; }
+};
+
+async function call(path, opts = {}) {
+  const tok = await auth.currentUser.getIdToken();
+  const headers = {'X-Firebase-Token': tok, ...(opts.headers || {})};
+  if (opts.json) { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(opts.json); }
+  return fetch(API + path, {...opts, headers});
+}
+
+window.showTab = (name, btn) => {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  $('pane-' + name).classList.add('on');
+};
+
+/* ── LIVE MODEL LIST ── */
+window.fetchLiveModels = async () => {
+  $('models-box').style.display = 'block';
+  $('models-pre').textContent = 'Fetching live model catalog from ToAPIs…';
+  try {
+    const r = await call('/api/toapis/models?type=all');
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || 'Failed');
+    const list = (d.data || []).map(m => `${m.id} (${(m.supported_endpoint_types || []).join(', ')})`);
+    $('models-pre').textContent = `Total models active on your key: ${list.length}\n\n` + list.join('\n');
+    $('models-box').scrollIntoView({behavior:'smooth'});
+  } catch(e) {
+    $('models-pre').textContent = 'Error: ' + e.message;
+  }
+};
+
+/* ── 1. STREAMING GEMINI CHAT ── */
+window.clearChat = () => { chatHist = []; $('chat-box').innerHTML = ''; };
+window.sendChat = async () => {
+  const text = $('chat-inp').value.trim();
+  if (!text) return;
+  const model = $('chat-model').value;
+  const effort = $('chat-effort').value;
+  $('chat-inp').value = '';
+  $('chat-send').disabled = true;
+
+  const box = $('chat-box');
+  box.insertAdjacentHTML('beforeend', `<div class="msg usr">${esc(text)}</div>`);
+  const aiDiv = document.createElement('div');
+  aiDiv.className = 'msg ai';
+  aiDiv.innerHTML = `<div class="think" style="display:none"></div><div class="body">Connecting to ${esc(model)}…</div><div class="meta"></div>`;
+  box.appendChild(aiDiv);
+  box.scrollTop = box.scrollHeight;
+
+  const t0 = performance.now();
+  let think = '', out = '';
+  try {
+    const r = await call('/api/toapis/chat', {
+      method: 'POST',
+      json: {message: text, history: chatHist.slice(-10), model, reasoning_effort: effort}
+    });
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    let buf = '';
+    for (;;) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let nl;
+      while ((nl = buf.indexOf('\n\n')) !== -1) {
+        const ln = buf.slice(0, nl); buf = buf.slice(nl + 2);
+        if (!ln.startsWith('data: ')) continue;
+        const ds = ln.slice(6).trim();
+        if (ds === '[DONE]') continue;
+        try {
+          const ev = JSON.parse(ds);
+          if (ev.type === 'thinking') {
+            think += ev.content;
+            const th = aiDiv.querySelector('.think');
+            th.style.display = 'block';
+            th.textContent = think;
+          } else if (ev.type === 'content') {
+            out += ev.content;
+            aiDiv.querySelector('.body').textContent = out;
+          } else if (ev.type === 'error') {
+            aiDiv.querySelector('.body').textContent = '❌ ' + ev.content;
+          }
+          box.scrollTop = box.scrollHeight;
+        } catch(e) {}
+      }
+    }
+    const sec = ((performance.now() - t0) / 1000).toFixed(2);
+    aiDiv.querySelector('.meta').textContent = `${model} · effort=${effort} · ${sec}s`;
+    if (out) { chatHist.push({role:'user', content:text}, {role:'assistant', content:out}); }
+  } catch(e) {
+    aiDiv.querySelector('.body').textContent = '❌ ' + e.message;
+  }
+  $('chat-send').disabled = false;
+};
+
+/* ── 2. IMAGE LAB ── */
+window.runImage = async () => {
+  const prompt = $('img-prompt').value.trim();
+  if (!prompt) return alert('Enter a prompt first.');
+  const model = $('img-model').value;
+  const btn = $('img-btn'), st = $('img-status');
+  btn.disabled = true;
+  const t0 = performance.now();
+  try {
+    st.textContent = `Submitting to ${model}…`;
+    const fd = new FormData();
+    fd.append('prompt', prompt);
+    fd.append('model', model);
+    fd.append('aspect_ratio', $('img-ar').value);
+    fd.append('resolution', $('img-res').value);
+    fd.append('n', $('img-n').value || 1);
+    const f = $('img-file').files[0];
+    if (f) fd.append('file', f, f.name);
+
+    const r = await call('/api/toapis/image/generate', {method:'POST', body:fd});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || 'Submit failed');
+    const tid = d.task_id;
+    st.textContent = `Task ${tid} queued — polling…`;
+
+    for (let i = 0; i < 90; i++) {
+      await sleep(2200);
+      const pr = await call(`/api/toapis/image/status/${tid}`);
+      const pd = await pr.json();
+      if (pd.status === 'completed' && pd.urls?.length) {
+        const sec = ((performance.now() - t0) / 1000).toFixed(1);
+        st.textContent = `✓ Completed in ${sec}s (${model})`;
+        pd.urls.forEach(u => {
+          $('img-out').insertAdjacentHTML('afterbegin', `
+            <div class="out-card">
+              <img src="${u}" loading="lazy">
+              <div class="oc-bar">
+                <span>${esc(model)} · ${sec}s</span>
+                <a href="${u}" target="_blank" download>Open / Save</a>
+              </div>
+            </div>`);
+        });
+        return;
+      }
+      if (pd.status === 'failed') throw new Error(JSON.stringify(pd.error || 'Generation failed'));
+      st.textContent = `Status: ${pd.status} (${pd.progress || 0}%) · ${((performance.now() - t0) / 1000).toFixed(0)}s`;
+    }
+    throw new Error('Timed out waiting for image.');
+  } catch(e) {
+    st.textContent = '❌ ' + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+/* ── 3. VIDEO LAB ── */
+window.runVideo = async () => {
+  const prompt = $('vid-prompt').value.trim();
+  if (!prompt) return alert('Enter a video prompt first.');
+  const model = $('vid-model').value;
+  const btn = $('vid-btn'), st = $('vid-status');
+  btn.disabled = true;
+  const t0 = performance.now();
+  try {
+    st.textContent = `Submitting video to ${model}…`;
+    const fd = new FormData();
+    fd.append('prompt', prompt);
+    fd.append('model', model);
+    fd.append('duration', $('vid-dur').value || 6);
+    fd.append('resolution', $('vid-res').value);
+    fd.append('aspect_ratio', $('vid-ar').value);
+    const ff = $('vid-first').files[0], lf = $('vid-last').files[0];
+    if (ff) fd.append('first_frame', ff, ff.name);
+    if (lf) fd.append('last_frame', lf, lf.name);
+
+    const r = await call('/api/toapis/video/generate', {method:'POST', body:fd});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || 'Video submit failed');
+    const tid = d.task_id;
+    st.textContent = `Task ${tid} submitted — polling every 4s…`;
+
+    for (let i = 0; i < 140; i++) {
+      await sleep(4000);
+      const pr = await call(`/api/toapis/video/status/${tid}`);
+      const pd = await pr.json();
+      if (pd.status === 'completed' && pd.url) {
+        const sec = ((performance.now() - t0) / 1000).toFixed(1);
+        st.textContent = `✓ Video ready in ${sec}s (${model})`;
+        $('vid-out').insertAdjacentHTML('afterbegin', `
+          <div class="out-card">
+            <video src="${pd.url}" controls playsinline></video>
+            <div class="oc-bar">
+              <span>${esc(model)} · ${sec}s</span>
+              <a href="${pd.url}" target="_blank" download>Download MP4</a>
+            </div>
+          </div>`);
+        return;
+      }
+      if (pd.status === 'failed') throw new Error(JSON.stringify(pd.error || 'Video failed'));
+      st.textContent = `Status: ${pd.status} (${pd.progress || 0}%) · ${((performance.now() - t0) / 1000).toFixed(0)}s`;
+    }
+    throw new Error('Timed out waiting for video.');
+  } catch(e) {
+    st.textContent = '❌ ' + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+/* ── 4. MEDIA UNDERSTANDING ── */
+window.runUnderstand = async () => {
+  const f = $('und-file').files[0];
+  const u = $('und-url').value.trim();
+  if (!f && !u) return alert('Upload an image/video/audio file or paste a public URL.');
+  const model = $('und-model').value;
+  const btn = $('und-btn'), st = $('und-status'), out = $('und-out');
+  btn.disabled = true; out.style.display = 'none';
+  const t0 = performance.now();
+  try {
+    st.textContent = `Uploading & analyzing with ${model}…`;
+    const fd = new FormData();
+    fd.append('prompt', $('und-prompt').value.trim() || 'Analyze and describe this media in detail.');
+    fd.append('model', model);
+    if (f) fd.append('file', f, f.name);
+    else fd.append('url', u);
+
+    const r = await call('/api/toapis/understand', {method:'POST', body:fd});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || 'Analysis failed');
+    const sec = ((performance.now() - t0) / 1000).toFixed(2);
+    st.textContent = `✓ Done in ${sec}s · kind=${d.kind} · model=${d.model}`;
+    out.style.display = 'block';
+    out.textContent = (d.thinking ? `[THINKING]\n${d.thinking}\n\n[ANALYSIS]\n` : '') + (d.analysis || '(empty)');
+  } catch(e) {
+    st.textContent = '❌ ' + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+};
+</script>
+</body>
+</html>
